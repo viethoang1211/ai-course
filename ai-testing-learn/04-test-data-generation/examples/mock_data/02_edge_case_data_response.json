@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-edge-case-data",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Edge Case Test Data Report\n\n### Field: `name` (string, 1-100 chars, required)\n\n| # | Value | Category | Why It Breaks Things |\n|---|-------|----------|---------------------|\n| 1 | `\"\"` | Empty string | Required field violation |\n| 2 | `\" \"` | Whitespace only | Passes empty check but has no content |\n| 3 | `\"A\"` | Minimum length | Single character - display/layout issues |\n| 4 | `\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"` | 100 chars (max) | Boundary value at limit |\n| 5 | `\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"` | 101 chars (max+1) | Just over the limit |\n| 6 | `\"O'Malley-Smith\"` | Apostrophe + hyphen | SQL injection risk, string escaping |\n| 7 | `\"José María\"` | Accented characters | Encoding issues (Latin-1 vs UTF-8) |\n| 8 | `\"田中太郎\"` | CJK characters | Multi-byte character handling |\n| 9 | `\"<script>alert(1)</script>\"` | XSS payload | Cross-site scripting if rendered as HTML |\n| 10 | `\"Robert'); DROP TABLE users;--\"` | SQL injection | Database injection if not parameterized |\n\n### Field: `age` (integer, 18-120, required)\n\n| # | Value | Category | Why It Breaks Things |\n|---|-------|----------|---------------------|\n| 1 | `17` | Below minimum | Just under the boundary |\n| 2 | `18` | At minimum | Boundary value - must be accepted |\n| 3 | `119` | Near maximum | Near upper boundary |\n| 4 | `120` | At maximum | Boundary value - must be accepted |\n| 5 | `121` | Above maximum | Just over the boundary |\n| 6 | `0` | Zero | Edge of non-negative integers |\n| 7 | `-1` | Negative | Should be rejected |\n| 8 | `999999` | Extremely large | Overflow potential |\n| 9 | `18.5` | Decimal | Type mismatch for integer field |\n| 10 | `null` | Null | Required field violation |\n\n### Field: `email` (string, valid email format, required)\n\n| # | Value | Category | Why It Breaks Things |\n|---|-------|----------|---------------------|\n| 1 | `\"user@example.com\"` | Standard valid | Baseline check |\n| 2 | `\"user+tag@example.com\"` | Plus addressing | Some validators reject the + sign |\n| 3 | `\"user@sub.domain.example.com\"` | Multiple subdomains | Deep domain nesting |\n| 4 | `\"a@b.co\"` | Minimal valid | Shortest plausible email |\n| 5 | `\"user@localhost\"` | No TLD | Valid RFC but often rejected |\n| 6 | `\"@example.com\"` | Missing local part | Invalid format |\n| 7 | `\"user@\"` | Missing domain | Invalid format |\n| 8 | `\"user @example.com\"` | Space in local part | Whitespace handling |\n| 9 | `\"user@exam ple.com\"` | Space in domain | Whitespace handling |\n| 10 | `\"user\\\"quote@example.com\"` | Quoted special chars | RFC allows it, most systems don't |\n\n### Field: `zip_code` (string, 5 digits, US format)\n\n| # | Value | Category | Why It Breaks Things |\n|---|-------|----------|---------------------|\n| 1 | `\"00000\"` | All zeros | Valid format but fake - leading zero handling |\n| 2 | `\"99999\"` | Maximum value | Upper boundary |\n| 3 | `\"0\"` | Too short | Under minimum length |\n| 4 | `\"123456\"` | Too long | Over maximum length |\n| 5 | `\"1234\"` | Four digits | Off by one from valid length |\n| 6 | `\"ABCDE\"` | Alphabetic | Type injection in numeric field |\n| 7 | `\"12 34\"` | Space in middle | Whitespace handling |\n| 8 | `\"12345-6789\"` | ZIP+4 format | Extended format not requested |"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

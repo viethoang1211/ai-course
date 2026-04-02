@@ -1,0 +1,1 @@
+{"id":"mock-val-parse","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"{\"name\": \"John Doe\", \"email\": \"john@example.com\", \"phone\": \"555-1234\", \"date\": \"Nov 15 2024\", \"amount\": \"$1,299.99\", \"product\": \"laptop\"}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

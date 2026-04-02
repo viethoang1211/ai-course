@@ -1,0 +1,1 @@
+{"id":"mock-etl","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"{\"name\": \"Sarah Chen\", \"title\": \"Senior Product Manager\", \"company\": \"TechCorp\", \"email\": \"sarah@techcorp.com\", \"location\": \"San Francisco, CA\"}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

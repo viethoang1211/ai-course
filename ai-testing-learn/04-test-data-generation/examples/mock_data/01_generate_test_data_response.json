@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-generate-test-data",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n[\n  {\n    \"id\": 1,\n    \"first_name\": \"María\",\n    \"last_name\": \"García-López\",\n    \"email\": \"maria.garcia@outlook.es\",\n    \"age\": 34,\n    \"phone\": \"+34 612 345 678\",\n    \"address\": {\n      \"street\": \"Calle de Alcalá 42, 3ºB\",\n      \"city\": \"Madrid\",\n      \"state\": \"Madrid\",\n      \"zip\": \"28014\",\n      \"country\": \"ES\"\n    },\n    \"membership\": \"premium\",\n    \"created_at\": \"2024-01-15T09:23:11Z\"\n  },\n  {\n    \"id\": 2,\n    \"first_name\": \"James\",\n    \"last_name\": \"O'Brien\",\n    \"email\": \"james.obrien+work@gmail.com\",\n    \"age\": 28,\n    \"phone\": \"+1 (555) 234-5678\",\n    \"address\": {\n      \"street\": \"742 Evergreen Terrace\",\n      \"city\": \"Portland\",\n      \"state\": \"OR\",\n      \"zip\": \"97201\",\n      \"country\": \"US\"\n    },\n    \"membership\": \"free\",\n    \"created_at\": \"2024-03-22T14:05:33Z\"\n  },\n  {\n    \"id\": 3,\n    \"first_name\": \"Yuki\",\n    \"last_name\": \"Tanaka\",\n    \"email\": \"y.tanaka@company.co.jp\",\n    \"age\": 45,\n    \"phone\": \"+81 90-1234-5678\",\n    \"address\": {\n      \"street\": \"1-2-3 Shibuya\",\n      \"city\": \"Shibuya-ku\",\n      \"state\": \"Tokyo\",\n      \"zip\": \"150-0002\",\n      \"country\": \"JP\"\n    },\n    \"membership\": \"premium\",\n    \"created_at\": \"2023-11-08T03:17:45Z\"\n  },\n  {\n    \"id\": 4,\n    \"first_name\": \"Fatima\",\n    \"last_name\": \"Al-Rashid\",\n    \"email\": \"fatima.rashid@university.edu\",\n    \"age\": 22,\n    \"phone\": \"+971 50 123 4567\",\n    \"address\": {\n      \"street\": \"Building 7, Dubai Marina\",\n      \"city\": \"Dubai\",\n      \"state\": \"Dubai\",\n      \"zip\": \"00000\",\n      \"country\": \"AE\"\n    },\n    \"membership\": \"student\",\n    \"created_at\": \"2024-06-01T11:42:09Z\"\n  },\n  {\n    \"id\": 5,\n    \"first_name\": \"Björk\",\n    \"last_name\": \"Jónsdóttir\",\n    \"email\": \"bjork.jonsdottir@mail.is\",\n    \"age\": 61,\n    \"phone\": \"+354 891 2345\",\n    \"address\": {\n      \"street\": \"Laugavegur 28\",\n      \"city\": \"Reykjavík\",\n      \"state\": \"Höfuðborgarsvæðið\",\n      \"zip\": \"101\",\n      \"country\": \"IS\"\n    },\n    \"membership\": \"premium\",\n    \"created_at\": \"2023-07-19T16:30:00Z\"\n  }\n]\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-continuous-ai-testing",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Daily Test Intelligence Report — 2025-03-15\n\n### Daily Health Score: 78/100\n\n### Risk Events\n\n1. **11:30 — Bob's DB connection pooling refactor** (5 failures)\n   - Highest risk event of the day. Database refactoring caused 5 test failures, likely due to connection handling changes. Needs immediate investigation.\n\n2. **14:00 — Carol's image zoom feature** (2 failures)\n   - Lower risk. 2 failures possibly related to new UI component rendering or image asset loading.\n\n### Patterns\n\n- Infrastructure changes (DB pooling) cause more failures than feature changes\n- Morning and late afternoon pushes had zero failures — mid-day pushes had issues\n- Overall pass rate (97.1%) is healthy but below the 99% target\n\n### Top 3 Recommendations for Tomorrow\n\n1. **Investigate Bob's DB failures first** — 5 failures from a single commit suggests a systematic issue, not random flakiness\n2. **Review Carol's 2 failures** — if they persist in the next run, they need attention\n3. **Add database connection pool tests** — the refactor exposed a gap in infrastructure test coverage"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

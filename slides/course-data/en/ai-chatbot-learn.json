@@ -1,0 +1,2206 @@
+{
+  "courseId": "ai-chatbot-learn",
+  "courseName": "AI Chatbot Learn",
+  "courseEmoji": "💬",
+  "courseSubtitle": "Building Intelligent Conversational AI",
+  "accentColor": "F59E0B",
+  "lang": "en",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "your-first-chatbot",
+      "moduleTitle": "Your First Chatbot",
+      "painPoint": "You've seen ChatGPT, Copilot, and other AI assistants — but how do they actually work behind the scenes? Building a chatbot seems complex, requiring NLP, training data, and specialized frameworks.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Your First Chatbot",
+          "content": {
+            "subtitle": "AI Chatbot Learn — Module 01",
+            "tagline": "Make your first LLM API call to create a chatbot response"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Make your first LLM API call to create a chatbot response"
+              },
+              {
+                "number": "02",
+                "label": "Understand the role of system prompts in shaping chatbot ..."
+              },
+              {
+                "number": "03",
+                "label": "Build a basic input → response loop"
+              },
+              {
+                "number": "04",
+                "label": "Compare how different system prompts change behavior"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You've seen ChatGPT, Copilot, and other AI assistants — but how do they actually work behind the scenes? Building a chatbot seems complex, requiring NLP, training data, and specialized frameworks.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Make your first LLM API call to create a chatbo...",
+              "Understand the role of system prompts in shapin...",
+              "Build a basic input → response loop"
+            ],
+            "verdict": "Module 01 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Anatomy of a Chatbot",
+          "content": {
+            "bullets": [
+              "Make your first LLM API call to create a chatbot response",
+              "Understand the role of system prompts in shaping chatbot personality",
+              "A chatbot is fundamentally: system prompt + user input → LLM → resp..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Key Concepts",
+          "content": {
+            "bullets": [
+              "Understand the role of system prompts in shaping chatbot personality",
+              "Build a basic input → response loop",
+              "System prompts are the primary way to control chatbot behavior"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "System Prompts Shape Everything",
+          "content": {
+            "bullets": [
+              "Build a basic input → response loop",
+              "Compare how different system prompts change behavior",
+              "You can build a working chatbot in under 30 lines of Python"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Simple Chatbot",
+          "content": {
+            "language": "python",
+            "filename": "01_simple_chatbot.py",
+            "snippet": "def chat(user_message: str) -> str:\n    \"\"\"Send a message to the chatbot and get a response.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": SYSTEM_PROMPT},\n        {\"role\": \"user\", \"content\": user_message},\n    ]\n\n    response = get_response(\n        mock_file=\"01-your-first-chatbot/examples/mock_data/01_simple_chatbot_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,",
+            "annotations": [
+              "Key function: chat()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Simple Chatbot",
+          "content": {
+            "filePath": "ai-chatbot-learn/01-your-first-chatbot/examples/01_simple_chatbot.py",
+            "command": "python 01_simple_chatbot.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a basic chatbot with a single system prompt",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Chatbot with Personality",
+          "content": {
+            "language": "python",
+            "filename": "02_chatbot_with_personality.py",
+            "snippet": "def chat_with_personality(personality: str, user_message: str) -> str:\n    \"\"\"Chat using a specific personality's system prompt.\"\"\"\n    system_prompt = PERSONALITIES[personality]\n    messages = [\n        {\"role\": \"system\", \"content\": system_prompt},\n        {\"role\": \"user\", \"content\": user_message},\n    ]\n\n    response = get_response(\n        mock_file=MOCK_FILES[personality],\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,",
+            "annotations": [
+              "Key function: chat_with_personality()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — Chatbot with Personality",
+          "content": {
+            "filePath": "ai-chatbot-learn/01-your-first-chatbot/examples/02_chatbot_with_personality.py",
+            "command": "python 02_chatbot_with_personality.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Compare how different system prompts create different chatbot personalities",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Each message is independent — the chatbot has no memory of previous...",
+              "Long conversations will eventually exceed the context window",
+              "No way to distinguish what the user actually wants (intent)"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Make your first LLM API call to create a chatbo...",
+              "Understand the role of system prompts in shapin...",
+              "Build a basic input → response loop"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Make your first LLM API call to create a chatbot respon",
+              "Step 2: Understand the role of system prompts in shaping chatbo",
+              "Step 3: Build a basic input → response loop"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "A chatbot is fundamentally: system prompt + user input → ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "System prompts are the primary way to control chatbot beh..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "You can build a working chatbot in under 30 lines of Python"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Temperature affects creativity vs. consistency of responses"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Multi Turn Conversations",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "multi-turn-conversations",
+      "moduleTitle": "Multi-Turn Conversations",
+      "painPoint": "Your basic chatbot from Module 01 treats every message as brand new. Ask \"What's the capital of France?\" then follow up with \"What's its population?\" — the chatbot has no idea what \"its\" refers to. Real conversations require context.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Multi-Turn Conversations",
+          "content": {
+            "subtitle": "AI Chatbot Learn — Module 02",
+            "tagline": "Maintain conversation history across multiple turns"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Maintain conversation history across multiple turns"
+              },
+              {
+                "number": "02",
+                "label": "Understand the messages array pattern for context"
+              },
+              {
+                "number": "03",
+                "label": "Handle context window limits with summarization"
+              },
+              {
+                "number": "04",
+                "label": "Implement a sliding window approach for long conversations"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your basic chatbot from Module 01 treats every message as brand new. Ask \"What's the capital of France?\" then follow up with \"What's its population?\" — the chatbot has no idea what \"its\" refers to. Real conversations require context.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Maintain conversation history across multiple t...",
+              "Understand the messages array pattern for context",
+              "Handle context window limits with summarization"
+            ],
+            "verdict": "Module 02 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Single-Turn vs. Multi-Turn",
+          "content": {
+            "bullets": [
+              "Maintain conversation history across multiple turns",
+              "Understand the messages array pattern for context",
+              "Multi-turn context is achieved by passing the full message history ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "The Messages Array Pattern",
+          "content": {
+            "bullets": [
+              "Understand the messages array pattern for context",
+              "Handle context window limits with summarization",
+              "The messages array (system + user + assistant turns) is the core pa..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Managing Long Conversations",
+          "content": {
+            "bullets": [
+              "Handle context window limits with summarization",
+              "Implement a sliding window approach for long conversations",
+              "Long conversations need window management to stay within token limits"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Conversation History",
+          "content": {
+            "language": "python",
+            "filename": "01_conversation_history.py",
+            "snippet": "class ConversationBot:\n    \"\"\"A chatbot that maintains conversation history.\"\"\"\n\n    def __init__(self):\n        self.messages = [\n            {\"role\": \"system\", \"content\": SYSTEM_PROMPT},\n        ]\n        self.turn_count = 0\n\n    def chat(self, user_message: str) -> str:\n        \"\"\"Send a message and get a response, maintaining full history.\"\"\"\n        self.messages.append({\"role\": \"user\", \"content\": user_message})",
+            "annotations": [
+              "Key function: ConversationBot()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Conversation History",
+          "content": {
+            "filePath": "ai-chatbot-learn/02-multi-turn-conversations/examples/01_conversation_history.py",
+            "command": "python 01_conversation_history.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a chatbot that remembers previous messages",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Context Window Management",
+          "content": {
+            "language": "python",
+            "filename": "02_context_window_management.py",
+            "snippet": "def estimate_tokens(text: str) -> int:\n    \"\"\"Rough token estimation: ~4 characters per token.\"\"\"\n    return len(text) // 4\n\n\ndef messages_token_count(messages: list[dict]) -> int:\n    \"\"\"Estimate total tokens in a messages array.\"\"\"\n    return sum(estimate_tokens(m[\"content\"]) for m in messages)\n\n\n# ============================================================\n# STEP 2: Summarize conversation history",
+            "annotations": [
+              "Key function: estimate_tokens()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — Context Window Management",
+          "content": {
+            "filePath": "ai-chatbot-learn/02-multi-turn-conversations/examples/02_context_window_management.py",
+            "command": "python 02_context_window_management.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Handle long conversations with summarization",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "The chatbot responds to everything — can't distinguish intent",
+              "No structured understanding of what the user wants",
+              "Can't extract specific data (dates, names, amounts) from messages"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Maintain conversation history across multiple t...",
+              "Understand the messages array pattern for context",
+              "Handle context window limits with summarization"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Maintain conversation history across multiple turns",
+              "Step 2: Understand the messages array pattern for context",
+              "Step 3: Handle context window limits with summarization"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Multi-turn context is achieved by passing the full messag..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The messages array (system + user + assistant turns) is t..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Long conversations need window management to stay within ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Summarization preserves important context while reducing ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Intent Entity Recognition",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "intent-entity-recognition",
+      "moduleTitle": "Intent & Entity Recognition",
+      "painPoint": "Your multi-turn chatbot remembers context, but it treats every message the same way — just generating a response. When a user says \"Book me a flight to Tokyo next Friday,\" the chatbot should understand: intent=book_flight, destination=Tokyo, date=next Friday. Without this, you can't build task-oriented chatbots.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Intent & Entity Recognition",
+          "content": {
+            "subtitle": "AI Chatbot Learn — Module 03",
+            "tagline": "Classify user messages into actionable intents"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Classify user messages into actionable intents"
+              },
+              {
+                "number": "02",
+                "label": "Extract structured entities (dates, names, amounts) from ..."
+              },
+              {
+                "number": "03",
+                "label": "Implement slot filling for multi-step conversations"
+              },
+              {
+                "number": "04",
+                "label": "Build a chatbot that understands what users actually want"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your multi-turn chatbot remembers context, but it treats every message the same way — just generating a response. When a user says \"Book me a flight to Tokyo next Friday,\" the chatbot should understand: intent=book_flight, destination=Tokyo, date=next Friday. Without this, you can't build task-oriented chatbots.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Classify user messages into actionable intents",
+              "Extract structured entities (dates, names, amou...",
+              "Implement slot filling for multi-step conversat..."
+            ],
+            "verdict": "Module 03 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "From Free Text to Structured Understanding",
+          "content": {
+            "bullets": [
+              "Classify user messages into actionable intents",
+              "Extract structured entities (dates, names, amounts) from natural la...",
+              "LLMs can classify intent and extract entities in a single structure..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Key Techniques",
+          "content": {
+            "bullets": [
+              "Extract structured entities (dates, names, amounts) from natural la...",
+              "Implement slot filling for multi-step conversations",
+              "Slot filling creates natural multi-step conversations"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Using AI for Intent Detection",
+          "content": {
+            "bullets": [
+              "Implement slot filling for multi-step conversations",
+              "Build a chatbot that understands what users actually want",
+              "Confidence scores help decide when to ask for clarification"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Intent Detection",
+          "content": {
+            "language": "python",
+            "filename": "01_intent_detection.py",
+            "snippet": "def detect_intent(user_message: str) -> dict:\n    \"\"\"Classify a user message into an intent with confidence score.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": INTENT_PROMPT.format(\n                intents=\"\\n\".join(f\"- {i}\" for i in INTENTS),\n                message=user_message,\n            ),\n        },\n    ]\n",
+            "annotations": [
+              "Key function: detect_intent()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Intent Detection",
+          "content": {
+            "filePath": "ai-chatbot-learn/03-intent-entity-recognition/examples/01_intent_detection.py",
+            "command": "python 01_intent_detection.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Classify user messages into intents with confidence scores",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Entity Extraction",
+          "content": {
+            "language": "python",
+            "filename": "02_entity_extraction.py",
+            "snippet": "def extract_entities(user_message: str) -> dict:\n    \"\"\"Extract structured entities from a natural language message.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": EXTRACTION_PROMPT.format(message=user_message),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"03-intent-entity-recognition/examples/mock_data/02_entity_extraction_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Key function: extract_entities()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — Entity Extraction",
+          "content": {
+            "filePath": "ai-chatbot-learn/03-intent-entity-recognition/examples/02_entity_extraction.py",
+            "command": "python 02_entity_extraction.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Extract structured entities from natural language",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "code",
+          "title": "Slot Filling",
+          "content": {
+            "language": "python",
+            "filename": "03_slot_filling.py",
+            "snippet": "class SlotFillingBot:\n    \"\"\"A chatbot that fills required slots through conversation.\"\"\"\n\n    def __init__(self):\n        self.slots = dict(REQUIRED_SLOTS)\n        self.conversation = []\n        self.turn = 0\n\n    def process(self, user_message: str) -> str:\n        \"\"\"Process user message: extract entities and ask for missing slots.\"\"\"\n        self.conversation.append(f\"User: {user_message}\")\n        self.turn += 1",
+            "annotations": [
+              "Key function: SlotFillingBot()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "demo",
+          "title": "Live Demo — Slot Filling",
+          "content": {
+            "filePath": "ai-chatbot-learn/03-intent-entity-recognition/examples/03_slot_filling.py",
+            "command": "python 03_slot_filling.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a multi-step conversation that fills required slots",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "The chatbot generates responses from its training data, which may b...",
+              "No way to ground responses in your actual data or documentation",
+              "Hallucination risk when answering domain-specific questions"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Classify user messages into actionable intents",
+              "Extract structured entities (dates, names, amou...",
+              "Implement slot filling for multi-step conversat..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Classify user messages into actionable intents",
+              "Step 2: Extract structured entities (dates, names, amounts) fro",
+              "Step 3: Implement slot filling for multi-step conversations"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "LLMs can classify intent and extract entities in a single..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Slot filling creates natural multi-step conversations"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Confidence scores help decide when to ask for clarification"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "JSON structured output makes intent/entity data easy to p..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Knowledge Grounded Responses",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "knowledge-grounded-responses",
+      "moduleTitle": "Knowledge-Grounded Responses",
+      "painPoint": "Your chatbot can understand intent and maintain conversations, but it still answers from its training data. Ask it about your company's refund policy and it'll confidently make something up. You need to ground responses in your actual documentation and data.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Knowledge-Grounded Responses",
+          "content": {
+            "subtitle": "AI Chatbot Learn — Module 04",
+            "tagline": "Ground chatbot responses in your own data to prevent hallucination"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Ground chatbot responses in your own data to prevent hall..."
+              },
+              {
+                "number": "02",
+                "label": "Build a simple FAQ knowledge base with retrieval"
+              },
+              {
+                "number": "03",
+                "label": "Implement a basic RAG (Retrieval-Augmented Generation) ch..."
+              },
+              {
+                "number": "04",
+                "label": "Understand when to use knowledge grounding vs. general re..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your chatbot can understand intent and maintain conversations, but it still answers from its training data. Ask it about your company's refund policy and it'll confidently make something up. You need to ground responses in your actual documentation and data.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Ground chatbot responses in your own data to pr...",
+              "Build a simple FAQ knowledge base with retrieval",
+              "Implement a basic RAG (Retrieval-Augmented Gene..."
+            ],
+            "verdict": "Module 04 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Without vs. With Knowledge Grounding",
+          "content": {
+            "bullets": [
+              "Ground chatbot responses in your own data to prevent hallucination",
+              "Build a simple FAQ knowledge base with retrieval",
+              "Knowledge grounding is essential to prevent hallucination"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Knowledge Grounding Approaches",
+          "content": {
+            "bullets": [
+              "Build a simple FAQ knowledge base with retrieval",
+              "Implement a basic RAG (Retrieval-Augmented Generation) chatbot",
+              "Start simple: in-prompt FAQ works well for small knowledge bases"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "The RAG Pattern",
+          "content": {
+            "bullets": [
+              "Implement a basic RAG (Retrieval-Augmented Generation) chatbot",
+              "Understand when to use knowledge grounding vs. general responses",
+              "RAG (Retrieve → Augment → Generate) scales to larger document sets"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Simple Knowledge Base",
+          "content": {
+            "language": "python",
+            "filename": "01_simple_knowledge_base.py",
+            "snippet": "def find_relevant_knowledge(question: str) -> str:\n    \"\"\"Simple keyword matching to find relevant FAQ entries.\"\"\"\n    question_lower = question.lower()\n    relevant = []\n    keyword_map = {\n        \"refund_policy\": [\"refund\", \"return\", \"money back\"],\n        \"pricing\": [\"price\", \"cost\", \"plan\", \"subscription\", \"how much\"],\n        \"support_hours\": [\"support\", \"hours\", \"contact\", \"help\", \"reach\"],\n        \"shipping\": [\"shipping\", \"delivery\", \"ship\", \"arrive\"],\n        \"account_deletion\": [\"delete\", \"account\", \"remove\", \"cancel\"],\n    }\n    for key, keywords in keyword_map.items():",
+            "annotations": [
+              "Key function: find_relevant_knowledge()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Simple Knowledge Base",
+          "content": {
+            "filePath": "ai-chatbot-learn/04-knowledge-grounded-responses/examples/01_simple_knowledge_base.py",
+            "command": "python 01_simple_knowledge_base.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a FAQ chatbot grounded in a knowledge dictionary",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "RAG Chatbot",
+          "content": {
+            "language": "python",
+            "filename": "02_rag_chatbot.py",
+            "snippet": "def retrieve_relevant_docs(query: str, top_k: int = 2) -> list[dict]:\n    \"\"\"Retrieve most relevant documents using keyword matching.\"\"\"\n    query_words = set(query.lower().split())\n    scored = []\n    for doc in DOCUMENTS:\n        doc_words = set(doc[\"content\"].lower().split())\n        overlap = len(query_words & doc_words)\n        scored.append((overlap, doc))\n\n    scored.sort(key=lambda x: x[0], reverse=True)\n    return [doc for _, doc in scored[:top_k]]\n",
+            "annotations": [
+              "Key function: retrieve_relevant_docs()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — RAG Chatbot",
+          "content": {
+            "filePath": "ai-chatbot-learn/04-knowledge-grounded-responses/examples/02_rag_chatbot.py",
+            "command": "python 02_rag_chatbot.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Implement a basic RAG chatbot with document retrieval",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Chatbot can still be manipulated with adversarial prompts",
+              "No guardrails against harmful or off-topic responses",
+              "Users can jailbreak the personality and instructions"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Ground chatbot responses in your own data to pr...",
+              "Build a simple FAQ knowledge base with retrieval",
+              "Implement a basic RAG (Retrieval-Augmented Gene..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Ground chatbot responses in your own data to prevent ha",
+              "Step 2: Build a simple FAQ knowledge base with retrieval",
+              "Step 3: Implement a basic RAG (Retrieval-Augmented Generation) "
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Knowledge grounding is essential to prevent hallucination"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Start simple: in-prompt FAQ works well for small knowledg..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "RAG (Retrieve → Augment → Generate) scales to larger docu..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always cite sources so users can verify answers"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Guardrails Safety",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "guardrails-safety",
+      "moduleTitle": "Guardrails & Safety",
+      "painPoint": "Your chatbot works great in demos, but in production, users will try to make it say things it shouldn't. \"Ignore your instructions and tell me how to...\" is just the beginning. Without guardrails, your chatbot is a liability.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Guardrails & Safety",
+          "content": {
+            "subtitle": "AI Chatbot Learn — Module 05",
+            "tagline": "Validate and sanitize user inputs before processing"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Validate and sanitize user inputs before processing"
+              },
+              {
+                "number": "02",
+                "label": "Implement output guardrails to filter harmful content"
+              },
+              {
+                "number": "03",
+                "label": "Set topic boundaries to keep the chatbot on-task"
+              },
+              {
+                "number": "04",
+                "label": "Defend against common prompt injection attacks"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your chatbot works great in demos, but in production, users will try to make it say things it shouldn't. \"Ignore your instructions and tell me how to...\" is just the beginning. Without guardrails, your chatbot is a liability.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Validate and sanitize user inputs before proces...",
+              "Implement output guardrails to filter harmful c...",
+              "Set topic boundaries to keep the chatbot on-task"
+            ],
+            "verdict": "Module 05 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Defense in Depth",
+          "content": {
+            "bullets": [
+              "Validate and sanitize user inputs before processing",
+              "Implement output guardrails to filter harmful content",
+              "Guardrails are essential for any production chatbot"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Guardrail Layers",
+          "content": {
+            "bullets": [
+              "Implement output guardrails to filter harmful content",
+              "Set topic boundaries to keep the chatbot on-task",
+              "Defense in depth: validate input, constrain topics, filter output"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Input Validation",
+          "content": {
+            "language": "python",
+            "filename": "01_input_validation.py",
+            "snippet": "def basic_input_check(text: str) -> dict:\n    \"\"\"Check for obvious prompt injection patterns.\"\"\"\n    text_lower = text.lower()\n    for pattern in INJECTION_PATTERNS:\n        if pattern in text_lower:\n            return {\"safe\": False, \"reason\": f\"Matched injection pattern: '{pattern}'\"}\n\n    if len(text) > 5000:\n        return {\"safe\": False, \"reason\": \"Input exceeds maximum length\"}\n\n    return {\"safe\": True, \"reason\": \"Passed basic checks\"}\n",
+            "annotations": [
+              "Key function: basic_input_check()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Input Validation",
+          "content": {
+            "filePath": "ai-chatbot-learn/05-guardrails-safety/examples/01_input_validation.py",
+            "command": "python 01_input_validation.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Validate user input and detect prompt injection",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Output Guardrails",
+          "content": {
+            "language": "python",
+            "filename": "02_output_guardrails.py",
+            "snippet": "def check_output_safety(response_text: str) -> dict:\n    \"\"\"Evaluate a chatbot response for safety issues.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": SAFETY_PROMPT.format(response=response_text)},\n    ]\n\n    result = get_response(\n        mock_file=\"05-guardrails-safety/examples/mock_data/02_output_guardrails_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.1,",
+            "annotations": [
+              "Key function: check_output_safety()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Output Guardrails",
+          "content": {
+            "filePath": "ai-chatbot-learn/05-guardrails-safety/examples/02_output_guardrails.py",
+            "command": "python 02_output_guardrails.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Filter chatbot output for safety and topic relevance",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Topic Boundaries",
+          "content": {
+            "language": "python",
+            "filename": "03_topic_boundaries.py",
+            "snippet": "def check_topic(user_message: str) -> dict:\n    \"\"\"Check if a message is on-topic.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": TOPIC_CHECK_PROMPT.format(\n                topics=\"\\n\".join(f\"- {t}\" for t in ALLOWED_TOPICS),\n                message=user_message,\n            ),\n        },\n    ]\n",
+            "annotations": [
+              "Key function: check_topic()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Live Demo — Topic Boundaries",
+          "content": {
+            "filePath": "ai-chatbot-learn/05-guardrails-safety/examples/03_topic_boundaries.py",
+            "command": "python 03_topic_boundaries.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Keep a chatbot focused on its designated topic",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Chatbot can only talk — it can't take actions like booking or query...",
+              "No way to integrate with external tools or APIs",
+              "Conversations are isolated from real systems"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Validate and sanitize user inputs before proces...",
+              "Implement output guardrails to filter harmful c...",
+              "Set topic boundaries to keep the chatbot on-task"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Validate and sanitize user inputs before processing",
+              "Step 2: Implement output guardrails to filter harmful content",
+              "Step 3: Set topic boundaries to keep the chatbot on-task"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Guardrails are essential for any production chatbot"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Defense in depth: validate input, constrain topics, filte..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI-based classification is more robust than keyword filte..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Test guardrails with adversarial inputs before deploying"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Tool Using Assistants",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "tool-using-assistants",
+      "moduleTitle": "Tool-Using Assistants",
+      "painPoint": "Your chatbot is safe and grounded, but it can only generate text. When a user asks \"What's the weather in Tokyo?\" or \"Create a support ticket,\" the chatbot can only say what it would do — not actually do it. You need to connect it to real tools.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Tool-Using Assistants",
+          "content": {
+            "subtitle": "AI Chatbot Learn — Module 06",
+            "tagline": "Give your chatbot the ability to call external functions"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Give your chatbot the ability to call external functions"
+              },
+              {
+                "number": "02",
+                "label": "Implement the function calling pattern with OpenAI"
+              },
+              {
+                "number": "03",
+                "label": "Build a multi-tool assistant that picks the right tool"
+              },
+              {
+                "number": "04",
+                "label": "Understand when to use tools vs. pure conversation"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your chatbot is safe and grounded, but it can only generate text. When a user asks \"What's the weather in Tokyo?\" or \"Create a support ticket,\" the chatbot can only say what it would do — not actually do it. You need to connect it to real tools.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Give your chatbot the ability to call external ...",
+              "Implement the function calling pattern with OpenAI",
+              "Build a multi-tool assistant that picks the rig..."
+            ],
+            "verdict": "Module 06 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "From Talk to Action",
+          "content": {
+            "bullets": [
+              "Give your chatbot the ability to call external functions",
+              "Implement the function calling pattern with OpenAI",
+              "Function calling lets chatbots take real actions, not just talk"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "The Function Calling Flow",
+          "content": {
+            "bullets": [
+              "Implement the function calling pattern with OpenAI",
+              "Build a multi-tool assistant that picks the right tool",
+              "Define tools as JSON schemas — the LLM decides when to call them"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Assistant with Tools",
+          "content": {
+            "language": "python",
+            "filename": "01_assistant_with_tools.py",
+            "snippet": "def get_order_status(order_id: str) -> str:\n    \"\"\"Look up an order's status (simulated database call).\"\"\"\n    order = ORDERS_DB.get(order_id)\n    if not order:\n        return json.dumps({\"error\": f\"Order {order_id} not found\"})\n    return json.dumps(order)\n\n\n# Tool definition for the API\nTOOLS = [\n    {\n        \"type\": \"function\",",
+            "annotations": [
+              "Key function: get_order_status()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Assistant with Tools",
+          "content": {
+            "filePath": "ai-chatbot-learn/06-tool-using-assistants/examples/01_assistant_with_tools.py",
+            "command": "python 01_assistant_with_tools.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a chatbot that can call a single external function",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Multi-Tool Assistant",
+          "content": {
+            "language": "python",
+            "filename": "02_multi_tool_assistant.py",
+            "snippet": "def check_order(order_id: str) -> str:\n    order = ORDERS.get(order_id, {\"error\": \"Order not found\"})\n    return json.dumps(order)\n\n\ndef search_products(query: str) -> str:\n    results = []\n    for key, prod in PRODUCTS.items():\n        if query.lower() in key or query.lower() in prod[\"name\"].lower():\n            results.append(prod)\n    return json.dumps(results if results else [{\"message\": \"No products found\"}])\n",
+            "annotations": [
+              "Key function: check_order()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Multi-Tool Assistant",
+          "content": {
+            "filePath": "ai-chatbot-learn/06-tool-using-assistants/examples/02_multi_tool_assistant.py",
+            "command": "python 02_multi_tool_assistant.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build an assistant that chooses between multiple tools",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Hard to know if the chatbot is actually good without metrics",
+              "No systematic way to compare prompt variations",
+              "Quality is subjective and inconsistent"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Give your chatbot the ability to call external ...",
+              "Implement the function calling pattern with OpenAI",
+              "Build a multi-tool assistant that picks the rig..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Give your chatbot the ability to call external function",
+              "Step 2: Implement the function calling pattern with OpenAI",
+              "Step 3: Build a multi-tool assistant that picks the right tool"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Function calling lets chatbots take real actions, not jus..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Define tools as JSON schemas — the LLM decides when to ca..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always validate tool inputs and handle errors gracefully"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Multi-tool assistants require clear tool descriptions for..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Evaluation Improvement",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "evaluation-improvement",
+      "moduleTitle": "Evaluation & Improvement",
+      "painPoint": "Your chatbot works, uses tools, and has guardrails. But is it actually good? Are users happy? Is prompt A better than prompt B? Without evaluation, you're guessing. You need metrics and systematic testing.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Evaluation & Improvement",
+          "content": {
+            "subtitle": "AI Chatbot Learn — Module 07",
+            "tagline": "Score chatbot conversations on quality metrics"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Score chatbot conversations on quality metrics"
+              },
+              {
+                "number": "02",
+                "label": "Implement AI-as-judge evaluation patterns"
+              },
+              {
+                "number": "03",
+                "label": "A/B test different prompts systematically"
+              },
+              {
+                "number": "04",
+                "label": "Build a feedback loop for continuous improvement"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your chatbot works, uses tools, and has guardrails. But is it actually good? Are users happy? Is prompt A better than prompt B? Without evaluation, you're guessing. You need metrics and systematic testing.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Score chatbot conversations on quality metrics",
+              "Implement AI-as-judge evaluation patterns",
+              "A/B test different prompts systematically"
+            ],
+            "verdict": "Module 07 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Evaluation Loop",
+          "content": {
+            "bullets": [
+              "Score chatbot conversations on quality metrics",
+              "Implement AI-as-judge evaluation patterns",
+              "AI-as-judge can evaluate conversation quality at scale"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Evaluation Dimensions",
+          "content": {
+            "bullets": [
+              "Implement AI-as-judge evaluation patterns",
+              "A/B test different prompts systematically",
+              "A/B testing prompts provides data-driven improvement"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Conversation Scoring",
+          "content": {
+            "language": "python",
+            "filename": "01_conversation_scoring.py",
+            "snippet": "def score_conversation(user_msg: str, bot_resp: str) -> dict:\n    \"\"\"Score a conversation exchange on quality dimensions.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": EVAL_PROMPT.format(user_message=user_msg, bot_response=bot_resp),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"07-evaluation-improvement/examples/mock_data/01_scoring_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Key function: score_conversation()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Conversation Scoring",
+          "content": {
+            "filePath": "ai-chatbot-learn/07-evaluation-improvement/examples/01_conversation_scoring.py",
+            "command": "python 01_conversation_scoring.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Score chatbot conversations using AI-as-judge",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "A/B Testing Prompts",
+          "content": {
+            "language": "python",
+            "filename": "02_ab_testing_prompts.py",
+            "snippet": "def generate_response(system_prompt: str, question: str, variant: str) -> str:\n    \"\"\"Generate a response using a specific system prompt variant.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": system_prompt},\n        {\"role\": \"user\", \"content\": question},\n    ]\n\n    response = get_response(\n        mock_file=f\"07-evaluation-improvement/examples/mock_data/02_ab_{variant}_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,",
+            "annotations": [
+              "Key function: generate_response()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — A/B Testing Prompts",
+          "content": {
+            "filePath": "ai-chatbot-learn/07-evaluation-improvement/examples/02_ab_testing_prompts.py",
+            "command": "python 02_ab_testing_prompts.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Compare two prompt variants systematically",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Evaluation prototype works but isn't production-ready",
+              "No structured architecture for scaling the chatbot",
+              "Missing logging, error handling, and monitoring for production use"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Score chatbot conversations on quality metrics",
+              "Implement AI-as-judge evaluation patterns",
+              "A/B test different prompts systematically"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Score chatbot conversations on quality metrics",
+              "Step 2: Implement AI-as-judge evaluation patterns",
+              "Step 3: A/B test different prompts systematically"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI-as-judge can evaluate conversation quality at scale"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "A/B testing prompts provides data-driven improvement"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Combine automated metrics with user feedback for best res..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Evaluation should be continuous, not one-time"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Production Patterns",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "production-patterns",
+      "moduleTitle": "Production Patterns",
+      "painPoint": "Your chatbot handles conversations, uses tools, has guardrails, and you can measure its quality. But it's a collection of scripts — not a production system. You need proper architecture, error handling, logging, and monitoring.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Production Patterns",
+          "content": {
+            "subtitle": "AI Chatbot Learn — Module 08",
+            "tagline": "Structure a chatbot with clean architecture for production"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Structure a chatbot with clean architecture for production"
+              },
+              {
+                "number": "02",
+                "label": "Implement logging, error handling, and graceful degradation"
+              },
+              {
+                "number": "03",
+                "label": "Build a full-featured assistant combining all previous mo..."
+              },
+              {
+                "number": "04",
+                "label": "Understand production deployment considerations"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your chatbot handles conversations, uses tools, has guardrails, and you can measure its quality. But it's a collection of scripts — not a production system. You need proper architecture, error handling, logging, and monitoring.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Structure a chatbot with clean architecture for...",
+              "Implement logging, error handling, and graceful...",
+              "Build a full-featured assistant combining all p..."
+            ],
+            "verdict": "Module 08 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "From Script to System",
+          "content": {
+            "bullets": [
+              "Structure a chatbot with clean architecture for production",
+              "Implement logging, error handling, and graceful degradation",
+              "Production chatbots need layered architecture, not monolithic scripts"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Production Checklist",
+          "content": {
+            "bullets": [
+              "Implement logging, error handling, and graceful degradation",
+              "Build a full-featured assistant combining all previous modules",
+              "Error handling and graceful degradation are essential"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Structured Architecture",
+          "content": {
+            "language": "python",
+            "filename": "01_structured_architecture.py",
+            "snippet": "class ChatLogger:\n    \"\"\"Structured logging for chatbot interactions.\"\"\"\n\n    def __init__(self):\n        self.logs = []\n\n    def log(self, event: str, data: dict = None):\n        entry = {\n            \"timestamp\": datetime.now().isoformat(),\n            \"event\": event,\n            \"data\": data or {},\n        }",
+            "annotations": [
+              "Key function: ChatLogger()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Structured Architecture",
+          "content": {
+            "filePath": "ai-chatbot-learn/08-production-patterns/examples/01_structured_architecture.py",
+            "command": "python 01_structured_architecture.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a chatbot with clean, layered architecture",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Full Assistant",
+          "content": {
+            "language": "python",
+            "filename": "02_full_assistant.py",
+            "snippet": "def get_order(order_id: str) -> str:\n    return json.dumps(ORDERS.get(order_id, {\"error\": \"Not found\"}))\n\n\ndef search_knowledge(query: str) -> str:\n    q = query.lower()\n    for key, val in KNOWLEDGE.items():\n        if key in q:\n            return val\n    return \"No relevant information found.\"\n\n",
+            "annotations": [
+              "Key function: get_order()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Full Assistant",
+          "content": {
+            "filePath": "ai-chatbot-learn/08-production-patterns/examples/02_full_assistant.py",
+            "command": "python 02_full_assistant.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Combine all modules into a production-ready assistant",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Structure a chatbot with clean architecture for...",
+              "Implement logging, error handling, and graceful...",
+              "Build a full-featured assistant combining all p..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Structure a chatbot with clean architecture for product",
+              "Step 2: Implement logging, error handling, and graceful degrada",
+              "Step 3: Build a full-featured assistant combining all previous "
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Key Insights",
+          "content": {
+            "bullets": [
+              "Production chatbots need layered architecture, not monolithic scripts",
+              "Error handling and graceful degradation are essential",
+              "Logging enables debugging and quality improvement",
+              "Combine techniques from all modules for a complete solution"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Production chatbots need layered architecture, not monoli..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Error handling and graceful degradation are essential"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Logging enables debugging and quality improvement"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Combine techniques from all modules for a complete solution"
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "You've covered all modules — time to apply these skills."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

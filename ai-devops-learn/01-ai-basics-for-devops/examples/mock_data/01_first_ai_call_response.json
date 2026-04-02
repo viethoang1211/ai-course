@@ -1,0 +1,19 @@
+{
+    "id": "mock-devops-01-01",
+    "object": "chat.completion",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "## Server Health Analysis — web-prod-01\n\n**🔴 CRITICAL**\n1. **Disk /data at 94.6%** — Only 10.7 GB free. At current growth this partition will fill within days. Immediate action: expand volume or archive old data.\n\n**🟠 WARNING**\n2. **CPU at 87%** — Sustained high utilisation across 8 cores. Load average (6.8) approaching core count. Investigate top processes; consider horizontal scaling.\n3. **Memory at 88.7%** — 1.8 GB in swap confirms physical RAM pressure. This adds latency. Evaluate for memory leaks or increase instance size.\n4. **File descriptors at 73.5%** (48 231 / 65 536) — If connections continue to grow, FD exhaustion will cause service refusals. Tune ulimits or investigate connection leaks.\n\n**🟡 ADVISORY**\n5. **Root disk at 84.2%** — Not critical yet but trending upward. Set a monitoring alert at 90%.\n6. **Swap usage 45%** — Correlates with memory pressure. Reducing memory footprint should eliminate swap.\n7. **Network 320 MB/s RX** — Verify this is within NIC capacity; could indicate a traffic spike.\n\n**Recommended next steps:** Expand /data volume, profile top CPU/memory consumers, set up alerting thresholds for disk and FD counts."
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+    }
+}

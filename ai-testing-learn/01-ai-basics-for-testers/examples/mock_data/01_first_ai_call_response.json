@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-first-ai-call",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Here are 5 key test scenarios for the User Login feature:\n\n1. **Happy Path - Valid Login**: Enter a valid email and correct password → user is logged in and redirected to the dashboard. Verify session token is created.\n\n2. **Account Lockout After 5 Failed Attempts**: Enter wrong password 5 times consecutively → account is locked. Verify: (a) 6th attempt shows 'account locked' message, (b) lockout lasts exactly 30 minutes, (c) correct password during lockout still fails.\n\n3. **Password Validation Rules**: Attempt to set/use passwords that violate requirements:\n   - Less than 8 characters → rejected\n   - No uppercase letter → rejected\n   - No number → rejected\n   - Exactly meets minimum requirements → accepted\n\n4. **Password Reset Flow**: Click 'Forgot Password' → receive email → click reset link → set new password → login with new password. Verify: (a) old password no longer works, (b) reset link expires after use, (c) reset link expires after timeout.\n\n5. **Security Edge Cases**:\n   - SQL injection in email field (e.g., `' OR 1=1 --`)\n   - XSS payload in email field\n   - Concurrent login from two browsers\n   - Login attempt with email in different case (e.g., User@Email.com vs user@email.com)\n   - Empty email or password fields"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

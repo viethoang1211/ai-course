@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-classify-bugs",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "[\n  {\n    \"id\": \"BUG-103\",\n    \"severity\": \"Critical\",\n    \"component\": \"Security\",\n    \"type\": \"Security\",\n    \"priority_score\": 10,\n    \"reasoning\": \"Unauthorized access to admin panel with sensitive data is a critical security vulnerability that must be fixed immediately.\"\n  },\n  {\n    \"id\": \"BUG-101\",\n    \"severity\": \"High\",\n    \"component\": \"Upload\",\n    \"type\": \"Crash\",\n    \"priority_score\": 8,\n    \"reasoning\": \"App crash on file upload is a high-severity functional issue that blocks users from completing a core workflow.\"\n  },\n  {\n    \"id\": \"BUG-104\",\n    \"severity\": \"Medium\",\n    \"component\": \"Search\",\n    \"type\": \"Functional\",\n    \"priority_score\": 5,\n    \"reasoning\": \"Search failing for accented characters affects internationalization but has a workaround (use non-accented characters).\"\n  },\n  {\n    \"id\": \"BUG-102\",\n    \"severity\": \"Low\",\n    \"component\": \"UI/Design\",\n    \"type\": \"Visual\",\n    \"priority_score\": 2,\n    \"reasoning\": \"Minor color difference only visible on high-DPI displays with no functional impact.\"\n  }\n]"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

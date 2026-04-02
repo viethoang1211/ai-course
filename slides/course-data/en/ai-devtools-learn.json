@@ -1,0 +1,2218 @@
+{
+  "courseId": "ai-devtools-learn",
+  "courseName": "AI DevTools Learn",
+  "courseEmoji": "🛠️",
+  "courseSubtitle": "AI-Powered Developer Tools",
+  "accentColor": "8B5CF6",
+  "lang": "en",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "ai-basics-for-developers",
+      "moduleTitle": "AI Basics for Developers",
+      "painPoint": "Everyone on your team is talking about AI-assisted development. You've used ChatGPT in a browser to ask a few questions, maybe even pasted some code in. But you don't know how to move beyond that — how to integrate AI into your scripts, your editor, your CI pipeline. The gap between \"I tried asking ChatGPT\" and \"AI is part of my development process\" feels huge.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI Basics for Developers",
+          "content": {
+            "subtitle": "AI DevTools Learn — Module 01",
+            "tagline": "Understand how to make a basic LLM API call from Python"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand how to make a basic LLM API call from Python"
+              },
+              {
+                "number": "02",
+                "label": "Learn how AI can assist your day-to-day development workflow"
+              },
+              {
+                "number": "03",
+                "label": "See the difference between manually searching docs vs. as..."
+              },
+              {
+                "number": "04",
+                "label": "Set up the development environment for the rest of the co..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Everyone on your team is talking about AI-assisted development. You've used ChatGPT in a browser to ask a few questions, maybe even pasted some code in. But you don't know how to move beyond that — how to integrate AI into your scripts, your editor, your CI pipeline. The gap between \"I tried asking ChatGPT\" and \"AI is part of my development process\" feels huge.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand how to make a basic LLM API call fro...",
+              "Learn how AI can assist your day-to-day develop...",
+              "See the difference between manually searching d..."
+            ],
+            "verdict": "Module 01 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "What You're Actually Doing When You \"Use AI\"",
+          "content": {
+            "bullets": [
+              "Understand how to make a basic LLM API call from Python",
+              "Learn how AI can assist your day-to-day development workflow",
+              "An LLM API call is just an HTTP request — nothing magical"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "The Basic Pattern for Developer Tools",
+          "content": {
+            "bullets": [
+              "Learn how AI can assist your day-to-day development workflow",
+              "See the difference between manually searching docs vs. asking AI",
+              "AI can assist with code explanation, review, and generation from da..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Where AI Fits in the Developer Workflow",
+          "content": {
+            "bullets": [
+              "See the difference between manually searching docs vs. asking AI",
+              "Set up the development environment for the rest of the course",
+              "The `openai` Python package makes integration straightforward"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "Why This Matters for Developers",
+          "content": {
+            "bullets": [
+              "Set up the development environment for the rest of the course",
+              "Mock mode lets you explore examples without an API key"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "First AI Call for Developers",
+          "content": {
+            "language": "python",
+            "filename": "01_first_ai_call.py",
+            "snippet": "def retry(max_attempts=3, delay=1.0, backoff=2.0, exceptions=(Exception,)):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            attempt = 0\n            current_delay = delay\n            while attempt < max_attempts:\n                try:\n                    return func(*args, **kwargs)\n                except exceptions as e:\n                    attempt += 1\n                    if attempt == max_attempts:",
+            "annotations": [
+              "Key function: retry()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — First AI Call for Developers",
+          "content": {
+            "filePath": "ai-devtools-learn/01-ai-basics-for-developers/examples/01_first_ai_call.py",
+            "command": "python 01_first_ai_call.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Make your first LLM API call in a developer context",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "AI as a Development Assistant",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_as_dev_assistant.py",
+            "snippet": "def ask_dev_assistant(question: str, mock_file: str) -> str:\n    \"\"\"Send a question to the dev assistant and get a response.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": DEV_SYSTEM_PROMPT},\n        {\"role\": \"user\", \"content\": question},\n    ]\n\n    response = get_response(\n        mock_file=mock_file,\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,",
+            "annotations": [
+              "Key function: ask_dev_assistant()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Live Demo — AI as a Development Assistant",
+          "content": {
+            "filePath": "ai-devtools-learn/01-ai-basics-for-developers/examples/02_ai_as_dev_assistant.py",
+            "command": "python 02_ai_as_dev_assistant.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Use AI as a development assistant for code and architecture advice",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "A single LLM call has no memory of previous conversations",
+              "The AI doesn't know your specific codebase, conventions, or archite...",
+              "Responses can be inconsistent — same prompt, different answers",
+              "AI may hallucinate APIs, libraries, or patterns that don't exist"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Understand how to make a basic LLM API call fro...",
+              "Learn how AI can assist your day-to-day develop...",
+              "See the difference between manually searching d..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Understand how to make a basic LLM API call from Python",
+              "Step 2: Learn how AI can assist your day-to-day development wor",
+              "Step 3: See the difference between manually searching docs vs. "
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "An LLM API call is just an HTTP request — nothing magical"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can assist with code explanation, review, and generati..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The `openai` Python package makes integration straightfor..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Mock mode lets you explore examples without an API key"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Ai Code Review",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "ai-code-review",
+      "moduleTitle": "AI Code Review",
+      "painPoint": "Your team has 8 PRs waiting for review. Each reviewer catches different things. Junior devs miss security issues, senior devs don't comment on style. Reviews take 30-60 minutes per PR and quality depends on who's reviewing.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI Code Review",
+          "content": {
+            "subtitle": "AI DevTools Learn — Module 02",
+            "tagline": "Use AI to review code and get structured feedback"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to review code and get structured feedback"
+              },
+              {
+                "number": "02",
+                "label": "Improve review quality with project context and coding st..."
+              },
+              {
+                "number": "03",
+                "label": "Understand strengths and limitations of AI-assisted code ..."
+              },
+              {
+                "number": "04",
+                "label": "Learn prompt patterns for consistent review output"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your team has 8 PRs waiting for review. Each reviewer catches different things. Junior devs miss security issues, senior devs don't comment on style. Reviews take 30-60 minutes per PR and quality depends on who's reviewing.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to review code and get structured feedback",
+              "Improve review quality with project context and...",
+              "Understand strengths and limitations of AI-assi..."
+            ],
+            "verdict": "Module 02 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Review Pipeline",
+          "content": {
+            "bullets": [
+              "Use AI to review code and get structured feedback",
+              "Improve review quality with project context and coding standards",
+              "AI code review is a first pass, not a replacement for human review"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What AI Reviews Well vs. What Humans Do Better",
+          "content": {
+            "bullets": [
+              "Improve review quality with project context and coding standards",
+              "Understand strengths and limitations of AI-assisted code review",
+              "Structured prompts produce more actionable feedback"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Basic AI Code Review",
+          "content": {
+            "language": "python",
+            "filename": "01_basic_code_review.py",
+            "snippet": "def get_user(user_id):\n    conn = sqlite3.connect(\"prod.db\")\n    query = f\"SELECT * FROM users WHERE id = {user_id}\"\n    result = conn.execute(query).fetchone()\n    conn.close()\n    return {\"name\": result[0], \"email\": result[1], \"password\": result[2]}\n\ndef process_payment(amount, card_number):\n    print(f\"Processing payment: card={card_number}, amount={amount}\")\n    if amount > 0:\n        response = requests.post(\"http://payment-api.com/charge\",\n                                 json={\"amount\": amount, \"card\": card_number})",
+            "annotations": [
+              "Key function: get_user()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Basic AI Code Review",
+          "content": {
+            "filePath": "ai-devtools-learn/02-ai-code-review/examples/01_basic_code_review.py",
+            "command": "python 01_basic_code_review.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Get structured code review feedback from AI",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Code Review with Project Context",
+          "content": {
+            "language": "python",
+            "filename": "02_review_with_context.py",
+            "snippet": "def get_user(user_id):\n    conn = sqlite3.connect(\"prod.db\")\n    query = f\"SELECT * FROM users WHERE id = {user_id}\"\n    result = conn.execute(query).fetchone()\n    conn.close()\n    return {\"name\": result[0], \"email\": result[1], \"password\": result[2]}\n'''\n\n# ============================================================\n# STEP 2: Review with and without context\n# ============================================================\n",
+            "annotations": [
+              "Key function: get_user()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Code Review with Project Context",
+          "content": {
+            "filePath": "ai-devtools-learn/02-ai-code-review/examples/02_review_with_context.py",
+            "command": "python 02_review_with_context.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Improve reviews with project-specific context",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI doesn't know your runtime environment or deployment context",
+              "Complex business logic review still needs human judgment",
+              "AI may flag valid patterns as issues (false positives)",
+              "No access to your test suite to verify suggestions"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to review code and get structured feedback",
+              "Improve review quality with project context and...",
+              "Understand strengths and limitations of AI-assi..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to review code and get structured feedback",
+              "Step 2: Improve review quality with project context and coding ",
+              "Step 3: Understand strengths and limitations of AI-assisted cod"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI code review is a first pass, not a replacement for hum..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Structured prompts produce more actionable feedback"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Adding project context dramatically improves review quality"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Use AI for the tedious checks, humans for the judgment calls"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Refactoring Suggestions",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "refactoring-suggestions",
+      "moduleTitle": "Refactoring Suggestions",
+      "painPoint": "Your codebase has grown organically over 3 years. There are 500-line functions, duplicated logic across modules, and naming conventions from three different eras. A senior dev could spot refactoring opportunities, but they're busy. Junior devs don't know what to look for.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Refactoring Suggestions",
+          "content": {
+            "subtitle": "AI DevTools Learn — Module 03",
+            "tagline": "Use AI to detect code smells in existing code"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to detect code smells in existing code"
+              },
+              {
+                "number": "02",
+                "label": "Get actionable refactoring suggestions with before/after ..."
+              },
+              {
+                "number": "03",
+                "label": "Understand which refactoring patterns AI recommends well"
+              },
+              {
+                "number": "04",
+                "label": "Learn to prioritize refactoring based on AI risk assessment"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your codebase has grown organically over 3 years. There are 500-line functions, duplicated logic across modules, and naming conventions from three different eras. A senior dev could spot refactoring opportunities, but they're busy. Junior devs don't know what to look for.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to detect code smells in existing code",
+              "Get actionable refactoring suggestions with bef...",
+              "Understand which refactoring patterns AI recomm..."
+            ],
+            "verdict": "Module 03 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "code",
+          "title": "Detect Code Smells",
+          "content": {
+            "language": "python",
+            "filename": "01_detect_code_smells.py",
+            "snippet": "def process(data, t, flag1, flag2):\n    result = []\n    for item in data:\n        if t == \"A\":\n            if flag1:\n                val = item[\"price\"] * 0.9  # 10% discount\n                if flag2:\n                    val = val - 5  # extra $5 off\n                result.append({\"name\": item[\"name\"], \"final\": val, \"type\": \"discounted\"})\n            else:\n                val = item[\"price\"]\n                result.append({\"name\": item[\"name\"], \"final\": val, \"type\": \"regular\"})",
+            "annotations": [
+              "Key function: process()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "demo",
+          "title": "Live Demo — Detect Code Smells",
+          "content": {
+            "filePath": "ai-devtools-learn/03-refactoring-suggestions/examples/01_detect_code_smells.py",
+            "command": "python 01_detect_code_smells.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Detect code smells in sample code",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Suggest Refactoring",
+          "content": {
+            "language": "python",
+            "filename": "02_suggest_refactoring.py",
+            "snippet": "def send_notification(user, event_type):\n    if event_type == \"signup\":\n        subject = \"Welcome!\"\n        body = f\"Hi {user['name']}, welcome to our platform.\"\n        send_email(user[\"email\"], subject, body)\n        if user.get(\"phone\"):\n            send_sms(user[\"phone\"], f\"Welcome {user['name']}!\")\n        log_event(\"notification_sent\", {\"user\": user[\"id\"], \"type\": \"signup\"})\n    elif event_type == \"purchase\":\n        subject = \"Order Confirmed\"\n        body = f\"Hi {user['name']}, your order has been confirmed.\"\n        send_email(user[\"email\"], subject, body)",
+            "annotations": [
+              "Key function: send_notification()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Suggest Refactoring",
+          "content": {
+            "filePath": "ai-devtools-learn/03-refactoring-suggestions/examples/02_suggest_refactoring.py",
+            "command": "python 02_suggest_refactoring.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Get refactoring suggestions with before/after",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI may suggest over-engineering for simple code",
+              "Refactoring suggestions don't account for runtime behavior",
+              "Complex refactorings need human oversight for correctness"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to detect code smells in existing code",
+              "Get actionable refactoring suggestions with bef...",
+              "Understand which refactoring patterns AI recomm..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to detect code smells in existing code",
+              "Step 2: Get actionable refactoring suggestions with before/afte",
+              "Step 3: Understand which refactoring patterns AI recommends wel"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Key Insights",
+          "content": {
+            "bullets": [
+              "AI can identify code smells that become invisible to developers who...",
+              "Structured prompts help AI provide consistent, actionable refactori...",
+              "Always run tests after applying AI-suggested refactoring",
+              "Start with the highest-impact, lowest-risk suggestions"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Looking Ahead",
+          "content": {
+            "bullets": [
+              "Next: Module 04 — Documentation Generation",
+              "Current skills build directly into next module",
+              "Practice these patterns before moving on"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaArrowRight"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can identify code smells that become invisible to deve..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Structured prompts help AI provide consistent, actionable..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always run tests after applying AI-suggested refactoring"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Start with the highest-impact, lowest-risk suggestions"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Documentation Generation",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "documentation-generation",
+      "moduleTitle": "Documentation Generation",
+      "painPoint": "Your codebase has 200 functions and 30 of them have docstrings. The README was last updated six months ago. New team members spend hours figuring out what modules do because there's no documentation. Every sprint, \"update docs\" gets deprioritized in favor of feature work.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Documentation Generation",
+          "content": {
+            "subtitle": "AI DevTools Learn — Module 04",
+            "tagline": "Use AI to generate docstrings for undocumented functions"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to generate docstrings for undocumented functions"
+              },
+              {
+                "number": "02",
+                "label": "Auto-generate README files from code analysis"
+              },
+              {
+                "number": "03",
+                "label": "Create changelogs from git commit messages"
+              },
+              {
+                "number": "04",
+                "label": "Understand when AI-generated docs need human editing"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your codebase has 200 functions and 30 of them have docstrings. The README was last updated six months ago. New team members spend hours figuring out what modules do because there's no documentation. Every sprint, \"update docs\" gets deprioritized in favor of feature work.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to generate docstrings for undocumented ...",
+              "Auto-generate README files from code analysis",
+              "Create changelogs from git commit messages"
+            ],
+            "verdict": "Module 04 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Documentation Pipeline",
+          "content": {
+            "bullets": [
+              "Use AI to generate docstrings for undocumented functions",
+              "Auto-generate README files from code analysis",
+              "AI-generated docs are a first draft, not a finished product"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What AI Generates Well vs. What Needs Human Touch",
+          "content": {
+            "bullets": [
+              "Auto-generate README files from code analysis",
+              "Create changelogs from git commit messages",
+              "Docstring generation works best when function signatures are clear"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Generate Docstrings",
+          "content": {
+            "language": "python",
+            "filename": "01_generate_docstrings.py",
+            "snippet": "def retry(max_attempts=3, delay=1.0, backoff=2.0, exceptions=(Exception,)):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            attempts = 0\n            current_delay = delay\n            while attempts < max_attempts:\n                try:\n                    return func(*args, **kwargs)\n                except exceptions as e:\n                    attempts += 1\n                    if attempts == max_attempts:",
+            "annotations": [
+              "Key function: retry()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Generate Docstrings",
+          "content": {
+            "filePath": "ai-devtools-learn/04-documentation-generation/examples/01_generate_docstrings.py",
+            "command": "python 01_generate_docstrings.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate docstrings for undocumented functions",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "README Generator",
+          "content": {
+            "language": "python",
+            "filename": "02_readme_generator.py",
+            "snippet": "def generate_readme(project: dict) -> str:\n    messages = [{\"role\": \"user\", \"content\": README_PROMPT.format(**project)}]\n    response = get_response(\n        mock_file=\"04-documentation-generation/examples/mock_data/02_readme_generator_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=1500,\n        ),\n    )\n    return get_mock_content(response)\n\n\nif __name__ == \"__main__\":",
+            "annotations": [
+              "Key function: generate_readme()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — README Generator",
+          "content": {
+            "filePath": "ai-devtools-learn/04-documentation-generation/examples/02_readme_generator.py",
+            "command": "python 02_readme_generator.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate a README from code analysis",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Changelog from Commits",
+          "content": {
+            "language": "python",
+            "filename": "03_changelog_from_commits.py",
+            "snippet": "def generate_changelog(commits: list) -> str:\n    commits_text = \"\\n\".join(f\"- {c}\" for c in commits)\n    messages = [{\"role\": \"user\", \"content\": CHANGELOG_PROMPT.format(commits=commits_text)}]\n    response = get_response(\n        mock_file=\"04-documentation-generation/examples/mock_data/03_changelog_from_commits_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=1000,\n        ),\n    )\n    return get_mock_content(response)\n\n",
+            "annotations": [
+              "Key function: generate_changelog()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Live Demo — Changelog from Commits",
+          "content": {
+            "filePath": "ai-devtools-learn/04-documentation-generation/examples/03_changelog_from_commits.py",
+            "command": "python 03_changelog_from_commits.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate a changelog from git commit messages",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI infers intent from code, but can guess wrong on business purpose",
+              "Generated docs may describe \"what\" but miss \"why\"",
+              "Complex algorithms may get oversimplified explanations",
+              "AI doesn't know your team's documentation style guide"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to generate docstrings for undocumented ...",
+              "Auto-generate README files from code analysis",
+              "Create changelogs from git commit messages"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to generate docstrings for undocumented function",
+              "Step 2: Auto-generate README files from code analysis",
+              "Step 3: Create changelogs from git commit messages"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI-generated docs are a first draft, not a finished product"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Docstring generation works best when function signatures ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "README generation from code gives new team members a star..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Changelog generation turns messy commit histories into re..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Pr Analysis",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "pr-analysis",
+      "moduleTitle": "PR Analysis & Summarization",
+      "painPoint": "A teammate opens a 47-file PR with 1,200 lines changed. You're assigned to review it. You scroll through diffs for 45 minutes, lose context, re-read the same file three times, and still aren't sure what the PR actually does at a high level. Critical changes hide in the noise. Risky modifications slip through.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "PR Analysis & Summarization",
+          "content": {
+            "subtitle": "AI DevTools Learn — Module 05",
+            "tagline": "Use AI to summarize large pull requests into digestible overviews"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to summarize large pull requests into digestible o..."
+              },
+              {
+                "number": "02",
+                "label": "Analyze PRs for risk: breaking changes, security issues, ..."
+              },
+              {
+                "number": "03",
+                "label": "Learn prompt patterns for consistent PR analysis output"
+              },
+              {
+                "number": "04",
+                "label": "Understand how AI triage helps reviewers focus on what ma..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "A teammate opens a 47-file PR with 1,200 lines changed. You're assigned to review it. You scroll through diffs for 45 minutes, lose context, re-read the same file three times, and still aren't sure what the PR actually does at a high level. Critical changes hide in the noise. Risky modifications slip through.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to summarize large pull requests into di...",
+              "Analyze PRs for risk: breaking changes, securit...",
+              "Learn prompt patterns for consistent PR analysi..."
+            ],
+            "verdict": "Module 05 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The PR Review Pipeline",
+          "content": {
+            "bullets": [
+              "Use AI to summarize large pull requests into digestible overviews",
+              "Analyze PRs for risk: breaking changes, security issues, complexity",
+              "AI PR summaries save reviewers 30+ minutes on large PRs"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What AI Catches in PRs vs. What Humans Catch",
+          "content": {
+            "bullets": [
+              "Analyze PRs for risk: breaking changes, security issues, complexity",
+              "Learn prompt patterns for consistent PR analysis output",
+              "Risk analysis highlights the 3 files that matter in a 47-file PR"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "PR Summary",
+          "content": {
+            "language": "python",
+            "filename": "01_pr_summary.py",
+            "snippet": "def summarize_pr(pr: dict) -> str:\n    files_text = \"\\n\".join(f\"  {f}\" for f in pr[\"files\"])\n    messages = [{\"role\": \"user\", \"content\": SUMMARY_PROMPT.format(\n        files=files_text, **{k: v for k, v in pr.items() if k != \"files\"}\n    )}]\n    response = get_response(\n        mock_file=\"05-pr-analysis/examples/mock_data/01_pr_summary_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=1000,\n        ),\n    )\n    return get_mock_content(response)",
+            "annotations": [
+              "Key function: summarize_pr()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — PR Summary",
+          "content": {
+            "filePath": "ai-devtools-learn/05-pr-analysis/examples/01_pr_summary.py",
+            "command": "python 01_pr_summary.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Summarize a large PR diff into a concise overview",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "PR Risk Analysis",
+          "content": {
+            "language": "python",
+            "filename": "02_pr_risk_analysis.py",
+            "snippet": "def analyze_pr_risk(diff: str) -> str:\n    messages = [{\"role\": \"user\", \"content\": RISK_PROMPT.format(diff=diff)}]\n    response = get_response(\n        mock_file=\"05-pr-analysis/examples/mock_data/02_pr_risk_analysis_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.2, max_tokens=1000,\n        ),\n    )\n    return get_mock_content(response)\n\n\nif __name__ == \"__main__\":",
+            "annotations": [
+              "Key function: analyze_pr_risk()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — PR Risk Analysis",
+          "content": {
+            "filePath": "ai-devtools-learn/05-pr-analysis/examples/02_pr_risk_analysis.py",
+            "command": "python 02_pr_risk_analysis.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Analyze PR risk: breaking changes, security, complexity",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI doesn't know your deployment pipeline or rollback procedures",
+              "Business impact of changes requires domain knowledge",
+              "AI may miss subtle breaking changes in dynamic languages",
+              "Risk scores are heuristic, not deterministic"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to summarize large pull requests into di...",
+              "Analyze PRs for risk: breaking changes, securit...",
+              "Learn prompt patterns for consistent PR analysi..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to summarize large pull requests into digestible",
+              "Step 2: Analyze PRs for risk: breaking changes, security issues",
+              "Step 3: Learn prompt patterns for consistent PR analysis output"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI PR summaries save reviewers 30+ minutes on large PRs"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Risk analysis highlights the 3 files that matter in a 47-..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Structured prompts produce consistent, actionable PR anal..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI triage is a force multiplier — not a replacement for h..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Code Explanation",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "code-explanation",
+      "moduleTitle": "Code Explanation & Onboarding",
+      "painPoint": "You join a new team or pick up a ticket in a service you've never touched. The code has no comments, minimal docs, and the original author left six months ago. You spend three days reading code, drawing diagrams on a whiteboard, and asking teammates questions before you can make a confident change.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Code Explanation & Onboarding",
+          "content": {
+            "subtitle": "AI DevTools Learn — Module 06",
+            "tagline": "Use AI to explain complex code in plain language"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to explain complex code in plain language"
+              },
+              {
+                "number": "02",
+                "label": "Navigate unfamiliar codebases with AI-guided exploration"
+              },
+              {
+                "number": "03",
+                "label": "Generate explanations at different levels of detail"
+              },
+              {
+                "number": "04",
+                "label": "Accelerate developer onboarding with AI assistance"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You join a new team or pick up a ticket in a service you've never touched. The code has no comments, minimal docs, and the original author left six months ago. You spend three days reading code, drawing diagrams on a whiteboard, and asking teammates questions before you can make a confident change.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to explain complex code in plain language",
+              "Navigate unfamiliar codebases with AI-guided ex...",
+              "Generate explanations at different levels of de..."
+            ],
+            "verdict": "Module 06 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Explanation Pipeline",
+          "content": {
+            "bullets": [
+              "Use AI to explain complex code in plain language",
+              "Navigate unfamiliar codebases with AI-guided exploration",
+              "AI code explanation dramatically reduces onboarding time"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Explanation Levels",
+          "content": {
+            "bullets": [
+              "Navigate unfamiliar codebases with AI-guided exploration",
+              "Generate explanations at different levels of detail",
+              "Ask for explanations at the right level for your audience"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Explain Code",
+          "content": {
+            "language": "python",
+            "filename": "01_explain_code.py",
+            "snippet": "class RateLimiter:\n    def __init__(self, max_requests, window_seconds):\n        self._max = max_requests\n        self._window = window_seconds\n        self._requests = defaultdict(list)\n\n    def allow(self, client_id):\n        now = time.time()\n        cutoff = now - self._window\n        self._requests[client_id] = [\n            t for t in self._requests[client_id] if t > cutoff\n        ]",
+            "annotations": [
+              "Key function: RateLimiter()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Explain Code",
+          "content": {
+            "filePath": "ai-devtools-learn/06-code-explanation/examples/01_explain_code.py",
+            "command": "python 01_explain_code.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Get plain-language explanations of complex code",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Codebase Navigator",
+          "content": {
+            "language": "python",
+            "filename": "02_codebase_navigator.py",
+            "snippet": "def ask_about_codebase(question: str) -> str:\n    messages = [{\"role\": \"user\", \"content\": NAVIGATE_PROMPT.format(\n        context=CODEBASE_CONTEXT, question=question\n    )}]\n    response = get_response(\n        mock_file=\"06-code-explanation/examples/mock_data/02_codebase_navigator_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=800,\n        ),\n    )\n    return get_mock_content(response)\n",
+            "annotations": [
+              "Key function: ask_about_codebase()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Codebase Navigator",
+          "content": {
+            "filePath": "ai-devtools-learn/06-code-explanation/examples/02_codebase_navigator.py",
+            "command": "python 02_codebase_navigator.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Navigate an unfamiliar codebase with AI guidance",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI explains code structure but may miss business intent",
+              "Complex state machines or side effects can confuse explanations",
+              "AI doesn't know runtime behavior, only static code",
+              "Explanations of obfuscated or minified code may be unreliable"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to explain complex code in plain language",
+              "Navigate unfamiliar codebases with AI-guided ex...",
+              "Generate explanations at different levels of de..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to explain complex code in plain language",
+              "Step 2: Navigate unfamiliar codebases with AI-guided exploratio",
+              "Step 3: Generate explanations at different levels of detail"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI code explanation dramatically reduces onboarding time"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Ask for explanations at the right level for your audience"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Use AI as a starting point, then verify with tests and ru..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Codebase navigation with AI is like having a senior engin..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Ai Assisted Debugging",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "ai-assisted-debugging",
+      "moduleTitle": "AI-Assisted Debugging",
+      "painPoint": "It's 2am and your production service is throwing `NullPointerException` 400 times per minute. The stack trace points to a library you've never opened. You paste the error into Google, find a Stack Overflow answer from 2019 that doesn't match your version, try three things that don't work, and finally find the fix in a GitHub issue comment buried 47 replies deep. Two hours wasted.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI-Assisted Debugging",
+          "content": {
+            "subtitle": "AI DevTools Learn — Module 07",
+            "tagline": "Use AI to analyze error messages and stack traces"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to analyze error messages and stack traces"
+              },
+              {
+                "number": "02",
+                "label": "Get actionable fix suggestions for common and obscure bugs"
+              },
+              {
+                "number": "03",
+                "label": "Learn prompt patterns for effective debugging assistance"
+              },
+              {
+                "number": "04",
+                "label": "Understand when AI debugging helps vs. when you need trad..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "It's 2am and your production service is throwing `NullPointerException` 400 times per minute. The stack trace points to a library you've never opened. You paste the error into Google, find a Stack Overflow answer from 2019 that doesn't match your version, try three things that don't work, and finally find the fix in a GitHub issue comment buried 47 replies deep. Two hours wasted.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to analyze error messages and stack traces",
+              "Get actionable fix suggestions for common and o...",
+              "Learn prompt patterns for effective debugging a..."
+            ],
+            "verdict": "Module 07 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Debugging Pipeline",
+          "content": {
+            "bullets": [
+              "Use AI to analyze error messages and stack traces",
+              "Get actionable fix suggestions for common and obscure bugs",
+              "AI debugging turns cryptic stack traces into actionable explanations"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Debugging vs. Traditional Debugging",
+          "content": {
+            "bullets": [
+              "Get actionable fix suggestions for common and obscure bugs",
+              "Learn prompt patterns for effective debugging assistance",
+              "Providing code context alongside errors dramatically improves sugge..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Error Analysis",
+          "content": {
+            "language": "python",
+            "filename": "01_error_analysis.py",
+            "snippet": "def analyze_error(error: str) -> str:\n    messages = [{\"role\": \"user\", \"content\": ANALYZE_PROMPT.format(error=error)}]\n    response = get_response(\n        mock_file=\"07-ai-assisted-debugging/examples/mock_data/01_error_analysis_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.2, max_tokens=1000,\n        ),\n    )\n    return get_mock_content(response)\n\n\nif __name__ == \"__main__\":",
+            "annotations": [
+              "Key function: analyze_error()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Error Analysis",
+          "content": {
+            "filePath": "ai-devtools-learn/07-ai-assisted-debugging/examples/01_error_analysis.py",
+            "command": "python 01_error_analysis.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Analyze error messages and stack traces with AI",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Fix Suggestions",
+          "content": {
+            "language": "python",
+            "filename": "02_fix_suggestions.py",
+            "snippet": "def calculate_discount(items, coupon_code):\n    \"\"\"Apply coupon discount to items.\"\"\"\n    subtotal = sum(item[\"price\"] * item[\"qty\"] for item in items)\n    coupon = db.get_coupon(coupon_code)\n    discounted = subtotal * (1 - coupon.discount_percent / 100)\n    return round(discounted, 2)\n'''\n\nBUG_REPORT = \"\"\"\nBug: calculate_discount crashes with AttributeError: 'NoneType' has no attribute 'discount_percent'\nWhen: User enters invalid coupon code \"EXPIRED2024\"\nExpected: Should return original subtotal or error message",
+            "annotations": [
+              "Key function: calculate_discount()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Fix Suggestions",
+          "content": {
+            "filePath": "ai-devtools-learn/07-ai-assisted-debugging/examples/02_fix_suggestions.py",
+            "command": "python 02_fix_suggestions.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Get ranked fix suggestions for bugs",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI can't reproduce the bug or inspect runtime state",
+              "Race conditions and timing bugs are hard to diagnose from code alone",
+              "AI may suggest fixes that address symptoms, not root causes",
+              "Environment-specific issues (OS, network, config) need human invest..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to analyze error messages and stack traces",
+              "Get actionable fix suggestions for common and o...",
+              "Learn prompt patterns for effective debugging a..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to analyze error messages and stack traces",
+              "Step 2: Get actionable fix suggestions for common and obscure b",
+              "Step 3: Learn prompt patterns for effective debugging assistanc"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI debugging turns cryptic stack traces into actionable e..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Providing code context alongside errors dramatically impr..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI ranks fixes by likelihood — try the top suggestion first"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Combine AI analysis with traditional debugging for best r..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Dev Workflow Integration",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "dev-workflow-integration",
+      "moduleTitle": "Dev Workflow Integration",
+      "painPoint": "You've learned to use AI for code review, refactoring, documentation, and debugging — but each one is a separate script, a separate prompt, a separate copy-paste. Running all of them on a single PR means five manual steps. What you want is one command that does it all: review the code, suggest improvements, generate docs, and produce a summary.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Dev Workflow Integration",
+          "content": {
+            "subtitle": "AI DevTools Learn — Module 08",
+            "tagline": "Chain multiple AI dev tools into an integrated pipeline"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Chain multiple AI dev tools into an integrated pipeline"
+              },
+              {
+                "number": "02",
+                "label": "Build a complete AI dev assistant that reviews, refactors..."
+              },
+              {
+                "number": "03",
+                "label": "Learn orchestration patterns for multi-step AI workflows"
+              },
+              {
+                "number": "04",
+                "label": "Understand trade-offs in pipeline design and error handling"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You've learned to use AI for code review, refactoring, documentation, and debugging — but each one is a separate script, a separate prompt, a separate copy-paste. Running all of them on a single PR means five manual steps. What you want is one command that does it all: review the code, suggest improvements, generate docs, and produce a summary.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Chain multiple AI dev tools into an integrated ...",
+              "Build a complete AI dev assistant that reviews,...",
+              "Learn orchestration patterns for multi-step AI ..."
+            ],
+            "verdict": "Module 08 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Pipeline Architecture",
+          "content": {
+            "bullets": [
+              "Chain multiple AI dev tools into an integrated pipeline",
+              "Build a complete AI dev assistant that reviews, refactors, and docu...",
+              "Pipelines beat mega-prompts for complex, multi-step AI workflows"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Pipeline vs. Monolith",
+          "content": {
+            "bullets": [
+              "Build a complete AI dev assistant that reviews, refactors, and docu...",
+              "Learn orchestration patterns for multi-step AI workflows",
+              "Each stage should have clear inputs, outputs, and error handling"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Review Pipeline",
+          "content": {
+            "language": "python",
+            "filename": "01_review_pipeline.py",
+            "snippet": "def proc(d):\n    r = []\n    for i in d:\n        if i[\"status\"] == \"active\":\n            r.append({\"n\": i[\"name\"], \"e\": i[\"email\"]})\n    return r\n'''\n\n# ============================================================\n# STEP 2: Pipeline stages\n# ============================================================\n",
+            "annotations": [
+              "Key function: proc()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Review Pipeline",
+          "content": {
+            "filePath": "ai-devtools-learn/08-dev-workflow-integration/examples/01_review_pipeline.py",
+            "command": "python 01_review_pipeline.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Chain code review + refactoring + docs into a pipeline",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "AI Dev Assistant",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_dev_assistant.py",
+            "snippet": "def ask_assistant(question: str) -> str:\n    messages = [\n        {\"role\": \"system\", \"content\": ASSISTANT_SYSTEM},\n        {\"role\": \"user\", \"content\": question},\n    ]\n    response = get_response(\n        mock_file=\"08-dev-workflow-integration/examples/mock_data/02_ai_dev_assistant_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=800,\n        ),\n    )\n    return get_mock_content(response)",
+            "annotations": [
+              "Key function: ask_assistant()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — AI Dev Assistant",
+          "content": {
+            "filePath": "ai-devtools-learn/08-dev-workflow-integration/examples/02_ai_dev_assistant.py",
+            "command": "python 02_ai_dev_assistant.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a full AI dev assistant combining all capabilities",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Pipeline failures cascade — one bad stage can corrupt downstream re...",
+              "Total latency is the sum of all stages (no free parallelism yet)",
+              "Prompt context windows limit how much code fits in a single pipelin...",
+              "Integration testing across stages requires careful mock design"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Chain multiple AI dev tools into an integrated ...",
+              "Build a complete AI dev assistant that reviews,...",
+              "Learn orchestration patterns for multi-step AI ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Chain multiple AI dev tools into an integrated pipeline",
+              "Step 2: Build a complete AI dev assistant that reviews, refacto",
+              "Step 3: Learn orchestration patterns for multi-step AI workflow"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Pipelines beat mega-prompts for complex, multi-step AI wo..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Each stage should have clear inputs, outputs, and error h..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "A full AI dev assistant is just a well-orchestrated pipeline"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Start with two stages, then add more as you validate each..."
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "You've covered all modules — time to apply these skills."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

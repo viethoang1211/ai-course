@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-explore-ui-flows",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Exploration Plan for E-Commerce Web App\n\n### 🔴 High Priority Flows\n\n**EXP-01**: Checkout with empty cart\n- Navigate directly to /checkout without adding items\n- Expected: Redirect to cart page or show \"Cart is empty\" message\n- Risk: May throw unhandled error or show broken layout\n\n**EXP-02**: Add to cart during price update\n- Add item to cart, then trigger a price change (simulate via back-end)\n- Navigate to checkout\n- Expected: Cart reflects updated price or notifies user of change\n- Risk: Stale price charged to customer\n\n**EXP-03**: Search with special characters\n- Enter `<script>alert('xss')</script>` in search bar\n- Enter `'; DROP TABLE products; --` in search bar\n- Expected: Input sanitized, no script execution, no SQL error\n- Risk: XSS or SQL injection vulnerability\n\n### 🟡 Medium Priority Flows\n\n**EXP-04**: Rapid double-click on \"Place Order\" button\n- Add items to cart, proceed to checkout, double-click Place Order quickly\n- Expected: Only one order created, second click ignored or blocked\n- Risk: Duplicate orders and double charges\n\n**EXP-05**: Browser back button after payment\n- Complete a payment, then press browser Back button\n- Expected: User sees order confirmation, not a re-submit prompt\n- Risk: Payment re-submitted or confusing state\n\n**EXP-06**: Session timeout during checkout\n- Begin checkout, wait for session to expire, then click \"Place Order\"\n- Expected: Redirect to login with cart preserved\n- Risk: Lost cart contents or partial order\n\n**EXP-07**: Login form edge cases\n- Try email with unicode characters: `tëst@exämple.com`\n- Try password at maximum length (128+ chars)\n- Try login with leading/trailing spaces in email\n- Expected: Proper validation messages, no server errors\n\n### 🟢 Lower Priority (Unusual Flows)\n\n**EXP-08**: Product page with zero inventory\n- Navigate to a product that has 0 stock\n- Try adding it to cart via direct API call\n- Expected: \"Out of stock\" shown, API rejects the add-to-cart\n- Risk: Overselling\n\n**EXP-09**: Simultaneous account operations\n- Open two tabs: change email in one, change password in the other\n- Submit both at the same time\n- Expected: Both changes apply cleanly or one is rejected with a message\n- Risk: Race condition corrupting user profile\n\n**EXP-10**: Navigation state after network error\n- Start loading the product list, then disconnect network\n- Reconnect and retry\n- Expected: Graceful error message, then successful reload\n- Risk: Spinner stuck forever or partial content displayed\n\n### Summary\n\n| Priority | Count | Focus Area |\n|----------|-------|------------|\n| High     | 3     | Security, data integrity, core checkout |\n| Medium   | 4     | UX edge cases, session handling, form validation |\n| Low      | 3     | Concurrency, network resilience, inventory |"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-detect-code-smells",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Code Smells Detected\n\n### 1. 👃 Poor Naming (Severity: High)\n- **Location**: Function name `process`, parameters `t`, `flag1`, `flag2`\n- **Why It's Bad**: Impossible to understand what the function does without reading every line. What is `t`? What do the flags mean?\n- **Quick Fix**: Rename to `calculate_pricing(products, customer_type, has_discount, has_extra_coupon)`\n\n### 2. 👃 Magic Numbers (Severity: Medium)\n- **Location**: `0.9`, `0.85`, `0.95`, `5`\n- **Why It's Bad**: No one knows what these numbers mean. If discount rates change, you have to hunt through nested conditionals.\n- **Quick Fix**: Extract as constants: `TIER_A_DISCOUNT = 0.10`, `EXTRA_COUPON_AMOUNT = 5`\n\n### 3. 👃 Deeply Nested Conditionals (Severity: High)\n- **Location**: 3 levels of nesting (`if t → if flag1 → if flag2`)\n- **Why It's Bad**: Cyclomatic complexity is high. Hard to trace which path produces which result.\n- **Quick Fix**: Use early returns, a strategy pattern, or a lookup table for discount rates.\n\n### 4. 👃 Code Duplication (Severity: Medium)\n- **Location**: `result.append({\"name\": item[\"name\"], \"final\": val, \"type\": ...})` appears 5 times\n- **Why It's Bad**: If the output format changes, you must update 5 places.\n- **Quick Fix**: Extract a `make_result(item, val, item_type)` helper.\n\n### 5. 👃 Feature Envy / God Function (Severity: Medium)\n- **Location**: Entire function\n- **Why It's Bad**: One function handles all pricing logic for all customer types. Adding a new type means modifying this function.\n- **Quick Fix**: Use a dictionary mapping customer types to pricing strategies."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

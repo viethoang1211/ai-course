@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-generate-test-cases",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## 1. Positive Tests (Happy Path)\n\n**TC-P01**: Add a single product to the cart\n- **Steps**: 1. Navigate to product page 2. Click \"Add to Cart\" 3. Open cart\n- **Expected**: Product appears in cart with quantity 1, subtotal matches product price\n\n**TC-P02**: Update item quantity\n- **Steps**: 1. Add product to cart 2. Change quantity to 5 3. Verify totals\n- **Expected**: Quantity updates to 5, subtotal = price × 5, tax = subtotal × 8%, total = subtotal + tax\n\n**TC-P03**: Apply a valid coupon code\n- **Steps**: 1. Add items to cart 2. Enter valid coupon code (e.g., SAVE20 for 20% off) 3. Click Apply\n- **Expected**: Discount applied to subtotal, tax recalculated on discounted amount, total reflects discount\n\n**TC-P04**: Cart persists across sessions\n- **Steps**: 1. Add items to cart 2. Close browser 3. Reopen and navigate to cart\n- **Expected**: All items, quantities, and coupon still present\n\n## 2. Negative Tests (Error Conditions)\n\n**TC-N01**: Apply invalid coupon code\n- **Steps**: 1. Add items to cart 2. Enter \"INVALIDCODE\" 3. Click Apply\n- **Expected**: Error message \"Invalid coupon code\", no discount applied\n\n**TC-N02**: Apply second coupon when one is active\n- **Steps**: 1. Apply valid coupon SAVE20 2. Try to apply another coupon SAVE10\n- **Expected**: Error or prompt to replace — only one coupon allowed\n\n**TC-N03**: Set quantity to 0\n- **Steps**: 1. Add product to cart 2. Change quantity to 0\n- **Expected**: Item is removed from cart OR error message — depends on implementation\n\n## 3. Boundary Tests (Edge Values)\n\n**TC-B01**: Set quantity to maximum (99)\n- **Steps**: 1. Add product to cart 2. Set quantity to 99\n- **Expected**: Quantity accepted, totals calculated correctly for 99 items\n\n**TC-B02**: Set quantity to 100 (exceeds maximum)\n- **Steps**: 1. Add product to cart 2. Try to set quantity to 100\n- **Expected**: Rejected with message \"Maximum quantity is 99\"\n\n**TC-B03**: Set quantity to 1 (minimum)\n- **Steps**: 1. Add product with quantity 5 2. Change to 1\n- **Expected**: Quantity updates to 1, totals recalculated\n\n## 4. Integration Tests\n\n**TC-I01**: Tax calculation with coupon\n- **Steps**: 1. Add $100 item 2. Apply 20% coupon 3. Verify tax and total\n- **Expected**: Subtotal=$100, Discount=$20, Taxable=$80, Tax=$6.40, Total=$86.40\n\n**TC-I02**: Empty cart shows Continue Shopping link\n- **Steps**: 1. Add item to cart 2. Remove all items 3. Verify empty state\n- **Expected**: Cart shows \"Your cart is empty\" with \"Continue Shopping\" link\n\n**TC-I03**: Cart persistence with coupon across sessions\n- **Steps**: 1. Add items and apply coupon 2. Close browser 3. Return to cart\n- **Expected**: Items AND coupon discount are preserved"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

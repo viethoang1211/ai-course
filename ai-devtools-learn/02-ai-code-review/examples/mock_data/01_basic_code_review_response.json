@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-basic-code-review",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Code Review Results\n\n### 1. 🔴 Critical — Security: SQL Injection\n- **Category**: Security\n- **Line/Area**: `get_user()` — f-string in SQL query\n- **Issue**: `f\"SELECT * FROM users WHERE id = {user_id}\"` is vulnerable to SQL injection. An attacker can pass `1 OR 1=1` to dump all users.\n- **Fix**: Use parameterized queries: `conn.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))`\n\n### 2. 🔴 Critical — Security: Password Exposure\n- **Category**: Security\n- **Line/Area**: `get_user()` return statement\n- **Issue**: Returns the raw password in the response dict. Passwords should never be sent to clients.\n- **Fix**: Remove password from return: `return {\"name\": result[0], \"email\": result[1]}`\n\n### 3. 🔴 Critical — Security: Credential Logging\n- **Category**: Security\n- **Line/Area**: `process_payment()` print statement\n- **Issue**: `print(f\"card={card_number}\")` logs the full card number. This violates PCI-DSS compliance.\n- **Fix**: Mask card number: `print(f\"card=****{card_number[-4:]}\")`\n\n### 4. 🟠 High — Security: HTTP Instead of HTTPS\n- **Category**: Security\n- **Line/Area**: `process_payment()` — requests.post URL\n- **Issue**: Using `http://` for payment API sends card data in plaintext.\n- **Fix**: Use `https://payment-api.com/charge`\n\n### 5. 🟡 Medium — Bug: No Error Handling\n- **Category**: Bug\n- **Line/Area**: Both functions\n- **Issue**: No try/except. If DB query returns None or API call fails, code will crash with unhelpful error.\n- **Fix**: Add error handling for None results and network failures.\n\n### 6. 🟡 Medium — Maintainability: Resource Leak\n- **Category**: Maintainability\n- **Line/Area**: `get_user()` — manual conn.close()\n- **Issue**: If an exception occurs before `conn.close()`, the connection leaks.\n- **Fix**: Use context manager: `with sqlite3.connect(\"prod.db\") as conn:`"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

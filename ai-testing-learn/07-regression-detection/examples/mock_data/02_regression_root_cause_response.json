@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-regression-root-cause",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Regression Root Cause Analysis\n\n### 1. Primary Suspect\n\n**Commit def5678** — \"Refactor auth from sessions to JWT tokens\" by bob\n\n### 2. Confidence: 🟢 HIGH\n\nAll three failing tests are directly related to authentication, and this commit explicitly changes the authentication mechanism from sessions to JWT.\n\n### 3. Evidence\n\nStrong correlation between test errors and this commit:\n\n| Test Failure | Error Keyword | Commit Connection |\n|---|---|---|\n| `test_login_returns_token` | Expected `session_id`, got `access_token` | Commit changes sessions → JWT tokens |\n| `test_authenticated_endpoint_access` | Cookie `session_id` not recognized | Commit changes auth from cookies to Bearer headers |\n| `test_logout_destroys_session` | `destroy_session` → `revoke_token` | Commit renamed the method |\n\nThe other commits are unrelated:\n- abc1234 (image thumbnails) — no auth files touched\n- ghi9012 (search caching) — no auth files touched\n- jkl3456 (email typos) — no auth files touched\n\n### 4. Recommended Fix\n\n**Option A (quick fix)**: Update the failing tests to use the new JWT-based API:\n- Use `Authorization: Bearer <token>` instead of `Cookie: session_id`\n- Assert on `access_token` instead of `session_id`\n- Use `revoke_token()` instead of `destroy_session()`\n\n**Option B (if JWT migration was unintended)**: Revert commit def5678 and deploy a hotfix.\n\n### 5. Secondary Investigation\n\nNone needed — all three failures point conclusively to the auth refactor. No other commits touch authentication code."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

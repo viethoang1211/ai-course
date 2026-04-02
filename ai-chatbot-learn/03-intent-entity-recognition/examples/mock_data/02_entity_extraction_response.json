@@ -1,0 +1,1 @@
+{"id":"mock-entity","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"{\"person_names\": [\"Sarah\", \"John\"], \"locations\": [\"Google HQ\"], \"dates\": [\"next Tuesday at 3pm\"], \"amounts\": [], \"organizations\": [\"Google\"]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

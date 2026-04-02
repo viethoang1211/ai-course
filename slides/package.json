@@ -1,0 +1,17 @@
+{
+  "name": "ai-course-slides",
+  "version": "1.0.0",
+  "description": "PowerPoint slide deck and teaching script generator for AI courses",
+  "private": true,
+  "scripts": {
+    "generate:slides": "node generate-slides.js",
+    "generate:scripts": "node generate-scripts.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "^3.12.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.12.0",
+    "sharp": "^0.33.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-change-impact-analysis",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Change Impact Assessment\n\n### Commit a1b2c3d — Fix pagination offset calculation (alice)\n\n- **Risk Level**: Medium\n- **Affected Areas**: Product search, any feature using paginated results\n- **Tests to Run**: SearchTests (all), ProductListTests\n- **Regression Risk**: Pagination was broken (page 1 returned page 2 results). The fix changes the offset formula. Risk: other code might have been compensating for the old broken behavior.\n\n### Commit e4f5g6h — Update payment timeout 10s → 30s (bob)\n\n- **Risk Level**: Low\n- **Affected Areas**: Payment processing, checkout flow\n- **Tests to Run**: PaymentTests (quick smoke test)\n- **Regression Risk**: Minimal — this is a configuration change that makes the system more lenient. However, tests that assert on timing might need updated thresholds.\n\n### Commit i7j8k9l — Refactor authentication to JWT (carol)\n\n- **Risk Level**: 🔴 Critical\n- **Affected Areas**: ALL authenticated endpoints, login, logout, session management, API authentication, middleware\n- **Tests to Run**: AuthTests, LoginTests, all integration tests that require authentication, API endpoint tests\n- **Regression Risk**: HIGH — This commit changes the fundamental authentication mechanism from session-based to JWT. Every endpoint that checks authentication is potentially affected. Key risks:\n  1. Session-based tests will break (cookies → headers)\n  2. Logout/session destruction behavior changes\n  3. Token expiration differs from session expiration\n  4. CSRF protection may need updates\n\n## Overall Recommendation\n\n1. **Full regression suite required** due to the auth refactor\n2. **Priority**: Run auth and login tests FIRST — if those fail, other tests will cascade-fail\n3. **Targeted tests**: Then run search/pagination tests for the offset fix\n4. **Low priority**: Payment timeout change can be verified with a smoke test\n5. **Estimated risk**: 7/10 — the auth refactor alone warrants careful regression testing"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

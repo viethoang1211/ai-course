@@ -1,0 +1,19 @@
+{
+  "id": "mock-ai-as-dev-assistant",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Several issues and improvements for this function:\n\n**1. SQL Injection Vulnerability (Critical)**\nThe query uses string concatenation — this is a textbook SQL injection risk. Use parameterized queries instead:\n```python\nresult = db.execute('SELECT * FROM users WHERE status = ?', (status,))\n```\n\n**2. Use `SELECT` with explicit columns**\nAvoid `SELECT *` — it breaks if the table schema changes and pulls unnecessary data:\n```python\nresult = db.execute('SELECT name, email, status FROM users WHERE status = ?', (status,))\n```\n\n**3. Use a list comprehension**\nThe manual dict-building loop can be simplified:\n```python\nusers = [{'name': row[0], 'email': row[1], 'status': row[2]} for row in result]\n```\n\n**4. Consider using `Row` factories**\nMost DB libraries support row factories (e.g., `sqlite3.Row`) that let you access columns by name instead of index, making the code more maintainable.\n\n**5. Add input validation**\nValidate `sort` against an allowlist of permitted values to prevent unexpected behavior:\n```python\nALLOWED_SORTS = {'name', 'email', 'status'}\nif sort and sort in ALLOWED_SORTS:\n    users.sort(key=lambda x: x[sort])\n```\n\nThe SQL injection fix is the highest priority — ship that before anything else."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

@@ -1,0 +1,1 @@
+{"id":"mock-slot1","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"{\"origin\": null, \"destination\": \"Tokyo\", \"date\": null, \"passengers\": null, \"next_question\": \"Where will you be departing from, and when would you like to travel?\"}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-pipeline-impact",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"risk_level\": \"medium\",\n  \"affected_features\": [\"checkout\", \"discount codes\", \"cart total calculation\"],\n  \"suggested_test_areas\": [\n    \"Discount code validation (valid, invalid, expired, minimum purchase)\",\n    \"Checkout flow with and without discount codes\",\n    \"Cart total calculation after discount applied\",\n    \"Edge cases: empty code, very long code, SQL injection attempts\"\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

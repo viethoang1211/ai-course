@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-pipeline-summary",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## QA Summary: Discount Code Validation\n\n**Change**: Add discount code validation to checkout (alice)\n**Risk**: Medium — impacts checkout flow and cart calculations\n\n**Impact**: Checkout, discount codes, cart totals. Existing tests for `test_checkout_happy_path` and `test_cart_total_calculation` should be run, plus 5 new targeted tests.\n\n**New Coverage**: 5 test cases generated covering valid codes, invalid formats, non-existent codes, minimum purchase validation, and expiration checks.\n\n**Recommendation**: Run existing checkout tests + new discount tests before merging. Pay special attention to cart total calculation with discounts applied — this is the highest risk area for rounding errors."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

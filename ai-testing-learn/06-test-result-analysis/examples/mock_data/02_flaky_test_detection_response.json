@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-flaky-test-detection",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Flaky Test Analysis\n\n### 1. test_image_upload_large (Flakiness: 86%)\n\n**Likely Cause**: Timeout/resource-based flakiness. The alternating fail-pass-fail pattern with an 8.3s average duration suggests the test is hitting a resource limit (memory, disk I/O, or upload timeout) that varies between runs.\n\n**Evidence**: Perfect alternating pattern (❌✅❌✅❌✅❌) often indicates resource contention — the test environment doesn't fully clean up between runs.\n\n**Fix Strategy**:\n- Increase timeout for large file operations\n- Add explicit cleanup (temp file deletion) in test teardown\n- Consider testing with a smaller file and a separate dedicated large-file test\n\n### 2. test_api_rate_limiting (Flakiness: 86%)\n\n**Likely Cause**: Shared state between test runs. Rate limiting tests are inherently flaky because they depend on timing and state (rate limit counters) that may not reset between test runs.\n\n**Evidence**: Alternating ✅❌ pattern with 5s duration suggests the rate limit window overlaps between consecutive test runs.\n\n**Fix Strategy**:\n- Use a unique API key/user per test run\n- Add a wait/reset step before the test\n- Mock the rate limiter in unit tests, only test real rate limiting in dedicated integration environment\n\n### 3. test_checkout_payment (Flakiness: 67%)\n\n**Likely Cause**: External dependency (payment gateway) intermittent failures. The irregular pattern (✅❌✅✅❌✅❌) suggests the payment sandbox is occasionally slow or down.\n\n**Evidence**: 2.1s average duration is relatively high for a checkout test, and failures don't follow a predictable pattern.\n\n**Fix Strategy**:\n- Add retry logic (1 retry with backoff)\n- Set up a payment gateway mock for CI environments\n- Monitor payment sandbox health and skip tests when sandbox is down\n\n### 4. test_search_results_count (Flakiness: 33%)\n\n**Likely Cause**: Data-dependent — search index not fully updated when test runs. The single failure in 7 days suggests an occasional race condition.\n\n**Evidence**: Only 1 failure in 7 runs with low duration (1.0s) — likely a timing issue with search index refresh.\n\n**Fix Strategy**:\n- Add a wait/poll for search index readiness before asserting\n- Use explicit index refresh in test setup\n\n### 5. test_session_timeout (Flakiness: 33%)\n\n**Likely Cause**: Timing sensitivity. With a 15.2s average duration, the session timeout assertion likely depends on exact timing that varies under load.\n\n**Evidence**: Single failure near the end of the week (day 6) could indicate CI server was under heavier load.\n\n**Fix Strategy**:\n- Use time mocking instead of real waits\n- Increase tolerance window for timeout assertions"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

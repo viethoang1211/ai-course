@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-ai-test-oracle",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Test Oracle Evaluation Report\n\n### Overall Verdict: ⚠️ PARTIAL PASS (2 passed, 1 failed, 1 warning)\n\n---\n\n**CHECK-01: Order total calculation** — ✅ PASS\n- Specification: Subtotal = sum of (price × quantity). Tax = subtotal × 8%. Total = subtotal + tax.\n- Actual output: Subtotal=$150.00, Tax=$12.00, Total=$162.00\n- Verification: Item A ($50 × 2 = $100) + Item B ($25 × 2 = $50) = $150.00. Tax = $150 × 0.08 = $12.00. Total = $162.00 ✓\n\n**CHECK-02: Discount application** — ❌ FAIL\n- Specification: Coupon \"SAVE10\" applies 10% discount to subtotal BEFORE tax calculation.\n- Actual output: Discount=$15.00, Final Total=$147.00\n- Expected: Discount = $150 × 10% = $15.00 ✓, Taxable = $135.00, Tax = $135 × 8% = $10.80, Total = $145.80\n- Actual total is $147.00 but expected $145.80\n- Root cause: Tax appears to be calculated on the pre-discount subtotal ($150 × 8% = $12), then discount subtracted ($162 - $15 = $147). Spec says discount should be applied BEFORE tax.\n\n**CHECK-03: Inventory update** — ✅ PASS\n- Specification: After order is placed, product inventory decreases by quantity ordered.\n- Actual output: Item A stock went from 100 to 98 (ordered 2), Item B stock went from 50 to 48 (ordered 2)\n- Verification: Both inventory decrements match ordered quantities ✓\n\n**CHECK-04: Confirmation email content** — ⚠️ WARNING\n- Specification: Email must include order ID, itemized list, total, and estimated delivery (3-5 business days from order date).\n- Actual output: Email contains order ID (#ORD-7842), itemized list, and total. Delivery estimate says \"3-5 days\" instead of \"3-5 business days\".\n- Assessment: Functionally similar but spec explicitly says \"business days\". This could mislead customers ordering on Thursday/Friday. Flagging as warning — clarify with product team.\n\n---\n\n### Recommended Actions\n1. **BUG**: Fix discount/tax calculation order — tax must be computed after discount\n2. **CLARIFY**: Confirm \"business days\" vs \"days\" wording with product owner\n3. **PASS**: Order total and inventory logic are correct"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

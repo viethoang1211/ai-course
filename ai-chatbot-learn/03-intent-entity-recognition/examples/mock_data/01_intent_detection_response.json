@@ -1,0 +1,1 @@
+{"id":"mock-intent","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"{\"intent\": \"book_flight\", \"confidence\": 0.95, \"reasoning\": \"User explicitly mentions needing to fly to a destination next week\"}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

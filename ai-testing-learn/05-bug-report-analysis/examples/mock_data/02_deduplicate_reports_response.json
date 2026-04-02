@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-deduplicate-reports",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"duplicate_groups\": [\n    {\n      \"issue\": \"File upload crashes/fails for files larger than 5MB\",\n      \"bug_ids\": [\"BUG-201\", \"BUG-203\"],\n      \"primary\": \"BUG-201\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"issue\": \"American Express (Amex) credit cards not accepted during checkout\",\n      \"bug_ids\": [\"BUG-202\", \"BUG-205\"],\n      \"primary\": \"BUG-202\",\n      \"confidence\": \"high\"\n    }\n  ],\n  \"unique_bugs\": [\"BUG-204\", \"BUG-206\"]\n}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

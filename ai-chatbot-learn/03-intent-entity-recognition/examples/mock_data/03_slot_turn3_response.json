@@ -1,0 +1,1 @@
+{"id":"mock-slot3","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"{\"origin\": \"San Francisco\", \"destination\": \"Tokyo\", \"date\": \"March 15th\", \"passengers\": \"1\", \"next_question\": \"All slots filled.\"}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

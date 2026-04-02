@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-testing-assistant-edge-cases",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Edge cases for a PDF file upload (max 10MB):\n\n**File size boundaries:**\n- Exactly 10MB file → should be accepted\n- 10MB + 1 byte → should be rejected\n- 0-byte (empty) PDF → should be rejected\n- 1-byte file with .pdf extension → should be rejected (invalid PDF)\n\n**File type validation:**\n- .pdf extension but actually a .exe renamed → should be rejected\n- Valid PDF with .txt extension → depends on validation (content-type vs extension)\n- Password-protected PDF → what's the expected behavior?\n- Corrupted PDF (truncated mid-file) → should show clear error\n\n**Upload mechanics:**\n- Upload interrupted at 50% → cleanup? Resume?\n- Two files uploaded simultaneously → both succeed?\n- Upload on slow connection (timeout handling)\n- Upload while disk is nearly full on server\n\n**Content edge cases:**\n- PDF with 1000 pages\n- PDF with embedded JavaScript\n- PDF with special characters in filename (spaces, unicode, etc.)\n- Filename longer than 255 characters"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

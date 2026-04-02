@@ -1,0 +1,1 @@
+{"id":"mock-classify","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"{\"category\": \"invoice\", \"confidence\": 0.95, \"reasoning\": \"Contains invoice number, payment terms, and monetary amount\"}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

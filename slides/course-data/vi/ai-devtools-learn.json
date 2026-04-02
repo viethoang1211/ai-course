@@ -1,0 +1,2218 @@
+{
+  "courseId": "ai-devtools-learn",
+  "courseName": "AI cho Công Cụ Lập Trình",
+  "courseEmoji": "🛠️",
+  "courseSubtitle": "Công Cụ Phát Triển Được Hỗ Trợ bởi AI",
+  "accentColor": "8B5CF6",
+  "lang": "vi",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "ai-basics-for-developers",
+      "moduleTitle": "Kiến Thức AI Cơ Bản cho Lập Trình Viên",
+      "painPoint": "Mọi người trong team đều nói về phát triển với AI. Bạn đã dùng ChatGPT trong trình duyệt để hỏi vài câu, có thể đã paste code vào. Nhưng bạn không biết cách đi xa hơn — cách tích hợp AI vào scripts, editor, CI pipeline. Khoảng cách từ \"tôi đã thử hỏi ChatGPT\" đến \"AI là một phần quy trình phát triển\" rất lớn.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Kiến Thức AI Cơ Bản cho Lập Trình Viên",
+          "content": {
+            "subtitle": "AI cho Công Cụ Lập Trình — Module 01",
+            "tagline": "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ Python"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ Python"
+              },
+              {
+                "number": "02",
+                "label": "Tìm hiểu cách AI hỗ trợ quy trình phát triển hàng ngày của bạn"
+              },
+              {
+                "number": "03",
+                "label": "Thấy sự khác biệt giữa tìm kiếm tài liệu thủ cô..."
+              },
+              {
+                "number": "04",
+                "label": "Thiết lập môi trường phát triển cho phần còn lạ..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Mọi người trong team đều nói về phát triển với AI. Bạn đã dùng ChatGPT trong trình duyệt để hỏi vài câu, có thể đã paste code vào. Nhưng bạn không biết cách đi xa hơn — cách tích hợp AI vào scripts, editor, CI pipeline. Khoảng cách từ \"tôi đã thử hỏi ChatGPT\" đến \"AI là một phần quy trình phát triển\" rất lớn.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ ...",
+              "Tìm hiểu cách AI hỗ trợ quy trình phát triển hà...",
+              "Thấy sự khác biệt giữa tìm kiếm tài liệu thủ cô..."
+            ],
+            "verdict": "Module 01 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Bạn Thực Sự Đang Làm Gì Khi \"Dùng AI\"",
+          "content": {
+            "bullets": [
+              "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ Python",
+              "Tìm hiểu cách AI hỗ trợ quy trình phát triển hàng ngày của bạn",
+              "Lệnh gọi LLM API chỉ là HTTP request — không có gì kỳ diệu"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Mẫu Cơ Bản cho Công Cụ Lập Trình",
+          "content": {
+            "bullets": [
+              "Tìm hiểu cách AI hỗ trợ quy trình phát triển hàng ngày của bạn",
+              "Thấy sự khác biệt giữa tìm kiếm tài liệu thủ công và hỏi AI",
+              "AI can assist with code explanation, review, and generation from da..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "AI Phù Hợp Ở Đâu trong Quy Trình Phát Triển",
+          "content": {
+            "bullets": [
+              "Thấy sự khác biệt giữa tìm kiếm tài liệu thủ công và hỏi AI",
+              "Thiết lập môi trường phát triển cho phần còn lại của khóa học",
+              "Package Python `openai` giúp tích hợp đơn giản"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "Tại Sao Điều Này Quan Trọng cho Lập Trình Viên",
+          "content": {
+            "bullets": [
+              "Thiết lập môi trường phát triển cho phần còn lại của khóa học",
+              "Chế độ mock cho phép khám phá ví dụ mà không cần API key"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Lệnh Gọi AI Đầu Tiên cho Lập Trình Viên",
+          "content": {
+            "language": "python",
+            "filename": "01_first_ai_call.py",
+            "snippet": "def retry(max_attempts=3, delay=1.0, backoff=2.0, exceptions=(Exception,)):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            attempt = 0\n            current_delay = delay\n            while attempt < max_attempts:\n                try:\n                    return func(*args, **kwargs)\n                except exceptions as e:\n                    attempt += 1\n                    if attempt == max_attempts:",
+            "annotations": [
+              "Hàm chính: retry()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Lệnh Gọi AI Đầu Tiên cho Lập Trình Viên",
+          "content": {
+            "filePath": "ai-devtools-learn/01-ai-basics-for-developers/examples/01_first_ai_call.py",
+            "command": "python 01_first_ai_call.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Thực hiện lệnh gọi LLM API đầu tiên trong ngữ cảnh lập trình",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "AI như Trợ Lý Phát Triển",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_as_dev_assistant.py",
+            "snippet": "def ask_dev_assistant(question: str, mock_file: str) -> str:\n    \"\"\"Send a question to the dev assistant and get a response.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": DEV_SYSTEM_PROMPT},\n        {\"role\": \"user\", \"content\": question},\n    ]\n\n    response = get_response(\n        mock_file=mock_file,\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,",
+            "annotations": [
+              "Hàm chính: ask_dev_assistant()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — AI như Trợ Lý Phát Triển",
+          "content": {
+            "filePath": "ai-devtools-learn/01-ai-basics-for-developers/examples/02_ai_as_dev_assistant.py",
+            "command": "python 02_ai_as_dev_assistant.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Sử dụng AI như trợ lý lập trình cho tư vấn code và kiến trúc",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Một lệnh gọi LLM đơn lẻ không có bộ nhớ về các cuộc hội thoại trước",
+              "The AI doesn't know your specific codebase, conventions, or archite...",
+              "Phản hồi có thể không nhất quán — cùng prompt, câu trả lời khác nhau",
+              "AI có thể bịa ra APIs, libraries, hoặc patterns không tồn tại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ ...",
+              "Tìm hiểu cách AI hỗ trợ quy trình phát triển hà...",
+              "Thấy sự khác biệt giữa tìm kiếm tài liệu thủ cô..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ Python",
+              "Bước 2: Tìm hiểu how AI can assist your day-to-day development wor",
+              "Bước 3: Xem the difference between manually searching docs vs. "
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Lệnh gọi LLM API chỉ là HTTP request — không có gì kỳ diệu"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can assist with code explanation, review, and generati..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The `openai` Python package makes integration straightfor..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Chế độ mock cho phép khám phá ví dụ mà không cần API key"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Ai Code Review",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "ai-code-review",
+      "moduleTitle": "AI Review Code",
+      "painPoint": "Team có 8 PRs chờ review. Mỗi reviewer phát hiện điều khác nhau. Junior dev bỏ lỡ vấn đề bảo mật, senior dev không comment về style. Reviews mất 30-60 phút mỗi PR và chất lượng phụ thuộc vào người review.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI Review Code",
+          "content": {
+            "subtitle": "AI cho Công Cụ Lập Trình — Module 02",
+            "tagline": "Sử dụng AI để review code và nhận phản hồi có cấu trúc"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để review code và nhận phản hồi có cấu trúc"
+              },
+              {
+                "number": "02",
+                "label": "Nâng cao chất lượng review với ngữ cảnh dự án v..."
+              },
+              {
+                "number": "03",
+                "label": "Hiểu điểm mạnh và hạn chế của code review hỗ tr..."
+              },
+              {
+                "number": "04",
+                "label": "Tìm hiểu các mẫu prompt cho đầu ra review nhất quán"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Team có 8 PRs chờ review. Mỗi reviewer phát hiện điều khác nhau. Junior dev bỏ lỡ vấn đề bảo mật, senior dev không comment về style. Reviews mất 30-60 phút mỗi PR và chất lượng phụ thuộc vào người review.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để review code và nhận phản hồi có cấu trúc",
+              "Nâng cao chất lượng review với ngữ cảnh dự án v...",
+              "Hiểu điểm mạnh và hạn chế của code review hỗ tr..."
+            ],
+            "verdict": "Module 02 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Review",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để review code và nhận phản hồi có cấu trúc",
+              "Nâng cao chất lượng review với ngữ cảnh dự án và chuẩn coding",
+              "AI code review là lượt rà soát đầu, không thay thế review của con người"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Review Tốt Gì vs. Con Người Làm Tốt Hơn",
+          "content": {
+            "bullets": [
+              "Nâng cao chất lượng review với ngữ cảnh dự án và chuẩn coding",
+              "Hiểu điểm mạnh và hạn chế của code review hỗ trợ bởi AI",
+              "Prompt có cấu trúc tạo phản hồi dễ hành động hơn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "AI Code Review Cơ Bản",
+          "content": {
+            "language": "python",
+            "filename": "01_basic_code_review.py",
+            "snippet": "def get_user(user_id):\n    conn = sqlite3.connect(\"prod.db\")\n    query = f\"SELECT * FROM users WHERE id = {user_id}\"\n    result = conn.execute(query).fetchone()\n    conn.close()\n    return {\"name\": result[0], \"email\": result[1], \"password\": result[2]}\n\ndef process_payment(amount, card_number):\n    print(f\"Processing payment: card={card_number}, amount={amount}\")\n    if amount > 0:\n        response = requests.post(\"http://payment-api.com/charge\",\n                                 json={\"amount\": amount, \"card\": card_number})",
+            "annotations": [
+              "Hàm chính: get_user()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — AI Code Review Cơ Bản",
+          "content": {
+            "filePath": "ai-devtools-learn/02-ai-code-review/examples/01_basic_code_review.py",
+            "command": "python 01_basic_code_review.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Nhận phản hồi code review có cấu trúc từ AI",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Code Review với Ngữ Cảnh Dự Án",
+          "content": {
+            "language": "python",
+            "filename": "02_review_with_context.py",
+            "snippet": "def get_user(user_id):\n    conn = sqlite3.connect(\"prod.db\")\n    query = f\"SELECT * FROM users WHERE id = {user_id}\"\n    result = conn.execute(query).fetchone()\n    conn.close()\n    return {\"name\": result[0], \"email\": result[1], \"password\": result[2]}\n'''\n\n# ============================================================\n# STEP 2: Review with and without context\n# ============================================================\n",
+            "annotations": [
+              "Hàm chính: get_user()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Code Review với Ngữ Cảnh Dự Án",
+          "content": {
+            "filePath": "ai-devtools-learn/02-ai-code-review/examples/02_review_with_context.py",
+            "command": "python 02_review_with_context.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Cải thiện review với ngữ cảnh cụ thể dự án",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI không biết môi trường runtime hoặc context triển khai của bạn",
+              "Review logic kinh doanh phức tạp vẫn cần phán đoán con người",
+              "AI có thể đánh dấu các mẫu hợp lệ là vấn đề (false positives)",
+              "Không có quyền truy cập bộ test để xác minh gợi ý"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để review code và nhận phản hồi có cấu trúc",
+              "Nâng cao chất lượng review với ngữ cảnh dự án v...",
+              "Hiểu điểm mạnh và hạn chế của code review hỗ tr..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI để review code và nhận phản hồi có cấu trúc",
+              "Bước 2: Improve review quality with project context and coding ",
+              "Bước 3: Hiểu strengths and limitations of AI-assisted cod"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI code review is a first pass, not a replacement for hum..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Prompt có cấu trúc tạo phản hồi dễ hành động hơn"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Thêm ngữ cảnh dự án cải thiện đáng kể chất lượng review"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Dùng AI cho kiểm tra nhàm chán, con người cho phán đoán"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Gợi Ý Refactoring",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "refactoring-suggestions",
+      "moduleTitle": "Gợi Ý Refactoring",
+      "painPoint": "Codebase phát triển tự nhiên trong 3 năm. Có các function 500 dòng, logic trùng lặp qua các module, và naming conventions từ 3 thời kỳ khác nhau. Senior dev có thể phát hiện cơ hội refactoring, nhưng họ bận. Junior dev không biết tìm gì.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Gợi Ý Refactoring",
+          "content": {
+            "subtitle": "AI cho Công Cụ Lập Trình — Module 03",
+            "tagline": "Sử dụng AI để phát hiện code smell trong mã nguồn hiện có"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để phát hiện code smell trong mã nguồn hiện có"
+              },
+              {
+                "number": "02",
+                "label": "Nắm bắt actionable refactoring suggestions with before/after ..."
+              },
+              {
+                "number": "03",
+                "label": "Hiểu các mẫu refactoring mà AI đề xuất tốt"
+              },
+              {
+                "number": "04",
+                "label": "Học cách ưu tiên refactoring dựa trên đánh giá rủi ro của AI"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Codebase phát triển tự nhiên trong 3 năm. Có các function 500 dòng, logic trùng lặp qua các module, và naming conventions từ 3 thời kỳ khác nhau. Senior dev có thể phát hiện cơ hội refactoring, nhưng họ bận. Junior dev không biết tìm gì.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để phát hiện code smell trong mã nguồn hiện có",
+              "Nắm bắt actionable refactoring suggestions with bef...",
+              "Hiểu các mẫu refactoring mà AI đề xuất tốt"
+            ],
+            "verdict": "Module 03 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "code",
+          "title": "Phát Hiện Code Smell",
+          "content": {
+            "language": "python",
+            "filename": "01_detect_code_smells.py",
+            "snippet": "def process(data, t, flag1, flag2):\n    result = []\n    for item in data:\n        if t == \"A\":\n            if flag1:\n                val = item[\"price\"] * 0.9  # 10% discount\n                if flag2:\n                    val = val - 5  # extra $5 off\n                result.append({\"name\": item[\"name\"], \"final\": val, \"type\": \"discounted\"})\n            else:\n                val = item[\"price\"]\n                result.append({\"name\": item[\"name\"], \"final\": val, \"type\": \"regular\"})",
+            "annotations": [
+              "Hàm chính: process()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phát Hiện Code Smell",
+          "content": {
+            "filePath": "ai-devtools-learn/03-refactoring-suggestions/examples/01_detect_code_smells.py",
+            "command": "python 01_detect_code_smells.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phát hiện code smell trong mã mẫu",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Gợi Ý Refactoring Code",
+          "content": {
+            "language": "python",
+            "filename": "02_suggest_refactoring.py",
+            "snippet": "def send_notification(user, event_type):\n    if event_type == \"signup\":\n        subject = \"Welcome!\"\n        body = f\"Hi {user['name']}, welcome to our platform.\"\n        send_email(user[\"email\"], subject, body)\n        if user.get(\"phone\"):\n            send_sms(user[\"phone\"], f\"Welcome {user['name']}!\")\n        log_event(\"notification_sent\", {\"user\": user[\"id\"], \"type\": \"signup\"})\n    elif event_type == \"purchase\":\n        subject = \"Order Confirmed\"\n        body = f\"Hi {user['name']}, your order has been confirmed.\"\n        send_email(user[\"email\"], subject, body)",
+            "annotations": [
+              "Hàm chính: send_notification()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Gợi Ý Refactoring",
+          "content": {
+            "filePath": "ai-devtools-learn/03-refactoring-suggestions/examples/02_suggest_refactoring.py",
+            "command": "python 02_suggest_refactoring.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Nhận gợi ý refactoring với so sánh trước/sau",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI có thể gợi ý over-engineering cho code đơn giản",
+              "Gợi ý refactoring không tính đến hành vi runtime",
+              "Refactoring phức tạp cần giám sát con người để đảm bảo đúng"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phát hiện code smell trong mã nguồn hiện có",
+              "Nắm bắt actionable refactoring suggestions with bef...",
+              "Hiểu các mẫu refactoring mà AI đề xuất tốt"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI để phát hiện code smell trong mã nguồn hiện có",
+              "Bước 2: Nắm bắt actionable refactoring suggestions with before/afte",
+              "Bước 3: Hiểu which refactoring patterns AI recommends wel"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Nhận Định Quan Trọng",
+          "content": {
+            "bullets": [
+              "AI can identify code smells that become invisible to developers who...",
+              "Structured prompts help AI provide consistent, actionable refactori...",
+              "Luôn chạy tests sau khi áp dụng refactoring do AI gợi ý",
+              "Bắt đầu với gợi ý có tác động cao nhất, rủi ro thấp nhất"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Nhìn Về Phía Trước",
+          "content": {
+            "bullets": [
+              "Tiếp: Module 04 — Documentation Generation",
+              "Kỹ năng hiện tại xây dựng trực tiếp vào module tiếp theo",
+              "Thực hành các mẫu này trước khi tiếp tục"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaArrowRight"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can identify code smells that become invisible to deve..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Structured prompts help AI provide consistent, actionable..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Luôn chạy tests sau khi áp dụng refactoring do AI gợi ý"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Bắt đầu với gợi ý có tác động cao nhất, rủi ro thấp nhất"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Tạo Tài Liệu Tự Động",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "documentation-generation",
+      "moduleTitle": "Tạo Tài Liệu Tự Động",
+      "painPoint": "Codebase có 200 functions và 30 trong số đó có docstrings. README cập nhật lần cuối 6 tháng trước. Thành viên mới mất hàng giờ tìm hiểu module làm gì vì không có tài liệu. Mỗi sprint, \"cập nhật docs\" bị giảm ưu tiên so với feature.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Tạo Tài Liệu Tự Động",
+          "content": {
+            "subtitle": "AI cho Công Cụ Lập Trình — Module 04",
+            "tagline": "Sử dụng AI để tạo docstring cho các hàm chưa có tài liệu"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để tạo docstring cho các hàm chưa có tài liệu"
+              },
+              {
+                "number": "02",
+                "label": "Tự động tạo file README từ phân tích mã nguồn"
+              },
+              {
+                "number": "03",
+                "label": "Tạo changelog từ các git commit message"
+              },
+              {
+                "number": "04",
+                "label": "Hiểu khi nào tài liệu AI tạo ra cần chỉnh sửa bởi con người"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Codebase có 200 functions và 30 trong số đó có docstrings. README cập nhật lần cuối 6 tháng trước. Thành viên mới mất hàng giờ tìm hiểu module làm gì vì không có tài liệu. Mỗi sprint, \"cập nhật docs\" bị giảm ưu tiên so với feature.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để tạo docstring cho các hàm chưa có...",
+              "Tự động tạo file README từ phân tích mã nguồn",
+              "Tạo changelog từ các git commit message"
+            ],
+            "verdict": "Module 04 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Tạo Tài Liệu",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để tạo docstring cho các hàm chưa có tài liệu",
+              "Tự động tạo file README từ phân tích mã nguồn",
+              "Tài liệu AI tạo ra là bản nháp đầu, không phải sản phẩm hoàn chỉnh"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Tạo Tốt Gì vs. Cần Can Thiệp Thủ Công",
+          "content": {
+            "bullets": [
+              "Tự động tạo file README từ phân tích mã nguồn",
+              "Tạo changelog từ các git commit message",
+              "Tạo docstring hoạt động tốt nhất khi chữ ký hàm rõ ràng"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Tạo Docstring",
+          "content": {
+            "language": "python",
+            "filename": "01_generate_docstrings.py",
+            "snippet": "def retry(max_attempts=3, delay=1.0, backoff=2.0, exceptions=(Exception,)):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            attempts = 0\n            current_delay = delay\n            while attempts < max_attempts:\n                try:\n                    return func(*args, **kwargs)\n                except exceptions as e:\n                    attempts += 1\n                    if attempts == max_attempts:",
+            "annotations": [
+              "Hàm chính: retry()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Tạo Docstring",
+          "content": {
+            "filePath": "ai-devtools-learn/04-documentation-generation/examples/01_generate_docstrings.py",
+            "command": "python 01_generate_docstrings.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo docstring cho các hàm chưa có tài liệu",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Công Cụ Tạo README",
+          "content": {
+            "language": "python",
+            "filename": "02_readme_generator.py",
+            "snippet": "def generate_readme(project: dict) -> str:\n    messages = [{\"role\": \"user\", \"content\": README_PROMPT.format(**project)}]\n    response = get_response(\n        mock_file=\"04-documentation-generation/examples/mock_data/02_readme_generator_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=1500,\n        ),\n    )\n    return get_mock_content(response)\n\n\nif __name__ == \"__main__\":",
+            "annotations": [
+              "Hàm chính: generate_readme()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Công Cụ Tạo README",
+          "content": {
+            "filePath": "ai-devtools-learn/04-documentation-generation/examples/02_readme_generator.py",
+            "command": "python 02_readme_generator.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo README từ phân tích mã nguồn",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Changelog từ Commits",
+          "content": {
+            "language": "python",
+            "filename": "03_changelog_from_commits.py",
+            "snippet": "def generate_changelog(commits: list) -> str:\n    commits_text = \"\\n\".join(f\"- {c}\" for c in commits)\n    messages = [{\"role\": \"user\", \"content\": CHANGELOG_PROMPT.format(commits=commits_text)}]\n    response = get_response(\n        mock_file=\"04-documentation-generation/examples/mock_data/03_changelog_from_commits_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=1000,\n        ),\n    )\n    return get_mock_content(response)\n\n",
+            "annotations": [
+              "Hàm chính: generate_changelog()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Changelog từ Commits",
+          "content": {
+            "filePath": "ai-devtools-learn/04-documentation-generation/examples/03_changelog_from_commits.py",
+            "command": "python 03_changelog_from_commits.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo changelog từ các git commit message",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI suy luận ý định từ code, nhưng có thể đoán sai mục đích kinh doanh",
+              "Tài liệu do AI tạo có thể mô tả \"cái gì\" nhưng thiếu \"tại sao\"",
+              "Thuật toán phức tạp có thể nhận giải thích quá đơn giản",
+              "AI không biết hướng dẫn style tài liệu của team bạn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để tạo docstring cho các hàm chưa có...",
+              "Tự động tạo file README từ phân tích mã nguồn",
+              "Tạo changelog từ các git commit message"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI to generate docstrings for undocumented function",
+              "Bước 2: Tự động tạo file README từ phân tích mã nguồn",
+              "Bước 3: Tạo changelog từ các git commit message"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Tài liệu AI tạo ra là bản nháp đầu, không phải sản phẩm hoàn chỉnh"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Docstring generation works best when function signatures ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "README generation from code gives new team members a star..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Changelog generation turns messy commit histories into re..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Pr Analysis",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "pr-analysis",
+      "moduleTitle": "Phân Tích & Tóm Tắt PR",
+      "painPoint": "Đồng nghiệp mở PR 47 file với 1.200 dòng thay đổi. Bạn được giao review. Bạn lướt diffs 45 phút, mất context, đọc lại cùng file ba lần, và vẫn không chắc PR thực sự làm gì ở mức tổng quan. Thay đổi quan trọng ẩn trong nhiễu. Sửa đổi rủi ro lọt qua.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Phân Tích & Tóm Tắt PR",
+          "content": {
+            "subtitle": "AI cho Công Cụ Lập Trình — Module 05",
+            "tagline": "Sử dụng AI để tóm tắt pull request lớn thành tổng quan dễ đọc"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để tóm tắt pull request lớn thành tổ..."
+              },
+              {
+                "number": "02",
+                "label": "Phân tích PR về rủi ro: breaking changes, vấn đ..."
+              },
+              {
+                "number": "03",
+                "label": "Tìm hiểu các mẫu prompt cho đầu ra phân tích PR nhất quán"
+              },
+              {
+                "number": "04",
+                "label": "Hiểu cách AI triage giúp reviewer tập trung vào..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Đồng nghiệp mở PR 47 file với 1.200 dòng thay đổi. Bạn được giao review. Bạn lướt diffs 45 phút, mất context, đọc lại cùng file ba lần, và vẫn không chắc PR thực sự làm gì ở mức tổng quan. Thay đổi quan trọng ẩn trong nhiễu. Sửa đổi rủi ro lọt qua.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để tóm tắt pull request lớn thành tổ...",
+              "Phân tích PR về rủi ro: breaking changes, vấn đ...",
+              "Tìm hiểu các mẫu prompt cho đầu ra phân tích PR..."
+            ],
+            "verdict": "Module 05 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Review PR",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để tóm tắt pull request lớn thành tổng quan dễ đọc",
+              "Phân tích PR về rủi ro: breaking changes, vấn đề bảo mật, độ phức tạp",
+              "Tóm tắt PR bằng AI tiết kiệm 30+ phút cho reviewer trên các PR lớn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Phát Hiện Gì trong PR vs. Con Người",
+          "content": {
+            "bullets": [
+              "Phân tích PR về rủi ro: breaking changes, vấn đề bảo mật, độ phức tạp",
+              "Tìm hiểu các mẫu prompt cho đầu ra phân tích PR nhất quán",
+              "Phân tích rủi ro nêu bật 3 file quan trọng trong PR 47 file"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Tóm Tắt PR",
+          "content": {
+            "language": "python",
+            "filename": "01_pr_summary.py",
+            "snippet": "def summarize_pr(pr: dict) -> str:\n    files_text = \"\\n\".join(f\"  {f}\" for f in pr[\"files\"])\n    messages = [{\"role\": \"user\", \"content\": SUMMARY_PROMPT.format(\n        files=files_text, **{k: v for k, v in pr.items() if k != \"files\"}\n    )}]\n    response = get_response(\n        mock_file=\"05-pr-analysis/examples/mock_data/01_pr_summary_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=1000,\n        ),\n    )\n    return get_mock_content(response)",
+            "annotations": [
+              "Hàm chính: summarize_pr()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Tóm Tắt PR",
+          "content": {
+            "filePath": "ai-devtools-learn/05-pr-analysis/examples/01_pr_summary.py",
+            "command": "python 01_pr_summary.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tóm tắt diff PR lớn thành tổng quan ngắn gọn",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Phân Tích Rủi Ro PR",
+          "content": {
+            "language": "python",
+            "filename": "02_pr_risk_analysis.py",
+            "snippet": "def analyze_pr_risk(diff: str) -> str:\n    messages = [{\"role\": \"user\", \"content\": RISK_PROMPT.format(diff=diff)}]\n    response = get_response(\n        mock_file=\"05-pr-analysis/examples/mock_data/02_pr_risk_analysis_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.2, max_tokens=1000,\n        ),\n    )\n    return get_mock_content(response)\n\n\nif __name__ == \"__main__\":",
+            "annotations": [
+              "Hàm chính: analyze_pr_risk()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phân Tích Rủi Ro PR",
+          "content": {
+            "filePath": "ai-devtools-learn/05-pr-analysis/examples/02_pr_risk_analysis.py",
+            "command": "python 02_pr_risk_analysis.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân tích rủi ro PR: breaking changes, bảo mật, độ phức tạp",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI không biết deployment pipeline hoặc quy trình rollback của bạn",
+              "Tác động kinh doanh của thay đổi đòi hỏi kiến thức chuyên ngành",
+              "AI có thể bỏ sót breaking changes tinh vi trong ngôn ngữ động",
+              "Điểm rủi ro mang tính heuristic, không xác định"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để tóm tắt pull request lớn thành tổ...",
+              "Phân tích PR về rủi ro: breaking changes, vấn đ...",
+              "Tìm hiểu các mẫu prompt cho đầu ra phân tích PR..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI to summarize large pull requests into digestible",
+              "Bước 2: Phân tích PRs for risk: breaking changes, security issues",
+              "Bước 3: Tìm hiểu các mẫu prompt cho đầu ra phân tích PR nhất quán"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Tóm tắt PR bằng AI tiết kiệm 30+ phút cho reviewer trên các PR lớn"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Risk analysis highlights the 3 files that matter in a 47-..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Structured prompts produce consistent, actionable PR anal..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI triage is a force multiplier — not a replacement for h..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Code Explanation",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "code-explanation",
+      "moduleTitle": "Giải Thích Code & Onboarding",
+      "painPoint": "Bạn tham gia team mới hoặc nhận ticket trong service chưa bao giờ đụng. Code không có comment, tài liệu tối thiểu, và tác giả gốc đã rời đi 6 tháng trước. Bạn mất 3 ngày đọc code, vẽ sơ đồ trên bảng, và hỏi đồng nghiệp trước khi tự tin thay đổi.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Giải Thích Code & Onboarding",
+          "content": {
+            "subtitle": "AI cho Công Cụ Lập Trình — Module 06",
+            "tagline": "Sử dụng AI để giải thích mã nguồn phức tạp bằng ngôn ngữ dễ hiểu"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để giải thích mã nguồn phức tạp bằng ngôn ngữ dễ hiểu"
+              },
+              {
+                "number": "02",
+                "label": "Khám phá codebase không quen thuộc với sự hướng dẫn của AI"
+              },
+              {
+                "number": "03",
+                "label": "Tạo giải thích ở các mức độ chi tiết khác nhau"
+              },
+              {
+                "number": "04",
+                "label": "Tăng tốc quá trình onboarding lập trình viên với sự hỗ trợ của AI"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bạn tham gia team mới hoặc nhận ticket trong service chưa bao giờ đụng. Code không có comment, tài liệu tối thiểu, và tác giả gốc đã rời đi 6 tháng trước. Bạn mất 3 ngày đọc code, vẽ sơ đồ trên bảng, và hỏi đồng nghiệp trước khi tự tin thay đổi.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để giải thích mã nguồn phức tạp bằng ngôn ngữ dễ hiểu",
+              "Khám phá codebase không quen thuộc với sự hướng...",
+              "Tạo giải thích ở các mức độ chi tiết khác nhau"
+            ],
+            "verdict": "Module 06 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Giải Thích",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để giải thích mã nguồn phức tạp bằng ngôn ngữ dễ hiểu",
+              "Khám phá codebase không quen thuộc với sự hướng dẫn của AI",
+              "Giải thích code bằng AI giảm đáng kể thời gian onboarding"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Mức Độ Giải Thích",
+          "content": {
+            "bullets": [
+              "Khám phá codebase không quen thuộc với sự hướng dẫn của AI",
+              "Tạo giải thích ở các mức độ chi tiết khác nhau",
+              "Yêu cầu giải thích ở mức phù hợp với đối tượng của bạn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Giải Thích Code",
+          "content": {
+            "language": "python",
+            "filename": "01_explain_code.py",
+            "snippet": "class RateLimiter:\n    def __init__(self, max_requests, window_seconds):\n        self._max = max_requests\n        self._window = window_seconds\n        self._requests = defaultdict(list)\n\n    def allow(self, client_id):\n        now = time.time()\n        cutoff = now - self._window\n        self._requests[client_id] = [\n            t for t in self._requests[client_id] if t > cutoff\n        ]",
+            "annotations": [
+              "Hàm chính: RateLimiter()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Giải Thích Code",
+          "content": {
+            "filePath": "ai-devtools-learn/06-code-explanation/examples/01_explain_code.py",
+            "command": "python 01_explain_code.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Nhận giải thích bằng ngôn ngữ đơn giản cho code phức tạp",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Công Cụ Khám Phá Codebase",
+          "content": {
+            "language": "python",
+            "filename": "02_codebase_navigator.py",
+            "snippet": "def ask_about_codebase(question: str) -> str:\n    messages = [{\"role\": \"user\", \"content\": NAVIGATE_PROMPT.format(\n        context=CODEBASE_CONTEXT, question=question\n    )}]\n    response = get_response(\n        mock_file=\"06-code-explanation/examples/mock_data/02_codebase_navigator_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=800,\n        ),\n    )\n    return get_mock_content(response)\n",
+            "annotations": [
+              "Hàm chính: ask_about_codebase()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Công Cụ Khám Phá Codebase",
+          "content": {
+            "filePath": "ai-devtools-learn/06-code-explanation/examples/02_codebase_navigator.py",
+            "command": "python 02_codebase_navigator.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Khám phá codebase không quen thuộc với sự hướng dẫn của AI",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI giải thích cấu trúc code nhưng có thể bỏ lỡ ý định kinh doanh",
+              "State machines hoặc side effects phức tạp có thể gây nhầm lẫn giải thích",
+              "AI không biết hành vi runtime, chỉ biết mã tĩnh",
+              "Giải thích code bị obfuscate hoặc minify có thể không đáng tin cậy"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để giải thích mã nguồn phức tạp bằng ngôn ngữ dễ hiểu",
+              "Khám phá codebase không quen thuộc với sự hướng...",
+              "Tạo giải thích ở các mức độ chi tiết khác nhau"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI để giải thích mã nguồn phức tạp bằng ngôn ngữ dễ hiểu",
+              "Bước 2: Khám phá unfamiliar codebases with AI-guided exploratio",
+              "Bước 3: Tạo giải thích ở các mức độ chi tiết khác nhau"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Giải thích code bằng AI giảm đáng kể thời gian onboarding"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Yêu cầu giải thích ở mức phù hợp với đối tượng của bạn"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Sử dụng AI as a starting point, then verify with tests and ru..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Codebase navigation with AI is like having a senior engin..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Ai Assisted Debugging",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "ai-assisted-debugging",
+      "moduleTitle": "Debug với Sự Hỗ Trợ của AI",
+      "painPoint": "2 giờ sáng, production service đang throw `NullPointerException` 400 lần/phút. Stack trace trỏ đến library bạn chưa bao giờ mở. Bạn paste lỗi vào Google, tìm câu trả lời Stack Overflow từ 2019 không khớp version, thử 3 cách không hoạt động, và cuối cùng tìm fix trong comment GitHub issue chôn sâu 47 replies. Lãng phí 2 giờ.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Debug với Sự Hỗ Trợ của AI",
+          "content": {
+            "subtitle": "AI cho Công Cụ Lập Trình — Module 07",
+            "tagline": "Sử dụng AI để phân tích thông báo lỗi và stack trace"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để phân tích thông báo lỗi và stack trace"
+              },
+              {
+                "number": "02",
+                "label": "Nhận gợi ý sửa lỗi có thể áp dụng cho các bug phổ biến và khó tìm"
+              },
+              {
+                "number": "03",
+                "label": "Tìm hiểu các mẫu prompt để hỗ trợ debugging hiệu quả"
+              },
+              {
+                "number": "04",
+                "label": "Hiểu khi nào AI debugging hữu ích và khi nào cầ..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "2 giờ sáng, production service đang throw `NullPointerException` 400 lần/phút. Stack trace trỏ đến library bạn chưa bao giờ mở. Bạn paste lỗi vào Google, tìm câu trả lời Stack Overflow từ 2019 không khớp version, thử 3 cách không hoạt động, và cuối cùng tìm fix trong comment GitHub issue chôn sâu 47 replies. Lãng phí 2 giờ.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để phân tích thông báo lỗi và stack trace",
+              "Nhận gợi ý sửa lỗi có thể áp dụng cho các bug p...",
+              "Tìm hiểu các mẫu prompt để hỗ trợ debugging hiệ..."
+            ],
+            "verdict": "Module 07 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Debug",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phân tích thông báo lỗi và stack trace",
+              "Nhận gợi ý sửa lỗi có thể áp dụng cho các bug phổ biến và khó tìm",
+              "AI debugging biến stack trace khó hiểu thành giải thích hành động được"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Debug vs. Debug Truyền Thống",
+          "content": {
+            "bullets": [
+              "Nhận gợi ý sửa lỗi có thể áp dụng cho các bug phổ biến và khó tìm",
+              "Tìm hiểu các mẫu prompt để hỗ trợ debugging hiệu quả",
+              "Providing code context alongside errors dramatically improves sugge..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Phân Tích Lỗi",
+          "content": {
+            "language": "python",
+            "filename": "01_error_analysis.py",
+            "snippet": "def analyze_error(error: str) -> str:\n    messages = [{\"role\": \"user\", \"content\": ANALYZE_PROMPT.format(error=error)}]\n    response = get_response(\n        mock_file=\"07-ai-assisted-debugging/examples/mock_data/01_error_analysis_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.2, max_tokens=1000,\n        ),\n    )\n    return get_mock_content(response)\n\n\nif __name__ == \"__main__\":",
+            "annotations": [
+              "Hàm chính: analyze_error()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phân Tích Lỗi",
+          "content": {
+            "filePath": "ai-devtools-learn/07-ai-assisted-debugging/examples/01_error_analysis.py",
+            "command": "python 01_error_analysis.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân tích thông báo lỗi và stack trace bằng AI",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Gợi Ý Sửa Lỗi",
+          "content": {
+            "language": "python",
+            "filename": "02_fix_suggestions.py",
+            "snippet": "def calculate_discount(items, coupon_code):\n    \"\"\"Apply coupon discount to items.\"\"\"\n    subtotal = sum(item[\"price\"] * item[\"qty\"] for item in items)\n    coupon = db.get_coupon(coupon_code)\n    discounted = subtotal * (1 - coupon.discount_percent / 100)\n    return round(discounted, 2)\n'''\n\nBUG_REPORT = \"\"\"\nBug: calculate_discount crashes with AttributeError: 'NoneType' has no attribute 'discount_percent'\nWhen: User enters invalid coupon code \"EXPIRED2024\"\nExpected: Should return original subtotal or error message",
+            "annotations": [
+              "Hàm chính: calculate_discount()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Gợi Ý Sửa Lỗi",
+          "content": {
+            "filePath": "ai-devtools-learn/07-ai-assisted-debugging/examples/02_fix_suggestions.py",
+            "command": "python 02_fix_suggestions.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Nhận gợi ý sửa lỗi được xếp hạng cho bugs",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI không thể tái tạo bug hoặc kiểm tra trạng thái runtime",
+              "Race conditions và timing bugs khó chẩn đoán chỉ từ code",
+              "AI có thể gợi ý sửa lỗi chỉ xử lý triệu chứng, không phải nguyên nhân gốc",
+              "Environment-specific issues (OS, network, config) need human invest..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phân tích thông báo lỗi và stack trace",
+              "Nhận gợi ý sửa lỗi có thể áp dụng cho các bug p...",
+              "Tìm hiểu các mẫu prompt để hỗ trợ debugging hiệ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI để phân tích thông báo lỗi và stack trace",
+              "Bước 2: Nắm bắt actionable fix suggestions for common and obscure b",
+              "Bước 3: Tìm hiểu prompt patterns for effective debugging assistanc"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI debugging turns cryptic stack traces into actionable e..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Providing code context alongside errors dramatically impr..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI xếp hạng sửa lỗi theo khả năng — thử gợi ý đầu tiên trước"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Kết hợp AI analysis with traditional debugging for best r..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Tích Hợp Quy Trình Phát Triển",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "dev-workflow-integration",
+      "moduleTitle": "Tích Hợp Quy Trình Phát Triển",
+      "painPoint": "Bạn đã học dùng AI cho code review, refactoring, tài liệu, và debug — nhưng mỗi cái là script riêng, prompt riêng, copy-paste riêng. Chạy tất cả trên một PR có nghĩa 5 bước thủ công. Bạn muốn một lệnh duy nhất làm tất cả: review code, gợi ý cải tiến, tạo docs, và xuất tóm tắt.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Tích Hợp Quy Trình Phát Triển",
+          "content": {
+            "subtitle": "AI cho Công Cụ Lập Trình — Module 08",
+            "tagline": "Nối chuỗi nhiều AI dev tool thành một pipeline tích hợp"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Nối chuỗi nhiều AI dev tool thành một pipeline tích hợp"
+              },
+              {
+                "number": "02",
+                "label": "Xây dựng a complete AI dev assistant that reviews, refactors..."
+              },
+              {
+                "number": "03",
+                "label": "Tìm hiểu các mẫu điều phối cho quy trình AI đa bước"
+              },
+              {
+                "number": "04",
+                "label": "Hiểu các đánh đổi trong thiết kế pipeline và xử lý lỗi"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bạn đã học dùng AI cho code review, refactoring, tài liệu, và debug — nhưng mỗi cái là script riêng, prompt riêng, copy-paste riêng. Chạy tất cả trên một PR có nghĩa 5 bước thủ công. Bạn muốn một lệnh duy nhất làm tất cả: review code, gợi ý cải tiến, tạo docs, và xuất tóm tắt.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Nối chuỗi nhiều AI dev tool thành một pipeline ...",
+              "Xây dựng a complete AI dev assistant that reviews,...",
+              "Tìm hiểu các mẫu điều phối cho quy trình AI đa ..."
+            ],
+            "verdict": "Module 08 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Kiến Trúc Pipeline",
+          "content": {
+            "bullets": [
+              "Nối chuỗi nhiều AI dev tool thành một pipeline tích hợp",
+              "Xây dựng a complete AI dev assistant that reviews, refactors, and docu...",
+              "Pipeline hiệu quả hơn mega-prompts cho quy trình AI phức tạp, đa bước"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Pipeline vs. Monolith",
+          "content": {
+            "bullets": [
+              "Xây dựng a complete AI dev assistant that reviews, refactors, and docu...",
+              "Tìm hiểu các mẫu điều phối cho quy trình AI đa bước",
+              "Mỗi giai đoạn cần có đầu vào, đầu ra, và xử lý lỗi rõ ràng"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Pipeline Review",
+          "content": {
+            "language": "python",
+            "filename": "01_review_pipeline.py",
+            "snippet": "def proc(d):\n    r = []\n    for i in d:\n        if i[\"status\"] == \"active\":\n            r.append({\"n\": i[\"name\"], \"e\": i[\"email\"]})\n    return r\n'''\n\n# ============================================================\n# STEP 2: Pipeline stages\n# ============================================================\n",
+            "annotations": [
+              "Hàm chính: proc()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Pipeline Review",
+          "content": {
+            "filePath": "ai-devtools-learn/08-dev-workflow-integration/examples/01_review_pipeline.py",
+            "command": "python 01_review_pipeline.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Nối chuỗi code review + refactoring + docs thành pipeline",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Trợ Lý AI cho Lập Trình",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_dev_assistant.py",
+            "snippet": "def ask_assistant(question: str) -> str:\n    messages = [\n        {\"role\": \"system\", \"content\": ASSISTANT_SYSTEM},\n        {\"role\": \"user\", \"content\": question},\n    ]\n    response = get_response(\n        mock_file=\"08-dev-workflow-integration/examples/mock_data/02_ai_dev_assistant_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.3, max_tokens=800,\n        ),\n    )\n    return get_mock_content(response)",
+            "annotations": [
+              "Hàm chính: ask_assistant()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Trợ Lý AI cho Lập Trình",
+          "content": {
+            "filePath": "ai-devtools-learn/08-dev-workflow-integration/examples/02_ai_dev_assistant.py",
+            "command": "python 02_ai_dev_assistant.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng trợ lý AI dev đầy đủ kết hợp tất cả khả năng",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Pipeline failures cascade — one bad stage can corrupt downstream re...",
+              "Tổng độ trễ là tổng tất cả giai đoạn (chưa có parallelism miễn phí)",
+              "Prompt context windows limit how much code fits in a single pipelin...",
+              "Kiểm thử tích hợp giữa các giai đoạn cần thiết kế mock cẩn thận"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Nối chuỗi nhiều AI dev tool thành một pipeline ...",
+              "Xây dựng a complete AI dev assistant that reviews,...",
+              "Tìm hiểu các mẫu điều phối cho quy trình AI đa ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Nối chuỗi nhiều AI dev tool thành một pipeline tích hợp",
+              "Bước 2: Xây dựng a complete AI dev assistant that reviews, refacto",
+              "Bước 3: Tìm hiểu orchestration patterns for multi-step AI workflow"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Pipelines beat mega-prompts for complex, multi-step AI wo..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Each stage should have clear inputs, outputs, and error h..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Một trợ lý AI dev hoàn chỉnh chỉ là một pipeline được điều phối tốt"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Bắt đầu with two stages, then add more as you validate each..."
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "Bạn đã hoàn thành tất cả các module — đã đến lúc áp dụng những kỹ năng này."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2765 @@
+{
+  "courseId": "ai-evolution-learn",
+  "courseName": "AI Evolution Learn",
+  "courseEmoji": "🧠",
+  "courseSubtitle": "From LLMs to Modern Agentic AI",
+  "accentColor": "06B6D4",
+  "lang": "en",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "foundation-llms",
+      "moduleTitle": "Foundation — Large Language Models (LLMs)",
+      "painPoint": "These pain points drove every subsequent innovation in this course:",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Foundation — Large Language Models (LLMs)",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 01",
+            "tagline": "These pain points drove every subsequent innovation in this course:"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand what LLMs are and how they work at a high level"
+              },
+              {
+                "number": "02",
+                "label": "Know the key milestones: GPT-2 → GPT-3 → ChatGPT → GPT-4 ..."
+              },
+              {
+                "number": "03",
+                "label": "Understand the core limitation: LLMs are stateless text c..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "These pain points drove every subsequent innovation in this course:",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand what LLMs are and how they work at a...",
+              "Know the key milestones: GPT-2 → GPT-3 → ChatGP...",
+              "Understand the core limitation: LLMs are statel..."
+            ],
+            "verdict": "Module 01 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "What is an LLM?",
+          "content": {
+            "bullets": [
+              "Understand what LLMs are and how they work at a high level",
+              "Know the key milestones: GPT-2 → GPT-3 → ChatGPT → GPT-4 → Claude/G..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "The Timeline",
+          "content": {
+            "bullets": [
+              "Know the key milestones: GPT-2 → GPT-3 → ChatGPT → GPT-4 → Claude/G...",
+              "Understand the core limitation: LLMs are stateless text completion ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "The Core Architecture: Transformer",
+          "content": {
+            "bullets": [
+              "Understand the core limitation: LLMs are stateless text completion ...",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "The Key Insight: Emergent Abilities",
+          "content": {
+            "bullets": [
+              "The Key Insight: Emergent Abilities",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "1. No Memory — Stateless by Design",
+          "content": {
+            "bullets": [
+              "1. No Memory — Stateless by Design",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "2. Knowledge Cutoff — Frozen in Time",
+          "content": {
+            "bullets": [
+              "2. Knowledge Cutoff — Frozen in Time",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "3. Hallucination — Confident but Wrong",
+          "content": {
+            "bullets": [
+              "3. Hallucination — Confident but Wrong",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "4. No Actions — Can Only Generate Text",
+          "content": {
+            "bullets": [
+              "4. No Actions — Can Only Generate Text",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "code",
+          "title": "Basic LLM API Call",
+          "content": {
+            "language": "python",
+            "filename": "01_basic_llm_call.py",
+            "snippet": "def basic_completion(prompt: str) -> str:\n    \"\"\"The simplest possible LLM call — text in, text out.\"\"\"\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        temperature=0.7,\n        max_tokens=500,\n    )\n    return response.choices[0].message.content\n\n\ndef main():",
+            "annotations": [
+              "Key function: basic_completion()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "demo",
+          "title": "Live Demo — Basic LLM API Call",
+          "content": {
+            "filePath": "ai-evolution-learn/01-foundation-llms/examples/01_basic_llm_call.py",
+            "command": "python 01_basic_llm_call.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Basic LLM API Call",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "code",
+          "title": "LLM Statelessness Demo",
+          "content": {
+            "language": "python",
+            "filename": "02_stateless_demo.py",
+            "snippet": "def single_call(prompt: str) -> str:\n    \"\"\"Each call is completely independent.\"\"\"\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        temperature=0.0,\n    )\n    return response.choices[0].message.content\n\n\ndef conversation_with_history(messages: list[dict]) -> str:\n    \"\"\"Pass the full conversation history to simulate memory.\"\"\"",
+            "annotations": [
+              "Key function: single_call()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "demo",
+          "title": "Live Demo — LLM Statelessness Demo",
+          "content": {
+            "filePath": "ai-evolution-learn/01-foundation-llms/examples/02_stateless_demo.py",
+            "command": "python 02_stateless_demo.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "LLM Statelessness Demo",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "code",
+          "title": "Hallucination Demo",
+          "content": {
+            "language": "python",
+            "filename": "03_hallucination_demo.py",
+            "snippet": "def ask_llm(prompt: str) -> str:\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        temperature=0.7,\n    )\n    return response.choices[0].message.content\n\n\ndef main():\n    print(\"=\" * 60)\n    print(\"HALLUCINATION DEMO: LLMs Confidently Make Things Up\")",
+            "annotations": [
+              "Key function: ask_llm()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 17,
+          "type": "demo",
+          "title": "Live Demo — Hallucination Demo",
+          "content": {
+            "filePath": "ai-evolution-learn/01-foundation-llms/examples/03_hallucination_demo.py",
+            "command": "python 03_hallucination_demo.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Hallucination Demo",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 18,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand what LLMs are and how they work at a high level"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Know the key milestones: GPT-2 → GPT-3 → ChatGPT → GPT-4 ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand the core limitation: LLMs are stateless text c..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Prompt Engineering",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "prompt-engineering",
+      "moduleTitle": "Prompt Engineering — Making LLMs Actually Useful",
+      "painPoint": "From Module 01, we know LLMs are text prediction engines. But **how you ask** dramatically changes **what you get**.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Prompt Engineering — Making LLMs Actually Useful",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 02",
+            "tagline": "Understand why prompt engineering emerged as a discipline"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand why prompt engineering emerged as a discipline"
+              },
+              {
+                "number": "02",
+                "label": "Master key prompting techniques: zero-shot, few-shot, cha..."
+              },
+              {
+                "number": "03",
+                "label": "See the limitations that eventually led to \"Context Engin..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "From Module 01, we know LLMs are text prediction engines. But **how you ask** dramatically changes **what you get**.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand why prompt engineering emerged as a ...",
+              "Master key prompting techniques: zero-shot, few...",
+              "See the limitations that eventually led to \"Con..."
+            ],
+            "verdict": "Module 02 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Level 1: Zero-Shot Prompting (Just ask)",
+          "content": {
+            "bullets": [
+              "Understand why prompt engineering emerged as a discipline",
+              "Master key prompting techniques: zero-shot, few-shot, chain-of-thou..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Level 2: Few-Shot Prompting (Show examples)",
+          "content": {
+            "bullets": [
+              "Master key prompting techniques: zero-shot, few-shot, chain-of-thou...",
+              "See the limitations that eventually led to \"Context Engineering\""
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Level 3: Chain-of-Thought (Think step by step)",
+          "content": {
+            "bullets": [
+              "See the limitations that eventually led to \"Context Engineering\"",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "Level 4: System Prompts (Define the AI's persona)",
+          "content": {
+            "bullets": [
+              "Level 4: System Prompts (Define the AI's persona)",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Level 5: Structured Output (JSON Mode)",
+          "content": {
+            "bullets": [
+              "Level 5: Structured Output (JSON Mode)",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Example 1: Prompting Techniques Comparison",
+          "content": {
+            "bullets": [
+              "Example 1: Prompting Techniques Comparison",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Example 2: System Prompts and Personas",
+          "content": {
+            "bullets": [
+              "Example 2: System Prompts and Personas",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Example 3: Structured Output",
+          "content": {
+            "bullets": [
+              "Example 3: Structured Output",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "code",
+          "title": "Prompting Techniques Comparison",
+          "content": {
+            "language": "python",
+            "filename": "01_prompting_techniques.py",
+            "snippet": "def ask(messages: list[dict], temperature: float = 0.0) -> str:\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=messages,\n        temperature=temperature,\n    )\n    return response.choices[0].message.content\n\n\ndef main():\n    task = \"Is 17077 a prime number?\"\n",
+            "annotations": [
+              "Key function: ask()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "demo",
+          "title": "Live Demo — Prompting Techniques Comparison",
+          "content": {
+            "filePath": "ai-evolution-learn/02-prompt-engineering/examples/01_prompting_techniques.py",
+            "command": "python 01_prompting_techniques.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Prompting Techniques Comparison",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "code",
+          "title": "System Prompts and Personas",
+          "content": {
+            "language": "python",
+            "filename": "02_system_prompts.py",
+            "snippet": "def ask_with_persona(system_prompt: str, user_message: str) -> str:\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=[\n            {\"role\": \"system\", \"content\": system_prompt},\n            {\"role\": \"user\", \"content\": user_message},\n        ],\n        temperature=0.7,\n    )\n    return response.choices[0].message.content\n\n",
+            "annotations": [
+              "Key function: ask_with_persona()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "demo",
+          "title": "Live Demo — System Prompts and Personas",
+          "content": {
+            "filePath": "ai-evolution-learn/02-prompt-engineering/examples/02_system_prompts.py",
+            "command": "python 02_system_prompts.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "System Prompts and Personas",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "code",
+          "title": "Structured Output",
+          "content": {
+            "language": "python",
+            "filename": "03_structured_output.py",
+            "snippet": "def extract_structured(text: str) -> dict:\n    \"\"\"Extract structured entities from free text using JSON mode.\"\"\"\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=[\n            {\n                \"role\": \"system\",\n                \"content\": \"\"\"Extract entities from the given text. \n                Return a JSON object with these fields:\n                - people: list of {name, role}\n                - organizations: list of {name, type}\n                - locations: list of {name, type}  ",
+            "annotations": [
+              "Key function: extract_structured()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 17,
+          "type": "demo",
+          "title": "Live Demo — Structured Output",
+          "content": {
+            "filePath": "ai-evolution-learn/02-prompt-engineering/examples/03_structured_output.py",
+            "command": "python 03_structured_output.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Structured Output",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 18,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand why prompt engineering emerged as a discipline"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Master key prompting techniques: zero-shot, few-shot, cha..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "See the limitations that eventually led to \"Context Engin..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Rag Pattern",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "rag-pattern",
+      "moduleTitle": "RAG — Retrieval-Augmented Generation",
+      "painPoint": "From Modules 01 and 02, we know:",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "RAG — Retrieval-Augmented Generation",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 03",
+            "tagline": "From Modules 01 and 02, we know:"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand why RAG was invented and what pain points it s..."
+              },
+              {
+                "number": "02",
+                "label": "Build a complete RAG pipeline from scratch"
+              },
+              {
+                "number": "03",
+                "label": "Know the key components: embedding, vector store, retriev..."
+              },
+              {
+                "number": "04",
+                "label": "Understand RAG's limitations that led to further innovations"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "From Modules 01 and 02, we know:",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand why RAG was invented and what pain p...",
+              "Build a complete RAG pipeline from scratch",
+              "Know the key components: embedding, vector stor..."
+            ],
+            "verdict": "Module 03 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Step-by-Step:",
+          "content": {
+            "bullets": [
+              "Understand why RAG was invented and what pain points it solves",
+              "Build a complete RAG pipeline from scratch"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What Are Embeddings?",
+          "content": {
+            "bullets": [
+              "Build a complete RAG pipeline from scratch",
+              "Know the key components: embedding, vector store, retrieval, genera..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "1. Passive — Can Only Read, Not Act",
+          "content": {
+            "bullets": [
+              "Know the key components: embedding, vector store, retrieval, genera...",
+              "Understand RAG's limitations that led to further innovations"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "2. One-Shot Retrieval — No Iterative Reasoning",
+          "content": {
+            "bullets": [
+              "Understand RAG's limitations that led to further innovations",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "3. Chunking Is Hard",
+          "content": {
+            "bullets": [
+              "3. Chunking Is Hard",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "4. Embedding Quality Matters",
+          "content": {
+            "bullets": [
+              "4. Embedding Quality Matters",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Example 1: Simple RAG from Scratch",
+          "content": {
+            "bullets": [
+              "Example 1: Simple RAG from Scratch",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Example 2: RAG vs. Pure LLM Comparison",
+          "content": {
+            "bullets": [
+              "Example 2: RAG vs. Pure LLM Comparison",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "code",
+          "title": "Simple RAG from Scratch",
+          "content": {
+            "language": "python",
+            "filename": "01_simple_rag.py",
+            "snippet": "def get_embedding(text: str) -> list[float]:\n    \"\"\"Convert text to a vector embedding using OpenAI.\"\"\"\n    response = client.embeddings.create(\n        model=get_embedding_model(),\n        input=text,\n    )\n    return response.data[0].embedding\n\n\ndef cosine_similarity(a: list[float], b: list[float]) -> float:\n    \"\"\"Calculate cosine similarity between two vectors.\"\"\"\n    a, b = np.array(a), np.array(b)",
+            "annotations": [
+              "Key function: get_embedding()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "demo",
+          "title": "Live Demo — Simple RAG from Scratch",
+          "content": {
+            "filePath": "ai-evolution-learn/03-rag-pattern/examples/01_simple_rag.py",
+            "command": "python 01_simple_rag.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Simple RAG from Scratch",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "code",
+          "title": "RAG vs Pure LLM Comparison",
+          "content": {
+            "language": "python",
+            "filename": "02_rag_vs_pure_llm.py",
+            "snippet": "def pure_llm_answer(question: str) -> str:\n    \"\"\"Ask the LLM without any context — it must rely on training data.\"\"\"\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=[{\"role\": \"user\", \"content\": question}],\n        temperature=0.0,\n    )\n    return response.choices[0].message.content\n\n\ndef rag_answer(question: str) -> str:\n    \"\"\"Ask the LLM with company documents as context.\"\"\"",
+            "annotations": [
+              "Key function: pure_llm_answer()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "demo",
+          "title": "Live Demo — RAG vs Pure LLM Comparison",
+          "content": {
+            "filePath": "ai-evolution-learn/03-rag-pattern/examples/02_rag_vs_pure_llm.py",
+            "command": "python 02_rag_vs_pure_llm.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "RAG vs Pure LLM Comparison",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand why RAG was invented and what pain points it s..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Build a complete RAG pipeline from scratch"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Know the key components: embedding, vector store, retriev..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand RAG's limitations that led to further innovations"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Function Calling Tools",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "function-calling-tools",
+      "moduleTitle": "Function Calling & Tools — LLMs That Can Act",
+      "painPoint": "From previous modules:",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Function Calling & Tools — LLMs That Can Act",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 04",
+            "tagline": "From previous modules:"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand why function calling / tool use was invented"
+              },
+              {
+                "number": "02",
+                "label": "Implement LLM ↔ Tool integration from scratch"
+              },
+              {
+                "number": "03",
+                "label": "Know the difference between function calling and agentic ..."
+              },
+              {
+                "number": "04",
+                "label": "See how this enabled the leap from \"chatbot\" to \"assistant\""
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "From previous modules:",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand why function calling / tool use was ...",
+              "Implement LLM ↔ Tool integration from scratch",
+              "Know the difference between function calling an..."
+            ],
+            "verdict": "Module 04 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Key Insight",
+          "content": {
+            "bullets": [
+              "Understand why function calling / tool use was invented",
+              "Implement LLM ↔ Tool integration from scratch"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "1. Single-Turn Only",
+          "content": {
+            "bullets": [
+              "Implement LLM ↔ Tool integration from scratch",
+              "Know the difference between function calling and agentic tool use"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "2. No Planning",
+          "content": {
+            "bullets": [
+              "Know the difference between function calling and agentic tool use",
+              "See how this enabled the leap from \"chatbot\" to \"assistant\""
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "3. No Error Recovery",
+          "content": {
+            "bullets": [
+              "See how this enabled the leap from \"chatbot\" to \"assistant\"",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Example 1: Basic Function Calling",
+          "content": {
+            "bullets": [
+              "Example 1: Basic Function Calling",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Example 2: Multi-Tool Assistant",
+          "content": {
+            "bullets": [
+              "Example 2: Multi-Tool Assistant",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Basic Function Calling",
+          "content": {
+            "language": "python",
+            "filename": "01_basic_function_calling.py",
+            "snippet": "def get_weather(city: str, unit: str = \"celsius\") -> dict:\n    \"\"\"Simulated weather API.\"\"\"\n    weather_data = {\n        \"Tokyo\": {\"temp\": 22, \"condition\": \"Sunny\", \"humidity\": 45},\n        \"London\": {\"temp\": 15, \"condition\": \"Cloudy\", \"humidity\": 78},\n        \"New York\": {\"temp\": 28, \"condition\": \"Partly Cloudy\", \"humidity\": 55},\n    }\n    data = weather_data.get(city, {\"temp\": 20, \"condition\": \"Unknown\", \"humidity\": 50})\n    if unit == \"fahrenheit\":\n        data[\"temp\"] = round(data[\"temp\"] * 9 / 5 + 32)\n    data[\"unit\"] = unit\n    data[\"city\"] = city",
+            "annotations": [
+              "Key function: get_weather()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Live Demo — Basic Function Calling",
+          "content": {
+            "filePath": "ai-evolution-learn/04-function-calling-tools/examples/01_basic_function_calling.py",
+            "command": "python 01_basic_function_calling.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Basic Function Calling",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "code",
+          "title": "Multi-Tool Assistant",
+          "content": {
+            "language": "python",
+            "filename": "02_multi_tool_assistant.py",
+            "snippet": "def get_task(task_id: str) -> dict:\n    task = TASKS_DB.get(task_id.upper())\n    if task:\n        return {\"task_id\": task_id.upper(), **task}\n    return {\"error\": f\"Task {task_id} not found\"}\n\n\ndef list_tasks(status: str | None = None, assignee: str | None = None) -> dict:\n    results = []\n    for tid, task in TASKS_DB.items():\n        if status and task[\"status\"] != status:\n            continue",
+            "annotations": [
+              "Key function: get_task()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "demo",
+          "title": "Live Demo — Multi-Tool Assistant",
+          "content": {
+            "filePath": "ai-evolution-learn/04-function-calling-tools/examples/02_multi_tool_assistant.py",
+            "command": "python 02_multi_tool_assistant.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Multi-Tool Assistant",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Understand why function calling / tool use was ...",
+              "Implement LLM ↔ Tool integration from scratch",
+              "Know the difference between function calling an..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Understand why function calling / tool use was invented",
+              "Step 2: Implement LLM ↔ Tool integration from scratch",
+              "Step 3: Know the difference between function calling and agenti"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand why function calling / tool use was invented"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Implement LLM ↔ Tool integration from scratch"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Know the difference between function calling and agentic ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "See how this enabled the leap from \"chatbot\" to \"assistant\""
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: React Pattern",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "react-pattern",
+      "moduleTitle": "The ReAct Pattern — Reasoning + Acting",
+      "painPoint": "From Module 04, function calling lets LLMs use tools. But there's a problem:",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "The ReAct Pattern — Reasoning + Acting",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 05",
+            "tagline": "From Module 04, function calling lets LLMs use tools. But there's a problem:"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand the ReAct paper and why it was revolutionary"
+              },
+              {
+                "number": "02",
+                "label": "Implement a ReAct agent from scratch"
+              },
+              {
+                "number": "03",
+                "label": "See how Thought → Action → Observation loops enable compl..."
+              },
+              {
+                "number": "04",
+                "label": "Understand why ReAct is the foundation of all modern AI a..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "From Module 04, function calling lets LLMs use tools. But there's a problem:",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand the ReAct paper and why it was revol...",
+              "Implement a ReAct agent from scratch",
+              "See how Thought → Action → Observation loops en..."
+            ],
+            "verdict": "Module 05 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Why This Matters",
+          "content": {
+            "bullets": [
+              "Understand the ReAct paper and why it was revolutionary",
+              "Implement a ReAct agent from scratch"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "1. Single Agent — No Collaboration",
+          "content": {
+            "bullets": [
+              "Implement a ReAct agent from scratch",
+              "See how Thought → Action → Observation loops enable complex problem..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "2. Context Grows Quickly",
+          "content": {
+            "bullets": [
+              "See how Thought → Action → Observation loops enable complex problem...",
+              "Understand why ReAct is the foundation of all modern AI agents"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "3. Tool Discovery",
+          "content": {
+            "bullets": [
+              "Understand why ReAct is the foundation of all modern AI agents",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Example 1: ReAct Agent from Scratch",
+          "content": {
+            "bullets": [
+              "Example 1: ReAct Agent from Scratch",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Example 2: ReAct with Error Recovery",
+          "content": {
+            "bullets": [
+              "Example 2: ReAct with Error Recovery",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "ReAct Agent from Scratch",
+          "content": {
+            "language": "python",
+            "filename": "01_react_agent.py",
+            "snippet": "def search_web(query: str) -> str:\n    \"\"\"Simulated web search.\"\"\"\n    fake_results = {\n        \"python 3.12 new features\": (\n            \"Python 3.12 introduced: improved error messages, \"\n            \"f-string improvements, per-interpreter GIL (PEP 684), \"\n            \"and the new type statement (PEP 695).\"\n        ),\n        \"population of tokyo\": \"Tokyo metro area population: approximately 37.4 million (2024).\",\n        \"distance earth to mars\": (\n            \"The distance from Earth to Mars varies: minimum ~54.6 million km, \"\n            \"maximum ~401 million km, average ~225 million km.\"",
+            "annotations": [
+              "Key function: search_web()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Live Demo — ReAct Agent from Scratch",
+          "content": {
+            "filePath": "ai-evolution-learn/05-react-pattern/examples/01_react_agent.py",
+            "command": "python 01_react_agent.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "ReAct Agent from Scratch",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "code",
+          "title": "ReAct with Error Recovery",
+          "content": {
+            "language": "python",
+            "filename": "02_react_error_recovery.py",
+            "snippet": "def unreliable_api(endpoint: str) -> str:\n    \"\"\"Simulates an API that sometimes fails (like real APIs do).\"\"\"\n    global call_count\n    call_count += 1\n\n    # Fail 50% of the time\n    if random.random() < 0.5:\n        return json.dumps({\"error\": \"503 Service Unavailable — API is temporarily down\"})\n\n    data = {\n        \"weather\": '{\"city\": \"Tokyo\", \"temp_c\": 22, \"condition\": \"Sunny\"}',\n        \"stock\": '{\"symbol\": \"AAPL\", \"price\": 195.50, \"change\": \"+2.3%\"}',",
+            "annotations": [
+              "Key function: unreliable_api()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "demo",
+          "title": "Live Demo — ReAct with Error Recovery",
+          "content": {
+            "filePath": "ai-evolution-learn/05-react-pattern/examples/02_react_error_recovery.py",
+            "command": "python 02_react_error_recovery.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "ReAct with Error Recovery",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Understand the ReAct paper and why it was revol...",
+              "Implement a ReAct agent from scratch",
+              "See how Thought → Action → Observation loops en..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Understand the ReAct paper and why it was revolutionary",
+              "Step 2: Implement a ReAct agent from scratch",
+              "Step 3: See how Thought → Action → Observation loops enable com"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand the ReAct paper and why it was revolutionary"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Implement a ReAct agent from scratch"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "See how Thought → Action → Observation loops enable compl..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand why ReAct is the foundation of all modern AI a..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Agentic Ai Basics",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "agentic-ai-basics",
+      "moduleTitle": "Agentic AI — From Chatbot to Autonomous Agent",
+      "painPoint": "From Module 05, ReAct gives us the Thought → Action → Observation loop. But:",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Agentic AI — From Chatbot to Autonomous Agent",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 06",
+            "tagline": "From Module 05, ReAct gives us the Thought → Action → Observation loop. But:"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Define what makes an AI system \"agentic\""
+              },
+              {
+                "number": "02",
+                "label": "Understand the spectrum from chatbot to fully autonomous ..."
+              },
+              {
+                "number": "03",
+                "label": "Build a complete agentic system with planning, execution,..."
+              },
+              {
+                "number": "04",
+                "label": "Know the key frameworks: LangChain, CrewAI, AutoGen, Open..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "From Module 05, ReAct gives us the Thought → Action → Observation loop. But:",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Define what makes an AI system \"agentic\"",
+              "Understand the spectrum from chatbot to fully a...",
+              "Build a complete agentic system with planning, ..."
+            ],
+            "verdict": "Module 06 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Agentic Spectrum",
+          "content": {
+            "bullets": [
+              "Define what makes an AI system \"agentic\"",
+              "Understand the spectrum from chatbot to fully autonomous agent"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "The 5 Properties of Agentic AI",
+          "content": {
+            "bullets": [
+              "Understand the spectrum from chatbot to fully autonomous agent",
+              "Build a complete agentic system with planning, execution, and refle..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "1. Single Agent Bottleneck",
+          "content": {
+            "bullets": [
+              "Build a complete agentic system with planning, execution, and refle...",
+              "Know the key frameworks: LangChain, CrewAI, AutoGen, OpenAI Agents SDK"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "2. Prompt/Context Bloat",
+          "content": {
+            "bullets": [
+              "Know the key frameworks: LangChain, CrewAI, AutoGen, OpenAI Agents SDK",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "3. Tool Integration Hell",
+          "content": {
+            "bullets": [
+              "3. Tool Integration Hell",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Example 1: Planning Agent",
+          "content": {
+            "bullets": [
+              "Example 1: Planning Agent",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Example 2: Agent with Memory and Reflection",
+          "content": {
+            "bullets": [
+              "Example 2: Agent with Memory and Reflection",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "code",
+          "title": "Planning Agent",
+          "content": {
+            "language": "python",
+            "filename": "01_planning_agent.py",
+            "snippet": "def read_file(path: str) -> str:\n    if path in FILE_SYSTEM:\n        return FILE_SYSTEM[path]\n    return f\"Error: File '{path}' not found\"\n\n\ndef write_file(path: str, content: str) -> str:\n    FILE_SYSTEM[path] = content\n    return f\"Successfully wrote {len(content)} chars to {path}\"\n\n\ndef list_files(directory: str = \".\") -> str:",
+            "annotations": [
+              "Key function: read_file()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "demo",
+          "title": "Live Demo — Planning Agent",
+          "content": {
+            "filePath": "ai-evolution-learn/06-agentic-ai-basics/examples/01_planning_agent.py",
+            "command": "python 01_planning_agent.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Planning Agent",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "code",
+          "title": "Agent with Memory and Reflection",
+          "content": {
+            "language": "python",
+            "filename": "02_agent_with_memory.py",
+            "snippet": "class AgentMemory:\n    \"\"\"Simple memory system with short-term and long-term storage.\"\"\"\n\n    def __init__(self):\n        self.short_term: list[dict] = []   # Current conversation\n        self.long_term: list[dict] = []    # Persists across conversations\n        self.reflections: list[str] = []   # Lessons learned\n\n    def add_short_term(self, entry: dict):\n        self.short_term.append({**entry, \"timestamp\": datetime.now().isoformat()})\n        # Keep last 10 entries\n        if len(self.short_term) > 10:",
+            "annotations": [
+              "Key function: AgentMemory()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "demo",
+          "title": "Live Demo — Agent with Memory and Reflection",
+          "content": {
+            "filePath": "ai-evolution-learn/06-agentic-ai-basics/examples/02_agent_with_memory.py",
+            "command": "python 02_agent_with_memory.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Agent with Memory and Reflection",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Define what makes an AI system \"agentic\"",
+              "Understand the spectrum from chatbot to fully a...",
+              "Build a complete agentic system with planning, ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Define what makes an AI system \"agentic\""
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand the spectrum from chatbot to fully autonomous ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Build a complete agentic system with planning, execution,..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Know the key frameworks: LangChain, CrewAI, AutoGen, Open..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Multi Agent Systems",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "multi-agent-systems",
+      "moduleTitle": "Multi-Agent Systems — Specialization & Collaboration",
+      "painPoint": "From Module 06, we have autonomous agents. But as tasks get complex:",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Multi-Agent Systems — Specialization & Collaboration",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 07",
+            "tagline": "From Module 06, we have autonomous agents. But as tasks get complex:"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand why single agents hit limits on complex tasks"
+              },
+              {
+                "number": "02",
+                "label": "Learn multi-agent patterns: orchestrator, pipeline, debat..."
+              },
+              {
+                "number": "03",
+                "label": "Build a multi-agent system from scratch"
+              },
+              {
+                "number": "04",
+                "label": "Know the key frameworks: CrewAI, AutoGen, LangGraph, Open..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "From Module 06, we have autonomous agents. But as tasks get complex:",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand why single agents hit limits on comp...",
+              "Learn multi-agent patterns: orchestrator, pipel...",
+              "Build a multi-agent system from scratch"
+            ],
+            "verdict": "Module 07 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pattern 1: Orchestrator (Manager Agent)",
+          "content": {
+            "bullets": [
+              "Understand why single agents hit limits on complex tasks",
+              "Learn multi-agent patterns: orchestrator, pipeline, debate, swarm"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Pattern 2: Pipeline (Sequential Handoff)",
+          "content": {
+            "bullets": [
+              "Learn multi-agent patterns: orchestrator, pipeline, debate, swarm",
+              "Build a multi-agent system from scratch"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Pattern 3: Debate (Adversarial Collaboration)",
+          "content": {
+            "bullets": [
+              "Build a multi-agent system from scratch",
+              "Know the key frameworks: CrewAI, AutoGen, LangGraph, OpenAI Swarm"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "Pattern 4: Swarm (Dynamic Routing)",
+          "content": {
+            "bullets": [
+              "Know the key frameworks: CrewAI, AutoGen, LangGraph, OpenAI Swarm",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Example 1: Orchestrator Multi-Agent System",
+          "content": {
+            "bullets": [
+              "Example 1: Orchestrator Multi-Agent System",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Example 2: Code Review Pipeline",
+          "content": {
+            "bullets": [
+              "Example 2: Code Review Pipeline",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Orchestrator Multi-Agent System",
+          "content": {
+            "language": "python",
+            "filename": "01_orchestrator_agents.py",
+            "snippet": "def call_agent(system_prompt: str, task: str, agent_name: str) -> str:\n    \"\"\"Call a specialized agent with its own system prompt.\"\"\"\n    print(f\"\\n  🤖 [{agent_name}] Working on: {task[:80]}...\")\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=[\n            {\"role\": \"system\", \"content\": system_prompt},\n            {\"role\": \"user\", \"content\": task},\n        ],\n        temperature=0.3,\n    )\n    result = response.choices[0].message.content",
+            "annotations": [
+              "Key function: call_agent()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Live Demo — Orchestrator Multi-Agent System",
+          "content": {
+            "filePath": "ai-evolution-learn/07-multi-agent-systems/examples/01_orchestrator_agents.py",
+            "command": "python 01_orchestrator_agents.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Orchestrator Multi-Agent System",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "code",
+          "title": "Code Review Pipeline (Agent Handoff)",
+          "content": {
+            "language": "python",
+            "filename": "02_code_review_pipeline.py",
+            "snippet": "def agent_call(role: str, system_prompt: str, context: str) -> str:\n    response = client.chat.completions.create(\n        model=get_model(),\n        messages=[\n            {\"role\": \"system\", \"content\": system_prompt},\n            {\"role\": \"user\", \"content\": context},\n        ],\n        temperature=0.3,\n    )\n    return response.choices[0].message.content\n\n",
+            "annotations": [
+              "Key function: agent_call()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "demo",
+          "title": "Live Demo — Code Review Pipeline (Agent Handoff)",
+          "content": {
+            "filePath": "ai-evolution-learn/07-multi-agent-systems/examples/02_code_review_pipeline.py",
+            "command": "python 02_code_review_pipeline.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Code Review Pipeline (Agent Handoff)",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Understand why single agents hit limits on comp...",
+              "Learn multi-agent patterns: orchestrator, pipel...",
+              "Build a multi-agent system from scratch"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Understand why single agents hit limits on complex task",
+              "Step 2: Learn multi-agent patterns: orchestrator, pipeline, deb",
+              "Step 3: Build a multi-agent system from scratch"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand why single agents hit limits on complex tasks"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Learn multi-agent patterns: orchestrator, pipeline, debat..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Build a multi-agent system from scratch"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Know the key frameworks: CrewAI, AutoGen, LangGraph, Open..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Context Engineering",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "context-engineering",
+      "moduleTitle": "Context Engineering — The New Paradigm",
+      "painPoint": "As AI systems grew from chatbots to agents, a critical problem emerged:",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Context Engineering — The New Paradigm",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 08",
+            "tagline": "As AI systems grew from chatbots to agents, a critical problem emerged:"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand how \"Prompt Engineering\" evolved into \"Context..."
+              },
+              {
+                "number": "02",
+                "label": "Learn to design the full information environment around a..."
+              },
+              {
+                "number": "03",
+                "label": "Master context window management: what to include, what t..."
+              },
+              {
+                "number": "04",
+                "label": "See why this is the #1 skill for building production AI s..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "As AI systems grew from chatbots to agents, a critical problem emerged:",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand how \"Prompt Engineering\" evolved int...",
+              "Learn to design the full information environmen...",
+              "Master context window management: what to inclu..."
+            ],
+            "verdict": "Module 08 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "1. Right Information, Right Time",
+          "content": {
+            "bullets": [
+              "Understand how \"Prompt Engineering\" evolved into \"Context Engineering\"",
+              "Learn to design the full information environment around an LLM call"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "2. Summarize Aggressively",
+          "content": {
+            "bullets": [
+              "Learn to design the full information environment around an LLM call",
+              "Master context window management: what to include, what to trim, wh..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "3. Layer Your Context (Priority System)",
+          "content": {
+            "bullets": [
+              "Master context window management: what to include, what to trim, wh...",
+              "See why this is the #1 skill for building production AI systems"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "4. Separate Concerns into Different Contexts",
+          "content": {
+            "bullets": [
+              "See why this is the #1 skill for building production AI systems",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "5. Structure Over Prose",
+          "content": {
+            "bullets": [
+              "5. Structure Over Prose",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "6. Include \"What Not to Do\"",
+          "content": {
+            "bullets": [
+              "6. Include \"What Not to Do\"",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "7. Test and Measure",
+          "content": {
+            "bullets": [
+              "7. Test and Measure",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Example 1: Context Window Management",
+          "content": {
+            "bullets": [
+              "Example 1: Context Window Management",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "code",
+          "title": "Context Window Management",
+          "content": {
+            "language": "python",
+            "filename": "01_context_management.py",
+            "snippet": "def estimate_tokens(text: str) -> int:\n    \"\"\"Rough estimate: ~4 chars per token for English text.\"\"\"\n    return len(text) // 4\n\n\n# ============================================\n# STRATEGY 1: Conversation Summarization\n# ============================================\nclass SummarizingHistory:\n    \"\"\"Keeps recent messages in full, summarizes older ones.\"\"\"\n\n    def __init__(self, max_recent: int = 4, max_summary_tokens: int = 500):",
+            "annotations": [
+              "Key function: estimate_tokens()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "demo",
+          "title": "Live Demo — Context Window Management",
+          "content": {
+            "filePath": "ai-evolution-learn/08-context-engineering/examples/01_context_management.py",
+            "command": "python 01_context_management.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Context Window Management",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "code",
+          "title": "Dynamic Context Selection",
+          "content": {
+            "language": "python",
+            "filename": "02_dynamic_context.py",
+            "snippet": "def hash_password(password: str) -> str:\n    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()\n\ndef verify_password(plain: str, hashed: str) -> bool:\n    return bcrypt.checkpw(plain.encode(), hashed.encode())\n\ndef create_token(data: dict) -> str:\n    return jwt.encode(data, SECRET_KEY, algorithm=ALGORITHM)\n''',\n    \"src/models.py\": '''from sqlalchemy import Column, Integer, String, DateTime\nfrom sqlalchemy.ext.declarative import declarative_base\nfrom datetime import datetime",
+            "annotations": [
+              "Key function: hash_password()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "demo",
+          "title": "Live Demo — Dynamic Context Selection",
+          "content": {
+            "filePath": "ai-evolution-learn/08-context-engineering/examples/02_dynamic_context.py",
+            "command": "python 02_dynamic_context.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Dynamic Context Selection",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand how \"Prompt Engineering\" evolved into \"Context..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Learn to design the full information environment around a..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Master context window management: what to include, what t..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "See why this is the #1 skill for building production AI s..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 09: Mcp And Skills",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "09",
+      "moduleSlug": "mcp-and-skills",
+      "moduleTitle": "MCP (Model Context Protocol) & Skills — Standardizing AI Integration",
+      "painPoint": "From Modules 04-08, we've given agents tools, reasoning, and context. But in practice:",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "MCP (Model Context Protocol) & Skills — Standardizing AI Integration",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 09",
+            "tagline": "Understand why MCP was created and what problem it solves"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand why MCP was created and what problem it solves"
+              },
+              {
+                "number": "02",
+                "label": "Know the MCP architecture: hosts, clients, servers"
+              },
+              {
+                "number": "03",
+                "label": "Understand Skills as packaged domain knowledge"
+              },
+              {
+                "number": "04",
+                "label": "See how MCP + Skills = plug-and-play AI capabilities"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "From Modules 04-08, we've given agents tools, reasoning, and context. But in practice:",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand why MCP was created and what problem...",
+              "Know the MCP architecture: hosts, clients, servers",
+              "Understand Skills as packaged domain knowledge"
+            ],
+            "verdict": "Module 09 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Three Components",
+          "content": {
+            "bullets": [
+              "Understand why MCP was created and what problem it solves",
+              "Know the MCP architecture: hosts, clients, servers"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What MCP Servers Provide",
+          "content": {
+            "bullets": [
+              "Know the MCP architecture: hosts, clients, servers",
+              "Understand Skills as packaged domain knowledge"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Communication Protocol",
+          "content": {
+            "bullets": [
+              "Understand Skills as packaged domain knowledge",
+              "See how MCP + Skills = plug-and-play AI capabilities"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "What Are Skills?",
+          "content": {
+            "bullets": [
+              "See how MCP + Skills = plug-and-play AI capabilities",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Skills + MCP = Plug-and-Play AI",
+          "content": {
+            "bullets": [
+              "Skills + MCP = Plug-and-Play AI",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Example 1: Building an MCP Server",
+          "content": {
+            "bullets": [
+              "Example 1: Building an MCP Server",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Example 2: MCP Client Integration",
+          "content": {
+            "bullets": [
+              "Example 2: MCP Client Integration",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "code",
+          "title": "Building an MCP Server",
+          "content": {
+            "language": "python",
+            "filename": "01_mcp_server.py",
+            "snippet": "class Tool:\n    \"\"\"An MCP Tool definition.\"\"\"\n    name: str\n    description: str\n    input_schema: dict\n    handler: callable = None\n\n\n@dataclass\nclass Resource:\n    \"\"\"An MCP Resource definition.\"\"\"\n    uri: str",
+            "annotations": [
+              "Key function: Tool()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "demo",
+          "title": "Live Demo — Building an MCP Server",
+          "content": {
+            "filePath": "ai-evolution-learn/09-mcp-and-skills/examples/01_mcp_server.py",
+            "command": "python 01_mcp_server.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Building an MCP Server",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "code",
+          "title": "MCP Client + LLM Integration",
+          "content": {
+            "language": "python",
+            "filename": "02_mcp_client_demo.py",
+            "snippet": "class MCPTool:\n    name: str\n    description: str\n    input_schema: dict\n    handler: callable = None\n\n\n@dataclass\nclass SimpleMCPServer:\n    name: str\n    tools: list[MCPTool] = field(default_factory=list)\n",
+            "annotations": [
+              "Key function: MCPTool()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "demo",
+          "title": "Live Demo — MCP Client + LLM Integration",
+          "content": {
+            "filePath": "ai-evolution-learn/09-mcp-and-skills/examples/02_mcp_client_demo.py",
+            "command": "python 02_mcp_client_demo.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "MCP Client + LLM Integration",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Understand why MCP was created and what problem...",
+              "Know the MCP architecture: hosts, clients, servers",
+              "Understand Skills as packaged domain knowledge"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand why MCP was created and what problem it solves"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Know the MCP architecture: hosts, clients, servers"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand Skills as packaged domain knowledge"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "See how MCP + Skills = plug-and-play AI capabilities"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 10: Modern Agentic Ai",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "10",
+      "moduleSlug": "modern-agentic-ai",
+      "moduleTitle": "Modern Agentic AI — Putting It All Together",
+      "painPoint": "Understanding the core concepts and their practical applications.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Modern Agentic AI — Putting It All Together",
+          "content": {
+            "subtitle": "AI Evolution Learn — Module 10",
+            "tagline": "Understanding the core concepts and their practical applications."
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "See how ALL previous concepts combine in modern AI systems"
+              },
+              {
+                "number": "02",
+                "label": "Understand the architecture of GitHub Copilot, Cursor, De..."
+              },
+              {
+                "number": "03",
+                "label": "Build a mini agentic coding assistant that uses everythin..."
+              },
+              {
+                "number": "04",
+                "label": "Look at what's coming next in the AI evolution"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Understanding the core concepts and their practical applications.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "See how ALL previous concepts combine in modern...",
+              "Understand the architecture of GitHub Copilot, ...",
+              "Build a mini agentic coding assistant that uses..."
+            ],
+            "verdict": "Module 10 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "GitHub Copilot Agent Mode (2025)",
+          "content": {
+            "bullets": [
+              "See how ALL previous concepts combine in modern AI systems",
+              "Understand the architecture of GitHub Copilot, Cursor, Devin, Claud..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Key Patterns Used:",
+          "content": {
+            "bullets": [
+              "Understand the architecture of GitHub Copilot, Cursor, Devin, Claud...",
+              "Build a mini agentic coding assistant that uses everything we've le..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Example 1: Complete Agentic System",
+          "content": {
+            "bullets": [
+              "Build a mini agentic coding assistant that uses everything we've le...",
+              "Look at what's coming next in the AI evolution"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "For Developers:",
+          "content": {
+            "bullets": [
+              "Look at what's coming next in the AI evolution",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "For Anyone Building AI Products:",
+          "content": {
+            "bullets": [
+              "For Anyone Building AI Products:",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Papers",
+          "content": {
+            "bullets": [
+              "Papers",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Frameworks & Tools",
+          "content": {
+            "bullets": [
+              "Frameworks & Tools",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Courses & Guides",
+          "content": {
+            "bullets": [
+              "Courses & Guides",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "code",
+          "title": "Complete Mini Agentic Coding Assistant",
+          "content": {
+            "language": "python",
+            "filename": "01_mini_agent.py",
+            "snippet": "class ToolRegistry:\n    \"\"\"Centralized tool registry (MCP pattern).\"\"\"\n\n    def __init__(self):\n        self._tools: dict[str, dict] = {}\n\n    def register(self, name: str, description: str, schema: dict, handler: callable):\n        self._tools[name] = {\n            \"name\": name,\n            \"description\": description,\n            \"schema\": schema,\n            \"handler\": handler,",
+            "annotations": [
+              "Key function: ToolRegistry()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "demo",
+          "title": "Live Demo — Complete Mini Agentic Coding Assistant",
+          "content": {
+            "filePath": "ai-evolution-learn/10-modern-agentic-ai/examples/01_mini_agent.py",
+            "command": "python 01_mini_agent.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Complete Mini Agentic Coding Assistant",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "See how ALL previous concepts combine in modern...",
+              "Understand the architecture of GitHub Copilot, ...",
+              "Build a mini agentic coding assistant that uses..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: See how ALL previous concepts combine in modern AI syst",
+              "Step 2: Understand the architecture of GitHub Copilot, Cursor, ",
+              "Step 3: Build a mini agentic coding assistant that uses everyth"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "See how ALL previous concepts combine in modern AI systems"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Understand the architecture of GitHub Copilot, Cursor, De..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Build a mini agentic coding assistant that uses everythin..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Look at what's coming next in the AI evolution"
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "You've covered all modules — time to apply these skills."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

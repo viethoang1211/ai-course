@@ -1,0 +1,19 @@
+{
+  "id": "mock-first-ai-call",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "This is a **retry decorator** with exponential backoff.\n\n**What it does:** Wraps any function so that if it raises a specified exception, it automatically retries the call up to `max_attempts` times before giving up.\n\n**How it works:**\n1. `retry()` is a decorator factory — it accepts configuration parameters and returns the actual decorator.\n2. The inner `wrapper` function runs a `while` loop, calling the original function on each attempt.\n3. If the function raises one of the specified `exceptions`, it increments the attempt counter and sleeps for `current_delay` seconds.\n4. After each failure, the delay multiplies by `backoff` (default 2.0), creating exponential backoff: 1s → 2s → 4s.\n5. If all attempts are exhausted, it re-raises the last exception.\n6. `@functools.wraps(func)` preserves the original function's name and docstring.\n\n**When to use it:** Ideal for network calls, API requests, or database connections — any operation that can fail transiently and succeed on retry. The exponential backoff prevents overwhelming remote services."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

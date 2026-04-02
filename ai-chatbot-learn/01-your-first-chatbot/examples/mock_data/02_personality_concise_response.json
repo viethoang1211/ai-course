@@ -1,0 +1,1 @@
+{"id":"mock-concise","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"Use `try-except`:\n\n```python\ntry:\n    risky_operation()\nexcept SpecificError as e:\n    handle(e)\n```\n\nAlways catch specific exceptions, never bare `except:`."},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

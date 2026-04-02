@@ -1,0 +1,1 @@
+{"id":"mock-feedback","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"- **Sentiment:** mixed\n- **Category:** bug\n- **Priority:** high\n- **Summary:** CSV export only downloads first page despite positive feedback on new dashboard"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

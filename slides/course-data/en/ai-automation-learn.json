@@ -1,0 +1,2188 @@
+{
+  "courseId": "ai-automation-learn",
+  "courseName": "AI Automation Learn",
+  "courseEmoji": "⚡",
+  "courseSubtitle": "AI-Powered Business Process Automation",
+  "accentColor": "F43F5E",
+  "lang": "en",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "ai-basics-for-automation",
+      "moduleTitle": "AI Basics for Automation",
+      "painPoint": "You spend hours each week on repetitive tasks: reading emails, copying data between formats, categorizing documents. Traditional automation (regex, rules) breaks on edge cases. AI can handle the fuzzy parts that rule-based systems can't.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI Basics for Automation",
+          "content": {
+            "subtitle": "AI Automation Learn — Module 01",
+            "tagline": "Make your first LLM API call for task automation"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Make your first LLM API call for task automation"
+              },
+              {
+                "number": "02",
+                "label": "Understand how AI can replace manual data processing"
+              },
+              {
+                "number": "03",
+                "label": "Build a simple AI-powered task automator"
+              },
+              {
+                "number": "04",
+                "label": "Learn the prompt patterns for automation tasks"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You spend hours each week on repetitive tasks: reading emails, copying data between formats, categorizing documents. Traditional automation (regex, rules) breaks on edge cases. AI can handle the fuzzy parts that rule-based systems can't.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Make your first LLM API call for task automation",
+              "Understand how AI can replace manual data proce...",
+              "Build a simple AI-powered task automator"
+            ],
+            "verdict": "Module 01 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Rule-Based vs. AI-Powered Automation",
+          "content": {
+            "bullets": [
+              "Make your first LLM API call for task automation",
+              "Understand how AI can replace manual data processing",
+              "AI automation excels where rule-based systems fail (fuzzy matching,..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Key Concepts",
+          "content": {
+            "bullets": [
+              "Understand how AI can replace manual data processing",
+              "Build a simple AI-powered task automator",
+              "The basic pattern: input data + task prompt → AI → output"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "First AI Call for Automation",
+          "content": {
+            "language": "python",
+            "filename": "01_first_ai_call.py",
+            "snippet": "def extract_meeting_info(text: str) -> str:\n    \"\"\"Use AI to extract structured information from meeting notes.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": EXTRACTION_PROMPT.format(text=text)},\n    ]\n\n    response = get_response(\n        mock_file=\"01-ai-basics-for-automation/examples/mock_data/01_first_ai_call_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.2,",
+            "annotations": [
+              "Key function: extract_meeting_info()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — First AI Call for Automation",
+          "content": {
+            "filePath": "ai-automation-learn/01-ai-basics-for-automation/examples/01_first_ai_call.py",
+            "command": "python 01_first_ai_call.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Make your first AI call for automation",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "AI Task Automation",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_task_automation.py",
+            "snippet": "def analyze_feedback(feedback: str) -> str:\n    \"\"\"Analyze a single piece of customer feedback.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": ANALYSIS_PROMPT.format(feedback=feedback)},\n    ]\n\n    response = get_response(\n        mock_file=\"01-ai-basics-for-automation/examples/mock_data/02_task_automation_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.2,",
+            "annotations": [
+              "Key function: analyze_feedback()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — AI Task Automation",
+          "content": {
+            "filePath": "ai-automation-learn/01-ai-basics-for-automation/examples/02_ai_task_automation.py",
+            "command": "python 02_ai_task_automation.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Automate a real-world data processing task",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Simple text extraction breaks on complex document formats",
+              "No structured output guarantee — AI returns free text",
+              "Can't handle multi-page documents well in a single call"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Make your first LLM API call for task automation",
+              "Understand how AI can replace manual data proce...",
+              "Build a simple AI-powered task automator"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Make your first LLM API call for task automation",
+              "Step 2: Understand how AI can replace manual data processing",
+              "Step 3: Build a simple AI-powered task automator"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI automation excels where rule-based systems fail (fuzzy..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The basic pattern: input data + task prompt → AI → output"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Start with simple, low-risk tasks before automating criti..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Text Extraction",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "text-extraction",
+      "moduleTitle": "Text Extraction from Documents",
+      "painPoint": "Every vendor sends invoices in a different format. Your regex-based parser works for 80% of them, but the other 20% require constant maintenance. AI can understand document structure regardless of format.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Text Extraction from Documents",
+          "content": {
+            "subtitle": "AI Automation Learn — Module 02",
+            "tagline": "Extract structured data from unstructured text using AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Extract structured data from unstructured text using AI"
+              },
+              {
+                "number": "02",
+                "label": "Parse invoices, emails, and reports into usable data"
+              },
+              {
+                "number": "03",
+                "label": "Handle varying document formats without custom rules"
+              },
+              {
+                "number": "04",
+                "label": "Build reliable extraction pipelines"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Every vendor sends invoices in a different format. Your regex-based parser works for 80% of them, but the other 20% require constant maintenance. AI can understand document structure regardless of format.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Extract structured data from unstructured text ...",
+              "Parse invoices, emails, and reports into usable...",
+              "Handle varying document formats without custom ..."
+            ],
+            "verdict": "Module 02 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Extraction Pipeline",
+          "content": {
+            "bullets": [
+              "Extract structured data from unstructured text using AI",
+              "Parse invoices, emails, and reports into usable data",
+              "AI extraction handles format variations that regex can't"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Extraction Techniques",
+          "content": {
+            "bullets": [
+              "Parse invoices, emails, and reports into usable data",
+              "Handle varying document formats without custom rules",
+              "Provide clear field descriptions for better extraction accuracy"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Extract from Text",
+          "content": {
+            "language": "python",
+            "filename": "01_extract_from_text.py",
+            "snippet": "def extract_fields(document: str) -> str:\n    \"\"\"Extract structured fields from an unstructured document.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": EXTRACTION_PROMPT.format(document=document)},\n    ]\n\n    response = get_response(\n        mock_file=\"02-text-extraction/examples/mock_data/01_extract_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.2,",
+            "annotations": [
+              "Key function: extract_fields()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Extract from Text",
+          "content": {
+            "filePath": "ai-automation-learn/02-text-extraction/examples/01_extract_from_text.py",
+            "command": "python 01_extract_from_text.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Extract key fields from unstructured text",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Invoice Parser",
+          "content": {
+            "language": "python",
+            "filename": "02_invoice_parser.py",
+            "snippet": "def parse_invoice(invoice_text: str) -> str:\n    \"\"\"Parse an invoice into structured fields.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": INVOICE_PROMPT.format(invoice=invoice_text)},\n    ]\n\n    response = get_response(\n        mock_file=\"02-text-extraction/examples/mock_data/02_invoice_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.1,",
+            "annotations": [
+              "Key function: parse_invoice()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Invoice Parser",
+          "content": {
+            "filePath": "ai-automation-learn/02-text-extraction/examples/02_invoice_parser.py",
+            "command": "python 02_invoice_parser.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Parse invoices from different vendors",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI returns free text — hard to use programmatically without parsing",
+              "No schema validation — extracted data may have wrong types",
+              "Inconsistent output format across different inputs"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Extract structured data from unstructured text ...",
+              "Parse invoices, emails, and reports into usable...",
+              "Handle varying document formats without custom ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Extract structured data from unstructured text using AI",
+              "Step 2: Parse invoices, emails, and reports into usable data",
+              "Step 3: Handle varying document formats without custom rules"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI extraction handles format variations that regex can't"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Provide clear field descriptions for better extraction ac..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always validate extracted data before using it downstream"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Structured Output",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "structured-output",
+      "moduleTitle": "Structured Output",
+      "painPoint": "You got AI to extract invoice data, but sometimes it returns a table, sometimes a list, sometimes JSON with different keys. You need consistent, machine-readable output every time.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Structured Output",
+          "content": {
+            "subtitle": "AI Automation Learn — Module 03",
+            "tagline": "Get reliable JSON output from AI for programmatic use"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Get reliable JSON output from AI for programmatic use"
+              },
+              {
+                "number": "02",
+                "label": "Validate AI output against schemas"
+              },
+              {
+                "number": "03",
+                "label": "Handle parsing errors gracefully"
+              },
+              {
+                "number": "04",
+                "label": "Build type-safe extraction pipelines"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You got AI to extract invoice data, but sometimes it returns a table, sometimes a list, sometimes JSON with different keys. You need consistent, machine-readable output every time.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Get reliable JSON output from AI for programmat...",
+              "Validate AI output against schemas",
+              "Handle parsing errors gracefully"
+            ],
+            "verdict": "Module 03 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Structured Output Pattern",
+          "content": {
+            "bullets": [
+              "Get reliable JSON output from AI for programmatic use",
+              "Validate AI output against schemas",
+              "Always request JSON output explicitly in your prompts"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Techniques",
+          "content": {
+            "bullets": [
+              "Validate AI output against schemas",
+              "Handle parsing errors gracefully",
+              "Use response_format={\"type\": \"json_object\"} for reliable JSON"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "JSON Output",
+          "content": {
+            "language": "python",
+            "filename": "01_json_output.py",
+            "snippet": "def analyze_review(review: str) -> dict:\n    \"\"\"Analyze a product review and return structured JSON.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": JSON_PROMPT.format(review=review)},\n    ]\n\n    response = get_response(\n        mock_file=\"03-structured-output/examples/mock_data/01_json_output_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.1,",
+            "annotations": [
+              "Key function: analyze_review()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — JSON Output",
+          "content": {
+            "filePath": "ai-automation-learn/03-structured-output/examples/01_json_output.py",
+            "command": "python 01_json_output.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Get reliable JSON output from AI",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Schema Validation",
+          "content": {
+            "language": "python",
+            "filename": "02_schema_validation.py",
+            "snippet": "def validate_output(data: dict, schema: dict) -> list[str]:\n    \"\"\"Validate extracted data against expected schema.\"\"\"\n    errors = []\n    for field in schema[\"required_fields\"]:\n        if field not in data:\n            errors.append(f\"Missing required field: {field}\")\n        elif not isinstance(data[field], schema[\"field_types\"][field]):\n            errors.append(f\"Wrong type for {field}: expected {schema['field_types'][field].__name__}\")\n        elif not data[field].strip():\n            errors.append(f\"Empty value for required field: {field}\")\n    return errors\n",
+            "annotations": [
+              "Key function: validate_output()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Schema Validation",
+          "content": {
+            "filePath": "ai-automation-learn/03-structured-output/examples/02_schema_validation.py",
+            "command": "python 02_schema_validation.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Validate AI output against a defined schema",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Typed Extraction",
+          "content": {
+            "language": "python",
+            "filename": "03_typed_extraction.py",
+            "snippet": "def coerce_types(data: dict) -> dict:\n    \"\"\"Coerce extracted values to expected types.\"\"\"\n    if \"shipping_cost\" in data:\n        data[\"shipping_cost\"] = float(data[\"shipping_cost\"])\n    if \"discount_percent\" in data:\n        data[\"discount_percent\"] = int(data[\"discount_percent\"])\n    if \"items\" in data:\n        for item in data[\"items\"]:\n            item[\"quantity\"] = int(item.get(\"quantity\", 1))\n            item[\"unit_price\"] = float(item.get(\"unit_price\", 0))\n    return data\n",
+            "annotations": [
+              "Key function: coerce_types()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Live Demo — Typed Extraction",
+          "content": {
+            "filePath": "ai-automation-learn/03-structured-output/examples/03_typed_extraction.py",
+            "command": "python 03_typed_extraction.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build type-safe extraction with parsing",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Structured output is great for single items, but what about categor...",
+              "No way to route different types of data to different handlers",
+              "Classification and routing need their own patterns"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Get reliable JSON output from AI for programmat...",
+              "Validate AI output against schemas",
+              "Handle parsing errors gracefully"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Get reliable JSON output from AI for programmatic use",
+              "Step 2: Validate AI output against schemas",
+              "Step 3: Handle parsing errors gracefully"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always request JSON output explicitly in your prompts"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Use response_format={\"type\": \"json_object\"} for reliable ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Validate output against schemas before using it"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Handle parsing failures gracefully with retries or defaults"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Classification And Routing",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "classification-and-routing",
+      "moduleTitle": "Classification & Routing",
+      "painPoint": "Your support team manually reads every email, tags it, and routes it to the right department. With 500+ emails daily, this takes 2 full-time people. AI can classify and route in milliseconds.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Classification & Routing",
+          "content": {
+            "subtitle": "AI Automation Learn — Module 04",
+            "tagline": "Classify documents into categories using AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Classify documents into categories using AI"
+              },
+              {
+                "number": "02",
+                "label": "Route items to appropriate handlers based on classification"
+              },
+              {
+                "number": "03",
+                "label": "Build an email router that auto-categorizes and assigns"
+              },
+              {
+                "number": "04",
+                "label": "Handle multi-label classification"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your support team manually reads every email, tags it, and routes it to the right department. With 500+ emails daily, this takes 2 full-time people. AI can classify and route in milliseconds.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Classify documents into categories using AI",
+              "Route items to appropriate handlers based on cl...",
+              "Build an email router that auto-categorizes and..."
+            ],
+            "verdict": "Module 04 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Classification Pipeline",
+          "content": {
+            "bullets": [
+              "Classify documents into categories using AI",
+              "Route items to appropriate handlers based on classification",
+              "AI classification scales to thousands of items per minute"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Classification Types",
+          "content": {
+            "bullets": [
+              "Route items to appropriate handlers based on classification",
+              "Build an email router that auto-categorizes and assigns",
+              "Provide clear category definitions and examples for best accuracy"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Document Classifier",
+          "content": {
+            "language": "python",
+            "filename": "01_document_classifier.py",
+            "snippet": "def classify_document(document: str) -> dict:\n    \"\"\"Classify a document into a predefined category.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": CLASSIFY_PROMPT.format(\n                categories=\", \".join(CATEGORIES), document=document\n            ),\n        },\n    ]\n\n    response = get_response(",
+            "annotations": [
+              "Key function: classify_document()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Document Classifier",
+          "content": {
+            "filePath": "ai-automation-learn/04-classification-and-routing/examples/01_document_classifier.py",
+            "command": "python 01_document_classifier.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Classify documents into predefined categories",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Email Router",
+          "content": {
+            "language": "python",
+            "filename": "02_email_router.py",
+            "snippet": "def route_email(email: dict) -> dict:\n    \"\"\"Classify an email and determine its routing.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": ROUTE_PROMPT.format(\n                departments=\", \".join(DEPARTMENTS.keys()),\n                sender=email[\"from\"],\n                subject=email[\"subject\"],\n                body=email[\"body\"],\n            ),\n        },",
+            "annotations": [
+              "Key function: route_email()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Email Router",
+          "content": {
+            "filePath": "ai-automation-learn/04-classification-and-routing/examples/02_email_router.py",
+            "command": "python 02_email_router.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build an email auto-router with AI classification",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Classified data often has quality issues (typos, inconsistent formats)",
+              "Need to clean and normalize data before downstream processing",
+              "AI classification doesn't fix the underlying data quality"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Classify documents into categories using AI",
+              "Route items to appropriate handlers based on cl...",
+              "Build an email router that auto-categorizes and..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Classify documents into categories using AI",
+              "Step 2: Route items to appropriate handlers based on classifica",
+              "Step 3: Build an email router that auto-categorizes and assigns"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI classification scales to thousands of items per minute"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Provide clear category definitions and examples for best ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Multi-label classification handles documents that span ca..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always include a confidence score to flag uncertain class..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Data Cleaning",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "data-cleaning",
+      "moduleTitle": "Data Cleaning & Normalization",
+      "painPoint": "Your CRM has 50,000 customer records with inconsistent addresses, misspelled names, and mixed date formats. Writing regex for every variation would take weeks. AI can normalize messy data understanding context, not just patterns.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Data Cleaning & Normalization",
+          "content": {
+            "subtitle": "AI Automation Learn — Module 05",
+            "tagline": "Use AI to clean messy, inconsistent data"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to clean messy, inconsistent data"
+              },
+              {
+                "number": "02",
+                "label": "Normalize addresses, names, and other fields"
+              },
+              {
+                "number": "03",
+                "label": "Handle edge cases that rule-based cleaners miss"
+              },
+              {
+                "number": "04",
+                "label": "Build a data cleaning pipeline"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your CRM has 50,000 customer records with inconsistent addresses, misspelled names, and mixed date formats. Writing regex for every variation would take weeks. AI can normalize messy data understanding context, not just patterns.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to clean messy, inconsistent data",
+              "Normalize addresses, names, and other fields",
+              "Handle edge cases that rule-based cleaners miss"
+            ],
+            "verdict": "Module 05 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Before vs. After",
+          "content": {
+            "bullets": [
+              "Use AI to clean messy, inconsistent data",
+              "Normalize addresses, names, and other fields",
+              "AI handles the long tail of data quality issues that rules can't"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "code",
+          "title": "Data Cleaner",
+          "content": {
+            "language": "python",
+            "filename": "01_data_cleaner.py",
+            "snippet": "def clean_record(record: dict) -> dict:\n    \"\"\"Clean a single data record using AI.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": CLEAN_PROMPT.format(record=json.dumps(record)),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"05-data-cleaning/examples/mock_data/01_data_cleaner_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Key function: clean_record()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "demo",
+          "title": "Live Demo — Data Cleaner",
+          "content": {
+            "filePath": "ai-automation-learn/05-data-cleaning/examples/01_data_cleaner.py",
+            "command": "python 01_data_cleaner.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Clean messy data fields using AI",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Address Normalizer",
+          "content": {
+            "language": "python",
+            "filename": "02_address_normalizer.py",
+            "snippet": "def normalize_address(address: str) -> dict:\n    \"\"\"Normalize an address into standard components.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": NORMALIZE_PROMPT.format(address=address)},\n    ]\n\n    response = get_response(\n        mock_file=\"05-data-cleaning/examples/mock_data/02_address_normalizer_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.1,",
+            "annotations": [
+              "Key function: normalize_address()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Address Normalizer",
+          "content": {
+            "filePath": "ai-automation-learn/05-data-cleaning/examples/02_address_normalizer.py",
+            "command": "python 02_address_normalizer.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Normalize inconsistent address formats",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Clean data still needs to be summarized for decision-making",
+              "Processing individual records doesn't help with aggregation",
+              "Need summarization and reporting patterns for bulk data"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to clean messy, inconsistent data",
+              "Normalize addresses, names, and other fields",
+              "Handle edge cases that rule-based cleaners miss"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to clean messy, inconsistent data",
+              "Step 2: Normalize addresses, names, and other fields",
+              "Step 3: Handle edge cases that rule-based cleaners miss"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Key Insights",
+          "content": {
+            "bullets": [
+              "AI handles the long tail of data quality issues that rules can't",
+              "Batch cleaning is more cost-effective than per-record cleaning",
+              "Always validate cleaned output against expected formats"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI handles the long tail of data quality issues that rule..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Batch cleaning is more cost-effective than per-record cle..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always validate cleaned output against expected formats"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Summarization And Reporting",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "summarization-and-reporting",
+      "moduleTitle": "Summarization & Reporting",
+      "painPoint": "Your team produces weekly reports from 20+ data sources. Someone spends a full day reading, summarizing, and formatting. AI can condense thousands of words into actionable summaries in seconds.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Summarization & Reporting",
+          "content": {
+            "subtitle": "AI Automation Learn — Module 06",
+            "tagline": "Summarize long documents and data sets using AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Summarize long documents and data sets using AI"
+              },
+              {
+                "number": "02",
+                "label": "Generate structured reports from raw data"
+              },
+              {
+                "number": "03",
+                "label": "Control summary length and focus"
+              },
+              {
+                "number": "04",
+                "label": "Build automated reporting pipelines"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your team produces weekly reports from 20+ data sources. Someone spends a full day reading, summarizing, and formatting. AI can condense thousands of words into actionable summaries in seconds.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Summarize long documents and data sets using AI",
+              "Generate structured reports from raw data",
+              "Control summary length and focus"
+            ],
+            "verdict": "Module 06 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Summarization Strategies",
+          "content": {
+            "bullets": [
+              "Summarize long documents and data sets using AI",
+              "Generate structured reports from raw data",
+              "AI summarization works best with clear instructions on length and f..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "code",
+          "title": "Document Summarizer",
+          "content": {
+            "language": "python",
+            "filename": "01_document_summarizer.py",
+            "snippet": "def summarize(document: str, style: str) -> str:\n    \"\"\"Summarize a document in the specified style.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": SUMMARY_PROMPT.format(style=STYLES[style], document=document),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"06-summarization-and-reporting/examples/mock_data/01_summarizer_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Key function: summarize()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "demo",
+          "title": "Live Demo — Document Summarizer",
+          "content": {
+            "filePath": "ai-automation-learn/06-summarization-and-reporting/examples/01_document_summarizer.py",
+            "command": "python 01_document_summarizer.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Summarize long documents into key points",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Report Generator",
+          "content": {
+            "language": "python",
+            "filename": "02_report_generator.py",
+            "snippet": "def generate_report(data: str) -> str:\n    \"\"\"Generate a structured report from raw data.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": REPORT_TEMPLATE.format(data=data)},\n    ]\n\n    response = get_response(\n        mock_file=\"06-summarization-and-reporting/examples/mock_data/02_report_generator_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.3,",
+            "annotations": [
+              "Key function: generate_report()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Report Generator",
+          "content": {
+            "filePath": "ai-automation-learn/06-summarization-and-reporting/examples/02_report_generator.py",
+            "command": "python 02_report_generator.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate structured reports from raw data",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Single AI calls can't handle complex multi-step processes",
+              "Summarizing requires a full pipeline: extract → clean → summarize →...",
+              "Need chaining and orchestration patterns"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Summarize long documents and data sets using AI",
+              "Generate structured reports from raw data",
+              "Control summary length and focus"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Summarize long documents and data sets using AI",
+              "Step 2: Generate structured reports from raw data",
+              "Step 3: Control summary length and focus"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Key Insights",
+          "content": {
+            "bullets": [
+              "AI summarization works best with clear instructions on length and f...",
+              "Structured templates produce more consistent reports",
+              "For very long documents, chunk and summarize iteratively"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI summarization works best with clear instructions on le..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Structured templates produce more consistent reports"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "For very long documents, chunk and summarize iteratively"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Multi Step Workflows",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "multi-step-workflows",
+      "moduleTitle": "Multi-Step Workflows",
+      "painPoint": "Your document processing needs to: extract text → classify type → extract fields → validate → transform → load. Each step requires different prompts and logic. You need orchestration.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Multi-Step Workflows",
+          "content": {
+            "subtitle": "AI Automation Learn — Module 07",
+            "tagline": "Chain multiple AI calls into a processing pipeline"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Chain multiple AI calls into a processing pipeline"
+              },
+              {
+                "number": "02",
+                "label": "Pass output from one step as input to the next"
+              },
+              {
+                "number": "03",
+                "label": "Implement validation between pipeline stages"
+              },
+              {
+                "number": "04",
+                "label": "Handle errors gracefully in multi-step flows"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your document processing needs to: extract text → classify type → extract fields → validate → transform → load. Each step requires different prompts and logic. You need orchestration.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Chain multiple AI calls into a processing pipeline",
+              "Pass output from one step as input to the next",
+              "Implement validation between pipeline stages"
+            ],
+            "verdict": "Module 07 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Pattern",
+          "content": {
+            "bullets": [
+              "Chain multiple AI calls into a processing pipeline",
+              "Pass output from one step as input to the next",
+              "Chain AI calls by using one step's output as the next step's input"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Chaining Strategies",
+          "content": {
+            "bullets": [
+              "Pass output from one step as input to the next",
+              "Implement validation between pipeline stages",
+              "Validate between steps to catch errors early"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Chained Processing",
+          "content": {
+            "language": "python",
+            "filename": "01_chained_processing.py",
+            "snippet": "def step_classify(text: str) -> str:\n    \"\"\"Step 1: Classify the email.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": f\"Classify this email as: complaint, inquiry, praise, or other. Just respond with the category.\\n\\nEmail: {text}\"},\n    ]\n    response = get_response(\n        mock_file=\"07-multi-step-workflows/examples/mock_data/01_chain_classify_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(model=model, messages=messages, temperature=0.1, max_tokens=50),\n    )\n    return get_mock_content(response).strip()\n\n",
+            "annotations": [
+              "Key function: step_classify()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Chained Processing",
+          "content": {
+            "filePath": "ai-automation-learn/07-multi-step-workflows/examples/01_chained_processing.py",
+            "command": "python 01_chained_processing.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Chain multiple AI calls into a pipeline",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Validation Pipeline",
+          "content": {
+            "language": "python",
+            "filename": "02_validation_pipeline.py",
+            "snippet": "def step_parse(raw: str) -> dict:\n    \"\"\"Step 1: Parse raw record into structured data.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": f\"Parse this record into JSON with fields: name, email, phone, date, amount, product.\\n\\nRecord: \\\"{raw}\\\"\"},\n    ]\n    response = get_response(\n        mock_file=\"07-multi-step-workflows/examples/mock_data/02_validate_parse_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.1, max_tokens=200,\n            response_format={\"type\": \"json_object\"},\n        ),\n    )",
+            "annotations": [
+              "Key function: step_parse()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Validation Pipeline",
+          "content": {
+            "filePath": "ai-automation-learn/07-multi-step-workflows/examples/02_validation_pipeline.py",
+            "command": "python 02_validation_pipeline.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a pipeline with validation between stages",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Individual workflows don't compose into a reliable automated system",
+              "No error recovery, monitoring, or retry logic",
+              "Need production pipeline patterns"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Chain multiple AI calls into a processing pipeline",
+              "Pass output from one step as input to the next",
+              "Implement validation between pipeline stages"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Chain multiple AI calls into a processing pipeline",
+              "Step 2: Pass output from one step as input to the next",
+              "Step 3: Implement validation between pipeline stages"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Chain AI calls by using one step's output as the next ste..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Validate between steps to catch errors early"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Conditional branching lets you handle different data type..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Automation Pipeline",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "automation-pipeline",
+      "moduleTitle": "Automation Pipeline",
+      "painPoint": "You've built individual automation scripts — extraction, classification, cleaning, summarization. But they're separate scripts that don't talk to each other. You need a unified pipeline that processes data reliably at scale.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Automation Pipeline",
+          "content": {
+            "subtitle": "AI Automation Learn — Module 08",
+            "tagline": "Build a complete ETL pipeline powered by AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Build a complete ETL pipeline powered by AI"
+              },
+              {
+                "number": "02",
+                "label": "Implement batch processing with error handling"
+              },
+              {
+                "number": "03",
+                "label": "Add logging and monitoring to automation pipelines"
+              },
+              {
+                "number": "04",
+                "label": "Combine all previous modules into a production system"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You've built individual automation scripts — extraction, classification, cleaning, summarization. But they're separate scripts that don't talk to each other. You need a unified pipeline that processes data reliably at scale.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Build a complete ETL pipeline powered by AI",
+              "Implement batch processing with error handling",
+              "Add logging and monitoring to automation pipelines"
+            ],
+            "verdict": "Module 08 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "From Scripts to Pipeline",
+          "content": {
+            "bullets": [
+              "Build a complete ETL pipeline powered by AI",
+              "Implement batch processing with error handling",
+              "Production pipelines need logging, error handling, and retry logic"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Pipeline Components",
+          "content": {
+            "bullets": [
+              "Implement batch processing with error handling",
+              "Add logging and monitoring to automation pipelines",
+              "Batch processing amortizes API costs and handles failures gracefully"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "ETL Pipeline",
+          "content": {
+            "language": "python",
+            "filename": "01_etl_pipeline.py",
+            "snippet": "def extract_and_transform(raw: str) -> dict:\n    \"\"\"Transform raw record into structured format using AI.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": f\"Parse this contact record into JSON:\\n{{\\n  \\\"name\\\": \\\"Full Name\\\",\\n  \\\"title\\\": \\\"Job Title (standardized)\\\",\\n  \\\"company\\\": \\\"Company Name\\\",\\n  \\\"email\\\": \\\"email\\\",\\n  \\\"location\\\": \\\"City, State\\\"\\n}}\\n\\nRecord: \\\"{raw}\\\"\"},\n    ]\n\n    response = get_response(\n        mock_file=\"08-automation-pipeline/examples/mock_data/01_etl_transform_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.1, max_tokens=200,\n            response_format={\"type\": \"json_object\"},\n        ),",
+            "annotations": [
+              "Key function: extract_and_transform()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — ETL Pipeline",
+          "content": {
+            "filePath": "ai-automation-learn/08-automation-pipeline/examples/01_etl_pipeline.py",
+            "command": "python 01_etl_pipeline.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a complete ETL pipeline with AI transformation",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Batch Processor",
+          "content": {
+            "language": "python",
+            "filename": "02_batch_processor.py",
+            "snippet": "def process_ticket(ticket: dict) -> dict:\n    \"\"\"Classify and enrich a single support ticket.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": f\"Analyze this support ticket. Return JSON:\\n{{\\\"category\\\": \\\"bug|feature_request|question|billing\\\", \\\"priority\\\": \\\"low|medium|high|critical\\\", \\\"summary\\\": \\\"one line\\\"}}\\n\\nTicket: \\\"{ticket['text']}\\\"\"},\n    ]\n\n    response = get_response(\n        mock_file=\"08-automation-pipeline/examples/mock_data/02_batch_process_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model, messages=messages, temperature=0.1, max_tokens=150,\n            response_format={\"type\": \"json_object\"},\n        ),",
+            "annotations": [
+              "Key function: process_ticket()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Batch Processor",
+          "content": {
+            "filePath": "ai-automation-learn/08-automation-pipeline/examples/02_batch_processor.py",
+            "command": "python 02_batch_processor.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Process multiple items with error handling and reporting",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Build a complete ETL pipeline powered by AI",
+              "Implement batch processing with error handling",
+              "Add logging and monitoring to automation pipelines"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Build a complete ETL pipeline powered by AI",
+              "Step 2: Implement batch processing with error handling",
+              "Step 3: Add logging and monitoring to automation pipelines"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Key Insights",
+          "content": {
+            "bullets": [
+              "Production pipelines need logging, error handling, and retry logic",
+              "Batch processing amortizes API costs and handles failures gracefully",
+              "Combine all previous techniques into a unified, reliable system"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Production pipelines need logging, error handling, and re..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Batch processing amortizes API costs and handles failures..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Combine all previous techniques into a unified, reliable ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "You've covered all modules — time to apply these skills."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-testing-assistant-review",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Your test plan covers the basic happy path but is missing several critical areas:\n\n**Missing Coverage:**\n\n1. **Negative scenarios**: What happens when payment is declined? When shipping address is invalid? When an item goes out of stock during checkout?\n\n2. **Edge cases**: Empty cart checkout, maximum quantity limits, applying expired coupon codes, changing shipping address after payment is entered.\n\n3. **Concurrency**: Two users buying the last item simultaneously, session timeout during checkout.\n\n4. **Performance**: Checkout under load, payment gateway timeout handling.\n\n5. **Security**: CSRF protection on the order submission, PCI compliance for payment data, input validation on address fields.\n\n6. **Accessibility**: Screen reader compatibility, keyboard-only navigation through checkout flow.\n\n**Recommendation**: Add error handling paths and at least 2 negative test cases per step."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

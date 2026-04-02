@@ -1,0 +1,2216 @@
+{
+  "courseId": "ai-testing-learn",
+  "courseName": "AI Testing Learn",
+  "courseEmoji": "🧪",
+  "courseSubtitle": "AI-Powered Software Testing",
+  "accentColor": "10B981",
+  "lang": "en",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "ai-basics-for-testers",
+      "moduleTitle": "AI Basics for Testers",
+      "painPoint": "Every QA team meeting mentions AI these days. Your colleagues talk about \"using ChatGPT for testing,\" but you're not sure how to go beyond copy-pasting into a browser. You want to integrate AI into your actual workflow — scripts, pipelines, automation — but the gap between \"I tried ChatGPT\" and \"I have AI in my test process\" feels enormous.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI Basics for Testers",
+          "content": {
+            "subtitle": "AI Testing Learn — Module 01",
+            "tagline": "Understand how to make a basic LLM API call from Python"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Understand how to make a basic LLM API call from Python"
+              },
+              {
+                "number": "02",
+                "label": "Learn how AI can assist QA workflows right away"
+              },
+              {
+                "number": "03",
+                "label": "See the difference between asking a human colleague vs. a..."
+              },
+              {
+                "number": "04",
+                "label": "Set up the development environment for the rest of the co..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Every QA team meeting mentions AI these days. Your colleagues talk about \"using ChatGPT for testing,\" but you're not sure how to go beyond copy-pasting into a browser. You want to integrate AI into your actual workflow — scripts, pipelines, automation — but the gap between \"I tried ChatGPT\" and \"I have AI in my test process\" feels enormous.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Understand how to make a basic LLM API call fro...",
+              "Learn how AI can assist QA workflows right away",
+              "See the difference between asking a human colle..."
+            ],
+            "verdict": "Module 01 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "What You're Actually Doing When You \"Use AI\"",
+          "content": {
+            "bullets": [
+              "Understand how to make a basic LLM API call from Python",
+              "Learn how AI can assist QA workflows right away",
+              "An LLM API call is just an HTTP request — nothing magical"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "The Basic Pattern",
+          "content": {
+            "bullets": [
+              "Learn how AI can assist QA workflows right away",
+              "See the difference between asking a human colleague vs. asking AI",
+              "AI can assist with test case generation, bug analysis, and more fro..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Why This Matters for QA",
+          "content": {
+            "bullets": [
+              "See the difference between asking a human colleague vs. asking AI",
+              "Set up the development environment for the rest of the course",
+              "The `openai` Python package makes integration straightforward"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "First AI Call for QA",
+          "content": {
+            "language": "python",
+            "filename": "01_first_ai_call.py",
+            "snippet": "def ask_ai_for_test_ideas(feature: str) -> str:\n    \"\"\"Ask the LLM to suggest test ideas for a feature.\"\"\"\n    messages = [\n        {\n            \"role\": \"system\",\n            \"content\": \"You are a senior QA engineer. Given a feature description, \"\n                       \"suggest 5 key test scenarios. Be concise and practical.\",\n        },\n        {\n            \"role\": \"user\",\n            \"content\": f\"Suggest test scenarios for this feature:\\n\\n{feature}\",\n        },",
+            "annotations": [
+              "Key function: ask_ai_for_test_ideas()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — First AI Call for QA",
+          "content": {
+            "filePath": "ai-testing-learn/01-ai-basics-for-testers/examples/01_first_ai_call.py",
+            "command": "python 01_first_ai_call.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Make your first LLM API call in a QA context",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "AI as a Testing Assistant",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_as_testing_assistant.py",
+            "snippet": "def ask_qa_assistant(question: str, mock_file: str) -> str:\n    \"\"\"Send a question to the QA assistant and get a response.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": QA_SYSTEM_PROMPT},\n        {\"role\": \"user\", \"content\": question},\n    ]\n\n    response = get_response(\n        mock_file=mock_file,\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,",
+            "annotations": [
+              "Key function: ask_qa_assistant()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — AI as a Testing Assistant",
+          "content": {
+            "filePath": "ai-testing-learn/01-ai-basics-for-testers/examples/02_ai_as_testing_assistant.py",
+            "command": "python 02_ai_as_testing_assistant.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Use AI as an interactive testing assistant",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "A single LLM call has no memory of previous conversations",
+              "The AI doesn't know your specific codebase or test history",
+              "Responses can be inconsistent — same prompt, different answers",
+              "AI may hallucinate test scenarios that don't apply to your system"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Understand how to make a basic LLM API call fro...",
+              "Learn how AI can assist QA workflows right away",
+              "See the difference between asking a human colle..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Understand how to make a basic LLM API call from Python",
+              "Step 2: Learn how AI can assist QA workflows right away",
+              "Step 3: See the difference between asking a human colleague vs."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "An LLM API call is just an HTTP request — nothing magical"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can assist with test case generation, bug analysis, an..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The `openai` Python package makes integration straightfor..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Mock mode lets you explore examples without an API key"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Ai Generated Test Cases",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "ai-generated-test-cases",
+      "moduleTitle": "AI-Generated Test Cases",
+      "painPoint": "You've just been handed a 3-page feature spec for a new payment module. You need test cases by Friday. Manually, you'd spend hours reading the spec, brainstorming scenarios, writing them up, and still miss edge cases that only surface in production.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI-Generated Test Cases",
+          "content": {
+            "subtitle": "AI Testing Learn — Module 02",
+            "tagline": "Generate comprehensive test cases from feature descriptions using AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Generate comprehensive test cases from feature descriptio..."
+              },
+              {
+                "number": "02",
+                "label": "Transform specification documents into structured test su..."
+              },
+              {
+                "number": "03",
+                "label": "Understand how to guide AI for better test coverage"
+              },
+              {
+                "number": "04",
+                "label": "Learn prompt patterns that produce consistent, actionable..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You've just been handed a 3-page feature spec for a new payment module. You need test cases by Friday. Manually, you'd spend hours reading the spec, brainstorming scenarios, writing them up, and still miss edge cases that only surface in production.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Generate comprehensive test cases from feature ...",
+              "Transform specification documents into structur...",
+              "Understand how to guide AI for better test cove..."
+            ],
+            "verdict": "Module 02 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Manual vs. AI-Assisted Approach",
+          "content": {
+            "bullets": [
+              "Generate comprehensive test cases from feature descriptions using AI",
+              "Transform specification documents into structured test suites",
+              "AI can generate a first draft of test cases in seconds, not hours"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Key Techniques for Better AI-Generated Tests",
+          "content": {
+            "bullets": [
+              "Transform specification documents into structured test suites",
+              "Understand how to guide AI for better test coverage",
+              "Structured prompts produce more consistent, usable output"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "From Feature Description to Test Cases",
+          "content": {
+            "bullets": [
+              "Understand how to guide AI for better test coverage",
+              "Learn prompt patterns that produce consistent, actionable test cases",
+              "Always review AI-generated tests — they're a starting point, not final"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "From Spec Document to Test Suite",
+          "content": {
+            "bullets": [
+              "Learn prompt patterns that produce consistent, actionable test cases",
+              "Including coverage categories (positive, negative, boundary) improv..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Generate Test Cases from Feature Description",
+          "content": {
+            "language": "python",
+            "filename": "01_generate_test_cases.py",
+            "snippet": "def generate_test_cases(feature: str) -> str:\n    \"\"\"Generate structured test cases from a feature description.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": TEST_GENERATION_PROMPT.format(feature=feature),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"02-ai-generated-test-cases/examples/mock_data/01_generate_test_cases_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Key function: generate_test_cases()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Generate Test Cases from Feature Description",
+          "content": {
+            "filePath": "ai-testing-learn/02-ai-generated-test-cases/examples/01_generate_test_cases.py",
+            "command": "python 01_generate_test_cases.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate test cases from a feature description",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Generate Test Cases from Spec Document",
+          "content": {
+            "language": "python",
+            "filename": "02_test_case_from_spec.py",
+            "snippet": "def generate_test_suite_from_spec(spec: str) -> str:\n    \"\"\"Generate a full test suite with requirement traceability.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": SPEC_TO_TEST_PROMPT.format(spec=spec),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"02-ai-generated-test-cases/examples/mock_data/02_test_case_from_spec_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Key function: generate_test_suite_from_spec()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Live Demo — Generate Test Cases from Spec Document",
+          "content": {
+            "filePath": "ai-testing-learn/02-ai-generated-test-cases/examples/02_test_case_from_spec.py",
+            "command": "python 02_test_case_from_spec.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate a full test suite from a spec document",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI doesn't know your system's actual architecture or constraints",
+              "Generated test cases may overlap or contradict each other",
+              "Domain-specific business rules still need human review",
+              "No connection to your test management system yet"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Generate comprehensive test cases from feature ...",
+              "Transform specification documents into structur...",
+              "Understand how to guide AI for better test cove..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Generate comprehensive test cases from feature descript",
+              "Step 2: Transform specification documents into structured test ",
+              "Step 3: Understand how to guide AI for better test coverage"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can generate a first draft of test cases in seconds, n..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Structured prompts produce more consistent, usable output"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always review AI-generated tests — they're a starting poi..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Including coverage categories (positive, negative, bounda..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Exploratory Testing With Ai",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "exploratory-testing-with-ai",
+      "moduleTitle": "Exploratory Testing with AI",
+      "painPoint": "Your team's best exploratory tester just went on leave. The junior testers know the happy paths, but they don't have the instinct to poke at the weird corners — the double-submit on a slow connection, the unicode in the search box, the back-button after a timeout. Exploratory testing has always been an art, not a science, and that makes it fragile.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Exploratory Testing with AI",
+          "content": {
+            "subtitle": "AI Testing Learn — Module 03",
+            "tagline": "Use AI to suggest UI exploration paths and uncover blind spots"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to suggest UI exploration paths and uncover blind ..."
+              },
+              {
+                "number": "02",
+                "label": "Apply AI as a \"test oracle\" to evaluate system behavior a..."
+              },
+              {
+                "number": "03",
+                "label": "Augment tester intuition with AI-generated exploration st..."
+              },
+              {
+                "number": "04",
+                "label": "Identify edge cases and unusual flows that manual explora..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your team's best exploratory tester just went on leave. The junior testers know the happy paths, but they don't have the instinct to poke at the weird corners — the double-submit on a slow connection, the unicode in the search box, the back-button after a timeout. Exploratory testing has always been an art, not a science, and that makes it fragile.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to suggest UI exploration paths and unco...",
+              "Apply AI as a \"test oracle\" to evaluate system ...",
+              "Augment tester intuition with AI-generated expl..."
+            ],
+            "verdict": "Module 03 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Experience Gap",
+          "content": {
+            "bullets": [
+              "Use AI to suggest UI exploration paths and uncover blind spots",
+              "Apply AI as a \"test oracle\" to evaluate system behavior against spe...",
+              "AI can level up every tester by suggesting exploration paths that r..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "How AI Bridges the Gap",
+          "content": {
+            "bullets": [
+              "Apply AI as a \"test oracle\" to evaluate system behavior against spe...",
+              "Augment tester intuition with AI-generated exploration strategies",
+              "The \"AI explorer\" pattern turns app structure into prioritized test..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Two Key Techniques",
+          "content": {
+            "bullets": [
+              "Augment tester intuition with AI-generated exploration strategies",
+              "Identify edge cases and unusual flows that manual exploration often...",
+              "The \"AI oracle\" pattern lets you verify complex outputs without har..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "AI as Exploration Guide",
+          "content": {
+            "bullets": [
+              "Identify edge cases and unusual flows that manual exploration often...",
+              "These techniques augment — not replace — human judgment; always rev..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "AI as Test Oracle",
+          "content": {
+            "bullets": [
+              "AI as Test Oracle",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Explore UI Flows",
+          "content": {
+            "language": "python",
+            "filename": "01_explore_ui_flows.py",
+            "snippet": "def format_app_structure(app: dict) -> str:\n    \"\"\"Format the app structure into a readable string for the prompt.\"\"\"\n    lines = [f\"Application: {app['name']}\\n\"]\n    lines.append(\"Pages:\")\n    for page in app[\"pages\"]:\n        lines.append(f\"  - {page['name']} ({page['path']})\")\n        lines.append(f\"    Elements: {', '.join(page['elements'])}\")\n    lines.append(\"\\nNavigation Flows:\")\n    for flow in app[\"navigation\"]:\n        lines.append(f\"  - {flow}\")\n    return \"\\n\".join(lines)\n",
+            "annotations": [
+              "Key function: format_app_structure()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — Explore UI Flows",
+          "content": {
+            "filePath": "ai-testing-learn/03-exploratory-testing-with-ai/examples/01_explore_ui_flows.py",
+            "command": "python 01_explore_ui_flows.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Use AI to suggest UI exploration paths, edge cases, and unusual flows",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "code",
+          "title": "AI Test Oracle",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_test_oracle.py",
+            "snippet": "def format_outputs(outputs: list) -> str:\n    \"\"\"Format system outputs for the prompt.\"\"\"\n    lines = []\n    for i, item in enumerate(outputs, 1):\n        lines.append(f\"{i}. {item['check']}\")\n        lines.append(f\"   Actual output: {item['output']}\")\n        lines.append(\"\")\n    return \"\\n\".join(lines)\n\n\ndef evaluate_with_oracle(spec: str, outputs: list) -> str:\n    \"\"\"Use AI as a test oracle to evaluate system outputs against spec.\"\"\"",
+            "annotations": [
+              "Key function: format_outputs()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "demo",
+          "title": "Live Demo — AI Test Oracle",
+          "content": {
+            "filePath": "ai-testing-learn/03-exploratory-testing-with-ai/examples/02_ai_test_oracle.py",
+            "command": "python 02_ai_test_oracle.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Use AI as a test oracle to evaluate system behavior against a spec",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI doesn't interact with the live application — it reasons about st...",
+              "Exploration suggestions may include irrelevant paths if the app con...",
+              "The test oracle can be fooled by plausible-sounding but incorrect o...",
+              "AI cannot replace domain expertise for business-critical validation..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to suggest UI exploration paths and unco...",
+              "Apply AI as a \"test oracle\" to evaluate system ...",
+              "Augment tester intuition with AI-generated expl..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to suggest UI exploration paths and uncover blin",
+              "Step 2: Apply AI as a \"test oracle\" to evaluate system behavior",
+              "Step 3: Augment tester intuition with AI-generated exploration "
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can level up every tester by suggesting exploration pa..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The \"AI explorer\" pattern turns app structure into priori..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The \"AI oracle\" pattern lets you verify complex outputs w..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "These techniques augment — not replace — human judgment; ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Test Data Generation",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "test-data-generation",
+      "moduleTitle": "Test Data Generation with AI",
+      "painPoint": "Your team needs 50 realistic user profiles to test the new registration flow. Someone opens a spreadsheet and starts typing: \"John Smith, 123 Main St, john@test.com\" — and then copies it 49 times with minor variations. The addresses don't look real. Half the emails share the same domain. The phone numbers are all the same format. And nobody thought to include a name with an accent, an address in a non-US format, or an age at the boundary of the \"must be 18+\" validation.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Test Data Generation with AI",
+          "content": {
+            "subtitle": "AI Testing Learn — Module 04",
+            "tagline": "Use AI to generate realistic, schema-conforming test data on demand"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to generate realistic, schema-conforming test data..."
+              },
+              {
+                "number": "02",
+                "label": "Generate edge case data that targets boundary values and ..."
+              },
+              {
+                "number": "03",
+                "label": "Parse and validate AI-generated data for use in automated..."
+              },
+              {
+                "number": "04",
+                "label": "Eliminate manual test data maintenance with reproducible ..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your team needs 50 realistic user profiles to test the new registration flow. Someone opens a spreadsheet and starts typing: \"John Smith, 123 Main St, john@test.com\" — and then copies it 49 times with minor variations. The addresses don't look real. Half the emails share the same domain. The phone numbers are all the same format. And nobody thought to include a name with an accent, an address in a non-US format, or an age at the boundary of the \"must be 18+\" validation.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to generate realistic, schema-conforming...",
+              "Generate edge case data that targets boundary v...",
+              "Parse and validate AI-generated data for use in..."
+            ],
+            "verdict": "Module 04 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Manual Data Problem",
+          "content": {
+            "bullets": [
+              "Use AI to generate realistic, schema-conforming test data on demand",
+              "Generate edge case data that targets boundary values and unusual in..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "How AI Changes the Game",
+          "content": {
+            "bullets": [
+              "Generate edge case data that targets boundary values and unusual in...",
+              "Parse and validate AI-generated data for use in automated test suites"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Two Approaches to AI Test Data",
+          "content": {
+            "bullets": [
+              "Parse and validate AI-generated data for use in automated test suites",
+              "Eliminate manual test data maintenance with reproducible AI generation"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "Schema-Based Generation",
+          "content": {
+            "bullets": [
+              "Eliminate manual test data maintenance with reproducible AI generation",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Edge Case Generation",
+          "content": {
+            "bullets": [
+              "Edge Case Generation",
+              "Practical hands-on examples included",
+              "See code demos for implementation details"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Generate Test Data",
+          "content": {
+            "language": "python",
+            "filename": "01_generate_test_data.py",
+            "snippet": "def format_schema(schema: dict, indent: int = 0) -> str:\n    \"\"\"Format a schema dict into a readable string for the prompt.\"\"\"\n    lines = []\n    for key, value in schema.items():\n        prefix = \"  \" * indent\n        if isinstance(value, dict):\n            lines.append(f\"{prefix}- {key}: (object)\")\n            lines.append(format_schema(value, indent + 1))\n        else:\n            lines.append(f\"{prefix}- {key}: {value}\")\n    return \"\\n\".join(lines)\n",
+            "annotations": [
+              "Key function: format_schema()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — Generate Test Data",
+          "content": {
+            "filePath": "ai-testing-learn/04-test-data-generation/examples/01_generate_test_data.py",
+            "command": "python 01_generate_test_data.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate Test Data",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "code",
+          "title": "Edge Case Data Generation",
+          "content": {
+            "language": "python",
+            "filename": "02_edge_case_data.py",
+            "snippet": "def format_constraints(constraints: list) -> str:\n    \"\"\"Format field constraints into a readable string for the prompt.\"\"\"\n    lines = []\n    for c in constraints:\n        lines.append(f\"Field: {c['field']}\")\n        for key, val in c.items():\n            if key != \"field\":\n                lines.append(f\"  {key}: {val}\")\n        lines.append(\"\")\n    return \"\\n\".join(lines)\n\n",
+            "annotations": [
+              "Key function: format_constraints()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "demo",
+          "title": "Live Demo — Edge Case Data Generation",
+          "content": {
+            "filePath": "ai-testing-learn/04-test-data-generation/examples/02_edge_case_data.py",
+            "command": "python 02_edge_case_data.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Edge Case Data Generation",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI-generated data may occasionally violate subtle constraints not c...",
+              "Generated data is synthetic — it won't reveal issues tied to real p...",
+              "Edge case generation is suggestive, not exhaustive — don't treat it...",
+              "Large data sets may require multiple API calls, adding latency and ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to generate realistic, schema-conforming...",
+              "Generate edge case data that targets boundary v...",
+              "Parse and validate AI-generated data for use in..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to generate realistic, schema-conforming test da",
+              "Step 2: Generate edge case data that targets boundary values an",
+              "Step 3: Parse and validate AI-generated data for use in automat"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Use AI to generate realistic, schema-conforming test data..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Generate edge case data that targets boundary values and ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Parse and validate AI-generated data for use in automated..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Eliminate manual test data maintenance with reproducible ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Bug Report Analysis",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "bug-report-analysis",
+      "moduleTitle": "Bug Report Analysis",
+      "painPoint": "Your bug tracker has 200 open issues. Half are duplicates phrased differently. Priority is inconsistent — \"critical\" means different things to different reporters. You spend the first hour of every day just sorting through new reports before actual testing begins.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Bug Report Analysis",
+          "content": {
+            "subtitle": "AI Testing Learn — Module 05",
+            "tagline": "Use AI to classify and prioritize bug reports automatically"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to classify and prioritize bug reports automatically"
+              },
+              {
+                "number": "02",
+                "label": "Detect duplicate bug reports using semantic similarity"
+              },
+              {
+                "number": "03",
+                "label": "Understand how AI can enrich bug reports with missing inf..."
+              },
+              {
+                "number": "04",
+                "label": "Learn patterns for integrating AI into bug triage workflows"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your bug tracker has 200 open issues. Half are duplicates phrased differently. Priority is inconsistent — \"critical\" means different things to different reporters. You spend the first hour of every day just sorting through new reports before actual testing begins.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to classify and prioritize bug reports a...",
+              "Detect duplicate bug reports using semantic sim...",
+              "Understand how AI can enrich bug reports with m..."
+            ],
+            "verdict": "Module 05 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Triage Pipeline",
+          "content": {
+            "bullets": [
+              "Use AI to classify and prioritize bug reports automatically",
+              "Detect duplicate bug reports using semantic similarity",
+              "AI can automate the mechanical parts of bug triage"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What AI Can Do With Bug Reports",
+          "content": {
+            "bullets": [
+              "Detect duplicate bug reports using semantic similarity",
+              "Understand how AI can enrich bug reports with missing information",
+              "Classification works best with well-defined categories"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Classify Bug Reports",
+          "content": {
+            "language": "python",
+            "filename": "01_classify_bugs.py",
+            "snippet": "def classify_bugs(bugs: list) -> str:\n    \"\"\"Classify bug reports using AI.\"\"\"\n    bugs_text = \"\\n\\n\".join(\n        f\"[{b['id']}] {b['title']}\\n{b['description']}\" for b in bugs\n    )\n    messages = [\n        {\"role\": \"user\", \"content\": CLASSIFY_PROMPT.format(bugs=bugs_text)},\n    ]\n\n    response = get_response(\n        mock_file=\"05-bug-report-analysis/examples/mock_data/01_classify_bugs_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Key function: classify_bugs()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Classify Bug Reports",
+          "content": {
+            "filePath": "ai-testing-learn/05-bug-report-analysis/examples/01_classify_bugs.py",
+            "command": "python 01_classify_bugs.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Classify bug reports by severity and component",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Deduplicate Bug Reports",
+          "content": {
+            "language": "python",
+            "filename": "02_deduplicate_reports.py",
+            "snippet": "def find_duplicates(bugs: list) -> str:\n    \"\"\"Find duplicate bug reports using AI semantic analysis.\"\"\"\n    bugs_text = \"\\n\\n\".join(\n        f\"[{b['id']}] {b['title']}\\n{b['description']}\" for b in bugs\n    )\n    messages = [\n        {\"role\": \"user\", \"content\": DEDUP_PROMPT.format(bugs=bugs_text)},\n    ]\n\n    response = get_response(\n        mock_file=\"05-bug-report-analysis/examples/mock_data/02_deduplicate_reports_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Key function: find_duplicates()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Deduplicate Bug Reports",
+          "content": {
+            "filePath": "ai-testing-learn/05-bug-report-analysis/examples/02_deduplicate_reports.py",
+            "command": "python 02_deduplicate_reports.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Detect duplicate bug reports using AI",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI doesn't have access to your codebase to verify bug validity",
+              "Classification accuracy depends on clear component definitions",
+              "Duplicate detection may miss bugs with very different descriptions ...",
+              "AI can't reproduce bugs — it can only analyze report text"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to classify and prioritize bug reports a...",
+              "Detect duplicate bug reports using semantic sim...",
+              "Understand how AI can enrich bug reports with m..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to classify and prioritize bug reports automatic",
+              "Step 2: Detect duplicate bug reports using semantic similarity",
+              "Step 3: Understand how AI can enrich bug reports with missing i"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can automate the mechanical parts of bug triage"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Classification works best with well-defined categories"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Duplicate detection saves significant QA time"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI triage should assist, not replace, human judgment on e..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Test Result Analysis",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "test-result-analysis",
+      "moduleTitle": "Test Result Analysis",
+      "painPoint": "Your CI pipeline runs 500 tests nightly. This morning, 23 failed. Some are legitimate bugs, some are flaky tests that pass on re-run, and some share a root cause. Manually triaging 23 failures takes an hour — and you do this every day.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Test Result Analysis",
+          "content": {
+            "subtitle": "AI Testing Learn — Module 06",
+            "tagline": "Use AI to analyze test execution results and find patterns"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to analyze test execution results and find patterns"
+              },
+              {
+                "number": "02",
+                "label": "Automatically detect flaky tests from historical results"
+              },
+              {
+                "number": "03",
+                "label": "Generate human-readable test result summaries"
+              },
+              {
+                "number": "04",
+                "label": "Identify failure clusters and common root causes"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your CI pipeline runs 500 tests nightly. This morning, 23 failed. Some are legitimate bugs, some are flaky tests that pass on re-run, and some share a root cause. Manually triaging 23 failures takes an hour — and you do this every day.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to analyze test execution results and fi...",
+              "Automatically detect flaky tests from historica...",
+              "Generate human-readable test result summaries"
+            ],
+            "verdict": "Module 06 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Analysis Pipeline",
+          "content": {
+            "bullets": [
+              "Use AI to analyze test execution results and find patterns",
+              "Automatically detect flaky tests from historical results",
+              "AI can categorize test failures faster than manual triage"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What AI Can Extract From Test Results",
+          "content": {
+            "bullets": [
+              "Automatically detect flaky tests from historical results",
+              "Generate human-readable test result summaries",
+              "Flaky test detection saves hours of false-alarm investigation"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Analyze Test Results",
+          "content": {
+            "language": "python",
+            "filename": "01_analyze_test_results.py",
+            "snippet": "def analyze_test_results(results: dict) -> str:\n    \"\"\"Analyze test results using AI to find patterns and root causes.\"\"\"\n    failures_text = \"\\n\".join(\n        f\"- {f['class']}.{f['test']}: {f['error']} (took {f['duration']}s)\"\n        for f in results[\"failures\"]\n    )\n\n    prompt = ANALYSIS_PROMPT.format(\n        suite=results[\"suite\"],\n        timestamp=results[\"timestamp\"],\n        passed=results[\"passed\"],\n        failed=results[\"failed\"],",
+            "annotations": [
+              "Key function: analyze_test_results()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Analyze Test Results",
+          "content": {
+            "filePath": "ai-testing-learn/06-test-result-analysis/examples/01_analyze_test_results.py",
+            "command": "python 01_analyze_test_results.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Analyze test failures and generate a summary",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Flaky Test Detection",
+          "content": {
+            "language": "python",
+            "filename": "02_flaky_test_detection.py",
+            "snippet": "def calculate_flakiness(results: dict) -> list:\n    \"\"\"Calculate flakiness score for each test.\"\"\"\n    tests = []\n    for name, data in results.items():\n        runs = data[\"results\"]\n        total = len(runs)\n        failures = runs.count(\"fail\")\n        passes = runs.count(\"pass\")\n\n        # A test is flaky if it sometimes passes and sometimes fails\n        if failures == 0 or passes == 0:\n            flakiness = 0.0  # Consistently passing or consistently failing",
+            "annotations": [
+              "Key function: calculate_flakiness()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Flaky Test Detection",
+          "content": {
+            "filePath": "ai-testing-learn/06-test-result-analysis/examples/02_flaky_test_detection.py",
+            "command": "python 02_flaky_test_detection.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Detect flaky tests from historical results",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI can't access the actual test code to verify assertions",
+              "Historical analysis requires storing previous results",
+              "Complex infrastructure issues may need human investigation",
+              "AI may misclassify environmental failures as code bugs"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to analyze test execution results and fi...",
+              "Automatically detect flaky tests from historica...",
+              "Generate human-readable test result summaries"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to analyze test execution results and find patte",
+              "Step 2: Automatically detect flaky tests from historical result",
+              "Step 3: Generate human-readable test result summaries"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can categorize test failures faster than manual triage"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Flaky test detection saves hours of false-alarm investiga..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Clustering failures by root cause reveals the 1-2 bugs be..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Automated summaries keep the team informed without manual..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Regression Detection",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "regression-detection",
+      "moduleTitle": "Regression Detection",
+      "painPoint": "A deployment went out yesterday and now the checkout flow is broken. The release included 15 commits from 4 developers. Which commit caused the regression? Which tests should have caught it? Manually bisecting through commits and reviewing diffs takes hours.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Regression Detection",
+          "content": {
+            "subtitle": "AI Testing Learn — Module 07",
+            "tagline": "Use AI to analyze code changes and predict their test impact"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Use AI to analyze code changes and predict their test impact"
+              },
+              {
+                "number": "02",
+                "label": "Perform root cause analysis on regressions"
+              },
+              {
+                "number": "03",
+                "label": "Understand how to correlate code diffs with test failures"
+              },
+              {
+                "number": "04",
+                "label": "Learn patterns for change impact analysis"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "A deployment went out yesterday and now the checkout flow is broken. The release included 15 commits from 4 developers. Which commit caused the regression? Which tests should have caught it? Manually bisecting through commits and reviewing diffs takes hours.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Use AI to analyze code changes and predict thei...",
+              "Perform root cause analysis on regressions",
+              "Understand how to correlate code diffs with tes..."
+            ],
+            "verdict": "Module 07 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "The Investigation Pipeline",
+          "content": {
+            "bullets": [
+              "Use AI to analyze code changes and predict their test impact",
+              "Perform root cause analysis on regressions",
+              "AI can analyze multiple commits simultaneously for regression candi..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What AI Adds to Regression Analysis",
+          "content": {
+            "bullets": [
+              "Perform root cause analysis on regressions",
+              "Understand how to correlate code diffs with test failures",
+              "Code change risk scoring helps prioritize investigation"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Change Impact Analysis",
+          "content": {
+            "language": "python",
+            "filename": "01_change_impact_analysis.py",
+            "snippet": "def analyze_change_impact(changes: list) -> str:\n    \"\"\"Analyze code changes and predict test impact.\"\"\"\n    changes_text = \"\\n\\n\".join(\n        f\"Commit: {c['commit']} by {c['author']}\\n\"\n        f\"Message: {c['message']}\\n\"\n        f\"Files: {', '.join(c['files_changed'])}\\n\"\n        f\"Diff:\\n{c['diff']}\"\n        for c in changes\n    )\n\n    messages = [\n        {\"role\": \"user\", \"content\": IMPACT_PROMPT.format(changes=changes_text)},",
+            "annotations": [
+              "Key function: analyze_change_impact()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — Change Impact Analysis",
+          "content": {
+            "filePath": "ai-testing-learn/07-regression-detection/examples/01_change_impact_analysis.py",
+            "command": "python 01_change_impact_analysis.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Analyze code changes for potential test impact",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Regression Root Cause Analysis",
+          "content": {
+            "language": "python",
+            "filename": "02_regression_root_cause.py",
+            "snippet": "def find_regression_cause(regression: dict) -> str:\n    \"\"\"Use AI to find the root cause of a regression.\"\"\"\n    failures_text = \"\\n\".join(\n        f\"- {f['test']}: {f['error']}\" for f in regression[\"failing_tests\"]\n    )\n    commits_text = \"\\n\".join(\n        f\"- [{c['hash']}] {c['date']} by {c['author']}: {c['message']}\\n\"\n        f\"  Files: {', '.join(c['files'])}\"\n        for c in regression[\"recent_commits\"]\n    )\n\n    messages = [",
+            "annotations": [
+              "Key function: find_regression_cause()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Regression Root Cause Analysis",
+          "content": {
+            "filePath": "ai-testing-learn/07-regression-detection/examples/02_regression_root_cause.py",
+            "command": "python 02_regression_root_cause.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Find the root cause of a regression from git history",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI can't run the tests itself to verify its hypothesis",
+              "Complex regressions spanning multiple commits are harder to diagnose",
+              "Build/infrastructure regressions may not be visible in code diffs",
+              "AI may miss regressions caused by configuration changes"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Use AI to analyze code changes and predict thei...",
+              "Perform root cause analysis on regressions",
+              "Understand how to correlate code diffs with tes..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Use AI to analyze code changes and predict their test i",
+              "Step 2: Perform root cause analysis on regressions",
+              "Step 3: Understand how to correlate code diffs with test failur"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can analyze multiple commits simultaneously for regres..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Code change risk scoring helps prioritize investigation"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Correlating diffs with test failures narrows down root ca..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always verify AI's hypothesis by actually running targete..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Ai Testing Pipeline",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "ai-testing-pipeline",
+      "moduleTitle": "AI Testing Pipeline",
+      "painPoint": "You've learned to generate test cases, analyze results, detect flaky tests, and find regressions — but each tool runs in isolation. You still manually connect the dots: \"Generate test cases → run them → analyze failures → check for regressions.\" What if AI could orchestrate the entire flow?",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI Testing Pipeline",
+          "content": {
+            "subtitle": "AI Testing Learn — Module 08",
+            "tagline": "Compose individual AI testing tools into an end-to-end pipeline"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Compose individual AI testing tools into an end-to-end pi..."
+              },
+              {
+                "number": "02",
+                "label": "Build a continuous AI-assisted testing workflow"
+              },
+              {
+                "number": "03",
+                "label": "Understand how to chain AI analysis steps for maximum value"
+              },
+              {
+                "number": "04",
+                "label": "Design a pipeline that integrates with your existing CI/C..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You've learned to generate test cases, analyze results, detect flaky tests, and find regressions — but each tool runs in isolation. You still manually connect the dots: \"Generate test cases → run them → analyze failures → check for regressions.\" What if AI could orchestrate the entire flow?",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Compose individual AI testing tools into an end...",
+              "Build a continuous AI-assisted testing workflow",
+              "Understand how to chain AI analysis steps for m..."
+            ],
+            "verdict": "Module 08 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "From Isolated Tools to Integrated Pipeline",
+          "content": {
+            "bullets": [
+              "Compose individual AI testing tools into an end-to-end pipeline",
+              "Build a continuous AI-assisted testing workflow",
+              "Individual AI tools become powerful when composed into a pipeline"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Pipeline Stages",
+          "content": {
+            "bullets": [
+              "Build a continuous AI-assisted testing workflow",
+              "Understand how to chain AI analysis steps for maximum value",
+              "Each stage's output feeds the next stage's input"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "End-to-End AI Testing Pipeline",
+          "content": {
+            "language": "python",
+            "filename": "01_testing_pipeline.py",
+            "snippet": "def stage_impact_analysis(commit: dict) -> str:\n    \"\"\"Analyze the code change and predict what's affected.\"\"\"\n    prompt = f\"\"\"Analyze this code change for testing impact. Be concise.\n\nCommit: {commit['message']}\nFiles: {', '.join(commit['files'])}\nDiff:\n{commit['diff']}\n\nReturn JSON with:\n- risk_level: low/medium/high\n- affected_features: list of features",
+            "annotations": [
+              "Key function: stage_impact_analysis()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — End-to-End AI Testing Pipeline",
+          "content": {
+            "filePath": "ai-testing-learn/08-ai-testing-pipeline/examples/01_testing_pipeline.py",
+            "command": "python 01_testing_pipeline.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build an end-to-end AI testing pipeline",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Continuous AI Testing",
+          "content": {
+            "language": "python",
+            "filename": "02_continuous_ai_testing.py",
+            "snippet": "def generate_daily_report(events: list) -> str:\n    \"\"\"Generate an AI-powered daily test intelligence report.\"\"\"\n    events_text = \"\\n\".join(\n        f\"[{e['time']}] {e['type'].upper()} by {e['author']}: {e['commit']}\\n\"\n        f\"  Tests: {e['test_results']['passed']}/{e['test_results']['total']} passed, \"\n        f\"{e['test_results']['failed']} failed\"\n        for e in events\n    )\n\n    messages = [\n        {\"role\": \"user\", \"content\": DAILY_ANALYSIS_PROMPT.format(events=events_text)},\n    ]",
+            "annotations": [
+              "Key function: generate_daily_report()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Continuous AI Testing",
+          "content": {
+            "filePath": "ai-testing-learn/08-ai-testing-pipeline/examples/02_continuous_ai_testing.py",
+            "command": "python 02_continuous_ai_testing.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Simulate continuous AI-assisted testing integration",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Pipeline is only as good as each individual AI step",
+              "Real CI/CD integration requires additional tooling (webhooks, APIs)",
+              "AI analysis adds latency to the pipeline",
+              "False positives at any stage cascade through the pipeline"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Compose individual AI testing tools into an end...",
+              "Build a continuous AI-assisted testing workflow",
+              "Understand how to chain AI analysis steps for m..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Compose individual AI testing tools into an end-to-end ",
+              "Step 2: Build a continuous AI-assisted testing workflow",
+              "Step 3: Understand how to chain AI analysis steps for maximum v"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Individual AI tools become powerful when composed into a ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Each stage's output feeds the next stage's input"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The pipeline transforms raw test data into actionable int..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Start simple (2-3 stages) and add complexity as you valid..."
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "You've covered all modules — time to apply these skills."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

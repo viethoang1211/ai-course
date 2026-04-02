@@ -1,0 +1,19 @@
+{
+    "id": "mock-devops-01-02-q2",
+    "object": "chat.completion",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "## OOMKilled in Production — Investigation Guide\n\n**Why it works locally but not in prod:**\n- Local Docker usually has more memory available (host RAM).\n- Production has explicit `resources.limits.memory` set in the deployment spec.\n- Traffic load in prod triggers higher memory usage than local testing.\n\n**Investigation steps:**\n```bash\n# 1. Confirm OOM was the cause\nkubectl describe pod <pod> | grep -A5 'Last State'\n\n# 2. Check current limits\nkubectl get deploy <name> -o jsonpath='{.spec.template.spec.containers[0].resources}'\n\n# 3. Monitor real-time memory\nkubectl top pod <pod>\n\n# 4. Profile locally with the same limits\ndocker run --memory=512m --memory-swap=512m myimage\n```\n\n**Fixes (in order of preference):**\n1. Profile and fix the memory leak (heap dump, pprof).\n2. Increase `limits.memory` if the app genuinely needs more.\n3. Add a sidecar to ship heap dumps on OOM for later analysis.\n4. Use VPA (Vertical Pod Autoscaler) to right-size automatically."
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+    }
+}

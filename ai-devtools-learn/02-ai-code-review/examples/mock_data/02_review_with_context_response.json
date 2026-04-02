@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-review-with-context",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Standards Violations Found\n\n### 1. Missing Type Hints\n- **Standard Violated**: Use type hints on all function signatures\n- **Issue**: `def get_user(user_id)` has no type annotations\n- **Fix**:\n```python\ndef get_user(user_id: int) -> dict[str, str]:\n```\n\n### 2. No Context Manager for Database\n- **Standard Violated**: Use context managers for database connections\n- **Issue**: Manual `conn.close()` instead of `with` statement\n- **Fix**:\n```python\nwith sqlite3.connect(\"prod.db\") as conn:\n    result = conn.execute(query, params).fetchone()\n```\n\n### 3. Non-Parameterized Query\n- **Standard Violated**: All database queries must use parameterized queries\n- **Issue**: f-string interpolation in SQL query (also a SQL injection risk)\n- **Fix**:\n```python\nquery = \"SELECT * FROM users WHERE id = ?\"\nresult = conn.execute(query, (user_id,)).fetchone()\n```\n\n### 4. Password in API Response\n- **Standard Violated**: Sensitive data must never be returned in API responses\n- **Issue**: `\"password\": result[2]` exposes password hash\n- **Fix**: Remove password from return dict\n\n### 5. Missing Docstring\n- **Standard Violated**: All functions must have docstrings\n- **Issue**: No docstring on `get_user()`\n- **Fix**:\n```python\ndef get_user(user_id: int) -> dict[str, str]:\n    \"\"\"Retrieve user profile by ID. Returns name and email.\"\"\"\n```\n\n### 6. No Specific Error Handling\n- **Standard Violated**: Catch specific exceptions, never bare except\n- **Issue**: No error handling at all — if `result` is None, code crashes\n- **Fix**: Add `if result is None: raise ValueError(f\"User {user_id} not found\")`"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

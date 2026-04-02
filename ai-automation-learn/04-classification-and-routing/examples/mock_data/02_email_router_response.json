@@ -1,0 +1,1 @@
+{"id":"mock-route","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"{\"department\": \"billing\", \"priority\": \"high\", \"summary\": \"Invoice amount discrepancy — customer reports $500 overcharge\"}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}

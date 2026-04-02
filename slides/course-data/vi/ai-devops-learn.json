@@ -1,0 +1,2186 @@
+{
+  "courseId": "ai-devops-learn",
+  "courseName": "AI cho DevOps",
+  "courseEmoji": "🔧",
+  "courseSubtitle": "DevOps & SRE Được Hỗ Trợ bởi AI",
+  "accentColor": "14B8A6",
+  "lang": "vi",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "ai-basics-for-devops",
+      "moduleTitle": "Kiến Thức AI Cơ Bản cho DevOps",
+      "painPoint": "Bạn quản lý hạ tầng, xử lý sự cố, và duy trì monitoring — tất cả đều tốn nhiều công sức thủ công. AI có thể giúp phân tích logs, phân loại alerts, và gợi ý cách khắc phục. Nhưng bắt đầu từ đâu?",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Kiến Thức AI Cơ Bản cho DevOps",
+          "content": {
+            "subtitle": "AI cho DevOps — Module 01",
+            "tagline": "Thực hiện lệnh gọi LLM API đầu tiên cho tác vụ vận hành"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Thực hiện lệnh gọi LLM API đầu tiên cho tác vụ vận hành"
+              },
+              {
+                "number": "02",
+                "label": "Hiểu cách AI có thể hỗ trợ các quy trình DevOps"
+              },
+              {
+                "number": "03",
+                "label": "Xây dựng trợ lý vận hành đơn giản được hỗ trợ bởi AI"
+              },
+              {
+                "number": "04",
+                "label": "Tìm hiểu các mẫu prompt cho hạ tầng và monitoring"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bạn quản lý hạ tầng, xử lý sự cố, và duy trì monitoring — tất cả đều tốn nhiều công sức thủ công. AI có thể giúp phân tích logs, phân loại alerts, và gợi ý cách khắc phục. Nhưng bắt đầu từ đâu?",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Thực hiện lệnh gọi LLM API đầu tiên cho tác vụ vận hành",
+              "Hiểu cách AI có thể hỗ trợ các quy trình DevOps",
+              "Xây dựng trợ lý vận hành đơn giản được hỗ trợ bởi AI"
+            ],
+            "verdict": "Module 01 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "AI Phù Hợp Ở Đâu trong DevOps",
+          "content": {
+            "bullets": [
+              "Thực hiện lệnh gọi LLM API đầu tiên cho tác vụ vận hành",
+              "Hiểu cách AI có thể hỗ trợ các quy trình DevOps",
+              "AI hỗ trợ DevOps — không thay thế kinh nghiệm vận hành"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Trường Hợp Sử Dụng Chính",
+          "content": {
+            "bullets": [
+              "Hiểu cách AI có thể hỗ trợ các quy trình DevOps",
+              "Xây dựng trợ lý vận hành đơn giản được hỗ trợ bởi AI",
+              "Bắt đầu với tác vụ chỉ đọc (phân tích, tóm tắt) trước khi tự động hóa"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Lệnh Gọi AI Đầu Tiên cho DevOps",
+          "content": {
+            "language": "python",
+            "filename": "01_first_ai_call.py",
+            "snippet": "def analyze_health_check(health_output: str) -> str:\n    \"\"\"Send the health check to AI for analysis.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a senior DevOps engineer. Analyse the server health check \"\n            \"output and list any concerns, ordered by severity. Be concise.\"\n        )},\n        {\"role\": \"user\", \"content\": f\"Analyse this server health check:\\n{health_output}\"},\n    ]\n\n    response = get_response(\n        mock_file=\"01-ai-basics-for-devops/examples/mock_data/01_first_ai_call_response.json\",",
+            "annotations": [
+              "Hàm chính: analyze_health_check()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Lệnh Gọi AI Đầu Tiên cho DevOps",
+          "content": {
+            "filePath": "ai-devops-learn/01-ai-basics-for-devops/examples/01_first_ai_call.py",
+            "command": "python 01_first_ai_call.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Thực hiện lệnh gọi AI đầu tiên cho tác vụ DevOps",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Trợ Lý Vận Hành",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_ops_assistant.py",
+            "snippet": "def ask_ops_assistant(question: str, mock_file: str) -> str:\n    \"\"\"Send a DevOps question to the AI assistant.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a senior SRE with 10 years of experience. Answer DevOps \"\n            \"questions with concise, actionable guidance. Include commands where helpful.\"\n        )},\n        {\"role\": \"user\", \"content\": question},\n    ]\n\n    response = get_response(\n        mock_file=mock_file,",
+            "annotations": [
+              "Hàm chính: ask_ops_assistant()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Trợ Lý Vận Hành",
+          "content": {
+            "filePath": "ai-devops-learn/01-ai-basics-for-devops/examples/02_ai_ops_assistant.py",
+            "command": "python 02_ai_ops_assistant.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng trợ lý vận hành đơn giản cho câu hỏi thông dụng",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI có thể mô tả log nhưng không thể phân tích chúng ở quy mô lớn",
+              "Phân tích một truy vấn không bắt được mẫu qua hàng nghìn dòng",
+              "Cần kỹ thuật phân tích log chuyên biệt"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Thực hiện lệnh gọi LLM API đầu tiên cho tác vụ vận hành",
+              "Hiểu cách AI có thể hỗ trợ các quy trình DevOps",
+              "Xây dựng trợ lý vận hành đơn giản được hỗ trợ bởi AI"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Thực hiện lệnh gọi LLM API đầu tiên cho tác vụ vận hành",
+              "Bước 2: Hiểu cách AI có thể hỗ trợ các quy trình DevOps",
+              "Bước 3: Xây dựng trợ lý vận hành đơn giản được hỗ trợ bởi AI"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI augments DevOps — it doesn't replace operational exper..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Bắt đầu with read-only tasks (analysis, summarization) befo..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The basic pattern: operational data + task prompt → AI → ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Phân Tích Log",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "log-analysis",
+      "moduleTitle": "Phân Tích Log",
+      "painPoint": "Ứng dụng tạo 50.000 dòng log qua đêm. Đâu đó trong đó là câu trả lời tại sao batch job lỗi. Grep bắt những patterns đã biết, nhưng AI có thể hiểu context và tìm vấn đề bạn không biết cần tìm.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Phân Tích Log",
+          "content": {
+            "subtitle": "AI cho DevOps — Module 02",
+            "tagline": "Phân tích cú pháp và phân tích log ứng dụng bằng AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Phân tích cú pháp và phân tích log ứng dụng bằng AI"
+              },
+              {
+                "number": "02",
+                "label": "Phát hiện các mẫu lỗi xuyên suốt các bản ghi log"
+              },
+              {
+                "number": "03",
+                "label": "Trích xuất thông tin hữu ích có thể hành động từ dữ liệu log"
+              },
+              {
+                "number": "04",
+                "label": "Xây dựng pipeline phân tích log"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Ứng dụng tạo 50.000 dòng log qua đêm. Đâu đó trong đó là câu trả lời tại sao batch job lỗi. Grep bắt những patterns đã biết, nhưng AI có thể hiểu context và tìm vấn đề bạn không biết cần tìm.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Phân tích cú pháp và phân tích log ứng dụng bằng AI",
+              "Phát hiện các mẫu lỗi xuyên suốt các bản ghi log",
+              "Trích xuất thông tin hữu ích có thể hành động từ dữ liệu log"
+            ],
+            "verdict": "Module 02 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Từ Log Thô đến Insights",
+          "content": {
+            "bullets": [
+              "Phân tích cú pháp và phân tích log ứng dụng bằng AI",
+              "Phát hiện các mẫu lỗi xuyên suốt các bản ghi log",
+              "AI có thể tóm tắt hàng nghìn dòng log thành các phát hiện chính"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Phương Pháp Phân Tích",
+          "content": {
+            "bullets": [
+              "Phát hiện các mẫu lỗi xuyên suốt các bản ghi log",
+              "Trích xuất thông tin hữu ích có thể hành động từ dữ liệu log",
+              "Phát hiện mẫu tiết lộ các vấn đề lặp lại mà con người có thể bỏ sót"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Bộ Phân Tích Log bằng AI",
+          "content": {
+            "language": "python",
+            "filename": "01_log_parser.py",
+            "snippet": "def parse_logs(log_text: str) -> str:\n    \"\"\"Send raw logs to AI for structured analysis.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a log analysis expert. Given raw application logs, produce a \"\n            \"structured summary:\\n\"\n            \"1. CRITICAL ISSUES (errors that need immediate attention)\\n\"\n            \"2. WARNINGS (potential problems)\\n\"\n            \"3. TIMELINE (key events in order)\\n\"\n            \"4. RECOMMENDATIONS (what to investigate next)\\n\"\n            \"Be concise. Use bullet points.\"\n        )},",
+            "annotations": [
+              "Hàm chính: parse_logs()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Bộ Phân Tích Log bằng AI",
+          "content": {
+            "filePath": "ai-devops-learn/02-log-analysis/examples/01_log_parser.py",
+            "command": "python 01_log_parser.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân tích và tóm tắt log ứng dụng",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Phát Hiện Mẫu Log",
+          "content": {
+            "language": "python",
+            "filename": "02_log_pattern_detection.py",
+            "snippet": "def detect_patterns(log_text: str) -> str:\n    \"\"\"Use AI to find recurring patterns and correlations in logs.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a log analysis expert specialised in pattern detection. \"\n            \"Given application logs, identify:\\n\"\n            \"1. RECURRING PATTERNS (events that repeat on a schedule or trigger)\\n\"\n            \"2. CORRELATIONS (events that happen together)\\n\"\n            \"3. ANOMALIES (unusual events)\\n\"\n            \"4. ROOT CAUSE HYPOTHESIS (what might explain the patterns)\\n\"\n            \"Be specific — cite timestamps and log entries as evidence.\"\n        )},",
+            "annotations": [
+              "Hàm chính: detect_patterns()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phát Hiện Mẫu Log",
+          "content": {
+            "filePath": "ai-devops-learn/02-log-analysis/examples/02_log_pattern_detection.py",
+            "command": "python 02_log_pattern_detection.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phát hiện các mẫu lỗi lặp lại trong logs",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Phân tích log tìm vấn đề đã biết nhưng bỏ sót bất thường tinh vi",
+              "Không thể phát hiện khi metrics trôi ra ngoài phạm vi bình thường",
+              "Cần phát hiện bất thường bằng thống kê"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Phân tích cú pháp và phân tích log ứng dụng bằng AI",
+              "Phát hiện các mẫu lỗi xuyên suốt các bản ghi log",
+              "Trích xuất thông tin hữu ích có thể hành động từ dữ liệu log"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Phân tích cú pháp và phân tích log ứng dụng bằng AI",
+              "Bước 2: Phát hiện các mẫu lỗi xuyên suốt các bản ghi log",
+              "Bước 3: Trích xuất thông tin hữu ích có thể hành động từ dữ liệu log"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI có thể tóm tắt hàng nghìn dòng log thành các phát hiện chính"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Phát hiện mẫu tiết lộ các vấn đề lặp lại mà con người có thể bỏ sót"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Luôn xác minh phân tích log của AI so với dữ liệu log thực tế"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Phát Hiện Bất Thường",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "anomaly-detection",
+      "moduleTitle": "Phát Hiện Bất Thường",
+      "painPoint": "Bạn đặt ngưỡng cảnh báo thủ công: CPU > 80%, latency > 500ms. Nhưng mức bình thường thay đổi theo giờ, ngày, và mùa. Quá nhiều false positives gây mệt mỏi cảnh báo; quá ít có nghĩa bỏ lỡ vấn đề.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Phát Hiện Bất Thường",
+          "content": {
+            "subtitle": "AI cho DevOps — Module 03",
+            "tagline": "Phát hiện bất thường trong metrics và dữ liệu log bằng AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Phát hiện bất thường trong metrics và dữ liệu log bằng AI"
+              },
+              {
+                "number": "02",
+                "label": "Phân biệt biến động bình thường với sự cố thực sự"
+              },
+              {
+                "number": "03",
+                "label": "Xây dựng phát hiện bất thường không cần ngưỡng"
+              },
+              {
+                "number": "04",
+                "label": "Kết hợp phương pháp thống kê và phương pháp dựa trên AI"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bạn đặt ngưỡng cảnh báo thủ công: CPU > 80%, latency > 500ms. Nhưng mức bình thường thay đổi theo giờ, ngày, và mùa. Quá nhiều false positives gây mệt mỏi cảnh báo; quá ít có nghĩa bỏ lỡ vấn đề.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Phát hiện bất thường trong metrics và dữ liệu log bằng AI",
+              "Phân biệt biến động bình thường với sự cố thực sự",
+              "Xây dựng phát hiện bất thường không cần ngưỡng"
+            ],
+            "verdict": "Module 03 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Ngưỡng Tĩnh vs. Phát Hiện bằng AI",
+          "content": {
+            "bullets": [
+              "Phát hiện bất thường trong metrics và dữ liệu log bằng AI",
+              "Phân biệt biến động bình thường với sự cố thực sự",
+              "Phát hiện bất thường bằng AI thích ứng với các mẫu mà không cần ngưỡng thủ công"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "code",
+          "title": "Phát Hiện Bất Thường Metric",
+          "content": {
+            "language": "python",
+            "filename": "01_metric_anomaly.py",
+            "snippet": "def detect_anomalies(metrics: str) -> str:\n    \"\"\"Use AI to identify anomalous data points without hard-coded thresholds.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a metrics analysis expert. Given time-series data, identify:\\n\"\n            \"1. ANOMALIES: Data points that deviate significantly from the baseline\\n\"\n            \"2. BASELINE: What 'normal' looks like for each metric\\n\"\n            \"3. SEVERITY: Rate each anomaly (critical/warning/info)\\n\"\n            \"4. CORRELATION: Which anomalies are related?\\n\"\n            \"5. LIKELY CAUSE: What could explain the anomalies?\\n\"\n            \"Do NOT use fixed thresholds — reason about what's normal for THIS data.\"\n        )},",
+            "annotations": [
+              "Hàm chính: detect_anomalies()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phát Hiện Bất Thường Metric",
+          "content": {
+            "filePath": "ai-devops-learn/03-anomaly-detection/examples/01_metric_anomaly.py",
+            "command": "python 01_metric_anomaly.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phát hiện bất thường trong metrics chuỗi thời gian",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Phát Hiện Bất Thường Dựa Trên Log",
+          "content": {
+            "language": "python",
+            "filename": "02_log_anomaly.py",
+            "snippet": "def compute_frequency_profile(entries):\n    \"\"\"Compute per-minute log-level frequencies.\"\"\"\n    buckets = {}\n    for e in entries:\n        minute = e[\"ts\"][:5]  # \"HH:MM\"\n        level = e[\"level\"]\n        buckets.setdefault(minute, {})\n        buckets[minute][level] = buckets[minute].get(level, 0) + 1\n    return buckets\n\n\n# ============================================================",
+            "annotations": [
+              "Hàm chính: compute_frequency_profile()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phát Hiện Bất Thường Dựa Trên Log",
+          "content": {
+            "filePath": "ai-devops-learn/03-anomaly-detection/examples/02_log_anomaly.py",
+            "command": "python 02_log_anomaly.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tìm các mẫu bất thường trong dữ liệu log",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Phát hiện bất thường chỉ là nửa trận chiến",
+              "Trong sự cố thực tế, bạn cần tóm tắt nhanh, không phải phân tích",
+              "Cần tóm tắt dành riêng cho sự cố"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Phát hiện bất thường trong metrics và dữ liệu log bằng AI",
+              "Phân biệt biến động bình thường với sự cố thực sự",
+              "Xây dựng phát hiện bất thường không cần ngưỡng"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Phát hiện bất thường trong metrics và dữ liệu log bằng AI",
+              "Bước 2: Phân biệt biến động bình thường với sự cố thực sự",
+              "Bước 3: Xây dựng phát hiện bất thường không cần ngưỡng"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Nhận Định Quan Trọng",
+          "content": {
+            "bullets": [
+              "Phát hiện bất thường bằng AI thích ứng với các mẫu mà không cần ngưỡng thủ công",
+              "Context quan trọng: cùng giá trị metric có thể bình thường hoặc bất thường",
+              "Kết hợp baseline thống kê với suy luận AI để có kết quả tốt nhất"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI anomaly detection adapts to patterns without manual th..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Context matters: the same metric value can be normal or a..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Kết hợp statistical baselines with AI reasoning for best ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Xử Lý Sự Cố",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "incident-response",
+      "moduleTitle": "Xử Lý Sự Cố",
+      "painPoint": "Phát hiện bất thường đánh dấu một đợt tăng tỷ lệ lỗi lúc 09:52 UTC. Giờ bạn đang giữa sự cố trực tiếp — alerts đang bắn, logs đang cuộn, Slack đang rung. Sau khi sửa, quản lý hỏi: \"Bạn có thể viết tóm tắt sự cố cho post-mortem không?\" Bạn mất 30 phút tái dựng chuyện gì đã xảy ra, theo thứ tự gì, từ ba công cụ khác nhau. AI có thể làm điều này trong vài giây.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Xử Lý Sự Cố",
+          "content": {
+            "subtitle": "AI cho DevOps — Module 04",
+            "tagline": "Tự động tạo tóm tắt sự cố có cấu trúc từ dữ liệu thô"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Tự động tạo tóm tắt sự cố có cấu trúc từ dữ liệu thô"
+              },
+              {
+                "number": "02",
+                "label": "Xây dựng timelines from heterogeneous sources (alerts, logs,..."
+              },
+              {
+                "number": "03",
+                "label": "Tính toán các metrics sự cố chính (TTD, TTM)"
+              },
+              {
+                "number": "04",
+                "label": "Tạo tài liệu post-incident khách quan, dựa trên sự kiện"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Phát hiện bất thường đánh dấu một đợt tăng tỷ lệ lỗi lúc 09:52 UTC. Giờ bạn đang giữa sự cố trực tiếp — alerts đang bắn, logs đang cuộn, Slack đang rung. Sau khi sửa, quản lý hỏi: \"Bạn có thể viết tóm tắt sự cố cho post-mortem không?\" Bạn mất 30 phút tái dựng chuyện gì đã xảy ra, theo thứ tự gì, từ ba công cụ khác nhau. AI có thể làm điều này trong vài giây.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Auto-generate structured incident summaries fro...",
+              "Xây dựng timelines from heterogeneous sources (ale...",
+              "Tính toán các metrics sự cố chính (TTD, TTM)"
+            ],
+            "verdict": "Module 04 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Từ Dữ Liệu Thô đến Tóm Tắt Có Cấu Trúc",
+          "content": {
+            "bullets": [
+              "Tự động tạo tóm tắt sự cố có cấu trúc từ dữ liệu thô",
+              "Xây dựng dòng thời gian từ nhiều nguồn khác nhau (alerts, logs, chat)",
+              "AI có thể tạo tóm tắt sự cố trong vài giây từ dữ liệu thô rải rác"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Tạo Ra Gì",
+          "content": {
+            "bullets": [
+              "Xây dựng dòng thời gian từ nhiều nguồn khác nhau (alerts, logs, chat)",
+              "Tính toán các metrics sự cố chính (TTD, TTM)",
+              "Timeline correlation across sources reveals trigger, detection, and..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Tương Quan Timeline",
+          "content": {
+            "bullets": [
+              "Tính toán các metrics sự cố chính (TTD, TTM)",
+              "Tạo tài liệu post-incident khách quan, dựa trên sự kiện",
+              "Luôn kiểm tra tóm tắt do AI tạo về độ chính xác trước khi chia sẻ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Công Cụ Tóm Tắt Sự Cố",
+          "content": {
+            "language": "python",
+            "filename": "01_incident_summarizer.py",
+            "snippet": "def summarize_incident(data: str) -> str:\n    \"\"\"Generate a structured incident summary from raw data.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an SRE incident manager. Given raw incident data \"\n            \"(alerts, logs, chat messages), produce a structured summary:\\n\\n\"\n            \"## Incident Summary\\n\"\n            \"- **Title**: one-line title\\n\"\n            \"- **Severity**: SEV-1/2/3/4\\n\"\n            \"- **Duration**: start → end\\n\"\n            \"- **Impact**: user-facing impact\\n\"\n            \"- **Root Cause**: technical root cause\\n\"",
+            "annotations": [
+              "Hàm chính: summarize_incident()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Công Cụ Tóm Tắt Sự Cố",
+          "content": {
+            "filePath": "ai-devops-learn/04-incident-response/examples/01_incident_summarizer.py",
+            "command": "python 01_incident_summarizer.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo tóm tắt sự cố có cấu trúc từ alerts, logs và chat",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Công Cụ Tạo Timeline Sự Cố",
+          "content": {
+            "language": "python",
+            "filename": "02_timeline_generator.py",
+            "snippet": "def build_timeline(deploys, alerts, chat):\n    \"\"\"Merge sources and ask AI for a unified, annotated timeline.\"\"\"\n    sources = {\n        \"deploys\": deploys,\n        \"alerts\": alerts,\n        \"chat\": chat,\n    }\n    raw = json.dumps(sources, indent=2)\n\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an SRE timeline analyst. Given events from multiple sources \"",
+            "annotations": [
+              "Hàm chính: build_timeline()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Công Cụ Tạo Timeline Sự Cố",
+          "content": {
+            "filePath": "ai-devops-learn/04-incident-response/examples/02_timeline_generator.py",
+            "command": "python 02_timeline_generator.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng dòng thời gian thống nhất từ nhiều nguồn với metrics TTD/TTM",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Tóm tắt một sự cố mỗi lần nhưng không xử lý được lũ cảnh báo",
+              "Không phân loại hoặc ưu tiên — xử lý mọi cảnh báo như nhau",
+              "Cần phân loại và tương quan cảnh báo để quản lý khối lượng cảnh báo"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Auto-generate structured incident summaries fro...",
+              "Xây dựng timelines from heterogeneous sources (ale...",
+              "Tính toán các metrics sự cố chính (TTD, TTM)"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Auto-generate structured incident summaries from raw da",
+              "Bước 2: Xây dựng timelines from heterogeneous sources (alerts, log",
+              "Bước 3: Tính toán các metrics sự cố chính (TTD, TTM)"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can produce incident summaries in seconds from scatter..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Timeline correlation across sources reveals trigger, dete..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always review AI-generated summaries for accuracy before ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Quản Lý Cảnh Báo",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "alert-management",
+      "moduleTitle": "Quản Lý Cảnh Báo",
+      "painPoint": "Một pod OOMs trong `user-service` và đột nhiên bạn có 10 cảnh báo: pod crash, downstream timeouts, frontend 503s, circuit breakers mở, SLO burn rate critical. PagerDuty đang cháy. Cảnh báo nào là nguyên nhân gốc? Cảnh báo nào chỉ là triệu chứng? On-call mất 10 phút mỗi cảnh báo chỉ để tìm ra cái gì quan trọng. AI có thể phân loại và tương quan trong vài giây.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Quản Lý Cảnh Báo",
+          "content": {
+            "subtitle": "AI cho DevOps — Module 05",
+            "tagline": "Phân loại cảnh báo theo mức ưu tiên, danh mục, và người phụ trách"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Phân loại cảnh báo theo mức ưu tiên, danh mục, và người phụ trách"
+              },
+              {
+                "number": "02",
+                "label": "Tương quan các cảnh báo liên quan thành sự cố thống nhất"
+              },
+              {
+                "number": "03",
+                "label": "Giảm alert noise by grouping symptom alerts under root ..."
+              },
+              {
+                "number": "04",
+                "label": "Xây dựng pipeline phân loại cảnh báo bằng AI"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Một pod OOMs trong `user-service` và đột nhiên bạn có 10 cảnh báo: pod crash, downstream timeouts, frontend 503s, circuit breakers mở, SLO burn rate critical. PagerDuty đang cháy. Cảnh báo nào là nguyên nhân gốc? Cảnh báo nào chỉ là triệu chứng? On-call mất 10 phút mỗi cảnh báo chỉ để tìm ra cái gì quan trọng. AI có thể phân loại và tương quan trong vài giây.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Phân loại alerts by priority, category, and owne...",
+              "Tương quan các cảnh báo liên quan thành sự cố thống nhất",
+              "Giảm alert noise by grouping symptom alerts u..."
+            ],
+            "verdict": "Module 05 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Phân Loại Cảnh Báo",
+          "content": {
+            "bullets": [
+              "Phân loại cảnh báo theo mức ưu tiên, danh mục, và người phụ trách",
+              "Tương quan các cảnh báo liên quan thành sự cố thống nhất",
+              "Phân loại bằng AI biến bức tường cảnh báo thành hàng đợi có ưu tiên"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Chiều Phân Loại",
+          "content": {
+            "bullets": [
+              "Tương quan các cảnh báo liên quan thành sự cố thống nhất",
+              "Giảm nhiễu cảnh báo bằng cách nhóm triệu chứng theo nguyên nhân gốc",
+              "Tương quan cảnh báo giảm hàng chục cảnh báo xuống vài sự cố"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Tương Quan Cảnh Báo",
+          "content": {
+            "bullets": [
+              "Giảm nhiễu cảnh báo bằng cách nhóm triệu chứng theo nguyên nhân gốc",
+              "Xây dựng pipeline phân loại cảnh báo bằng AI",
+              "Kết hợp phân loại và tương quan để phân loại on-call hiệu quả"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Bộ Phân Loại Cảnh Báo",
+          "content": {
+            "language": "python",
+            "filename": "01_alert_classifier.py",
+            "snippet": "def classify_alerts(alerts: list) -> str:\n    \"\"\"Use AI to classify and prioritize a batch of alerts.\"\"\"\n    alerts_text = json.dumps(alerts, indent=2)\n\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an alert triage system for an SRE team. For each alert:\\n\"\n            \"1. **Priority**: P1 (act now) / P2 (act within 1h) / P3 (act today) / P4 (informational)\\n\"\n            \"2. **Category**: infrastructure / application / security / capacity / reliability\\n\"\n            \"3. **Owner**: platform-team / app-team / security-team / dba-team\\n\"\n            \"4. **Action**: one-line recommended action\\n\"\n            \"5. **Noise?**: flag if this is likely a false positive or non-actionable\\n\\n\"",
+            "annotations": [
+              "Hàm chính: classify_alerts()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Bộ Phân Loại Cảnh Báo",
+          "content": {
+            "filePath": "ai-devops-learn/05-alert-management/examples/01_alert_classifier.py",
+            "command": "python 01_alert_classifier.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân loại cảnh báo theo mức ưu tiên, danh mục, và người phụ trách",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Tương Quan Cảnh Báo — Triển Khai",
+          "content": {
+            "language": "python",
+            "filename": "02_alert_correlation.py",
+            "snippet": "def correlate_alerts(alerts: list) -> str:\n    \"\"\"Use AI to group alerts into correlated incidents.\"\"\"\n    alerts_text = json.dumps(alerts, indent=2)\n\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an alert correlation engine. Given a burst of alerts, \"\n            \"group them into INCIDENTS:\\n\\n\"\n            \"For each incident group:\\n\"\n            \"1. **Incident Title**: descriptive name\\n\"\n            \"2. **Root Alert**: the alert most likely to be the root cause\\n\"\n            \"3. **Symptom Alerts**: alerts that are downstream effects\\n\"",
+            "annotations": [
+              "Hàm chính: correlate_alerts()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Tương Quan Cảnh Báo",
+          "content": {
+            "filePath": "ai-devops-learn/05-alert-management/examples/02_alert_correlation.py",
+            "command": "python 02_alert_correlation.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Nhóm cảnh báo liên quan thành sự cố để giảm nhiễu",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Classifies and correlates alerts but doesn't explain *why* the prob...",
+              "Cho bạn biết cái gì hỏng, không phải cách sửa",
+              "Cần hướng dẫn khắc phục sự cố và phân tích nguyên nhân gốc"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Phân loại alerts by priority, category, and owne...",
+              "Tương quan các cảnh báo liên quan thành sự cố thống nhất",
+              "Giảm alert noise by grouping symptom alerts u..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Phân loại cảnh báo theo mức ưu tiên, danh mục, và người phụ trách",
+              "Bước 2: Tương quan các cảnh báo liên quan thành sự cố thống nhất",
+              "Bước 3: Giảm alert noise by grouping symptom alerts under roo"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI classification turns a wall of alerts into a prioritiz..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Alert correlation reduces dozens of alerts to a handful o..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Kết hợp classification and correlation for effective on-c..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Xử Lý Sự Cố Kỹ Thuật",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "troubleshooting",
+      "moduleTitle": "Xử Lý Sự Cố Kỹ Thuật",
+      "painPoint": "Quản lý cảnh báo cho biết `catalog-service` có pods trong CrashLoopBackOff — phân loại P1, giao cho app-team. Giờ làm gì? Kỹ sư on-call junior nhìn chằm chằm vào terminal. Họ biết triệu chứng nhưng không biết lệnh tiếp theo. Senior SRE sẽ biết kiểm tra logs, describe pod, inspect events, và liên hệ với deploys gần đây. AI có thể đóng vai Senior SRE đó — tạo hướng dẫn khắc phục sự cố từng bước ngay lập tức.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Xử Lý Sự Cố Kỹ Thuật",
+          "content": {
+            "subtitle": "AI cho DevOps — Module 06",
+            "tagline": "Tạo hướng dẫn khắc phục sự cố dựa trên context với lệnh copy-paste được"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Tạo context-aware troubleshooting guides with copy-p..."
+              },
+              {
+                "number": "02",
+                "label": "Thực hiện phân tích nguyên nhân gốc hỗ trợ AI từ dữ liệu chẩn đoán"
+              },
+              {
+                "number": "03",
+                "label": "Xây dựng chuỗi nhân quả từ triệu chứng đến nguyên nhân gốc"
+              },
+              {
+                "number": "04",
+                "label": "Tạo ra ranked fix options (immediate, short-term, long-t..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Quản lý cảnh báo cho biết `catalog-service` có pods trong CrashLoopBackOff — phân loại P1, giao cho app-team. Giờ làm gì? Kỹ sư on-call junior nhìn chằm chằm vào terminal. Họ biết triệu chứng nhưng không biết lệnh tiếp theo. Senior SRE sẽ biết kiểm tra logs, describe pod, inspect events, và liên hệ với deploys gần đây. AI có thể đóng vai Senior SRE đó — tạo hướng dẫn khắc phục sự cố từng bước ngay lập tức.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Tạo context-aware troubleshooting guides w...",
+              "Thực hiện AI-assisted root cause analysis from di...",
+              "Xây dựng chuỗi nhân quả từ triệu chứng đến nguyên nhân gốc"
+            ],
+            "verdict": "Module 06 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Tạo Hướng Dẫn Xử Lý Sự Cố",
+          "content": {
+            "bullets": [
+              "Tạo context-aware troubleshooting guides with copy-pasteable c...",
+              "Thực hiện phân tích nguyên nhân gốc hỗ trợ AI từ dữ liệu chẩn đoán",
+              "AI troubleshooting guides give junior engineers a senior SRE's play..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Phân Tích Nguyên Nhân Gốc",
+          "content": {
+            "bullets": [
+              "Thực hiện phân tích nguyên nhân gốc hỗ trợ AI từ dữ liệu chẩn đoán",
+              "Xây dựng chuỗi nhân quả từ triệu chứng đến nguyên nhân gốc",
+              "Root cause analysis narrows from symptoms to specific causes with e..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Từ Chẩn Đoán đến Sửa Lỗi",
+          "content": {
+            "bullets": [
+              "Xây dựng chuỗi nhân quả từ triệu chứng đến nguyên nhân gốc",
+              "Tạo các tùy chọn sửa lỗi được xếp hạng (ngay lập tức, ngắn hạn, dài hạn)",
+              "Always include rollback plans and escalation criteria in troublesho..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Công Cụ Tạo Hướng Dẫn Xử Lý Sự Cố",
+          "content": {
+            "language": "python",
+            "filename": "01_troubleshoot_guide.py",
+            "snippet": "def generate_troubleshoot_guide(context: dict) -> str:\n    \"\"\"Generate a context-aware troubleshooting guide.\"\"\"\n    ctx_text = (\n        f\"Symptom: {context['symptom']}\\n\"\n        f\"Cluster: {context['environment']['cluster']}\\n\"\n        f\"Namespace: {context['environment']['namespace']}\\n\"\n        f\"Runtime: {context['environment']['runtime']}\\n\"\n        f\"Recent changes: {context['environment']['recent_changes']}\\n\"\n        f\"Observations:\\n\"\n        + \"\\n\".join(f\"  - {o}\" for o in context[\"initial_observations\"])\n    )\n",
+            "annotations": [
+              "Hàm chính: generate_troubleshoot_guide()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Công Cụ Tạo Hướng Dẫn Xử Lý Sự Cố",
+          "content": {
+            "filePath": "ai-devops-learn/06-troubleshooting/examples/01_troubleshoot_guide.py",
+            "command": "python 01_troubleshoot_guide.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo hướng dẫn khắc phục sự cố từng bước với các lệnh",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Phân Tích Nguyên Nhân Gốc — Triển Khai",
+          "content": {
+            "language": "python",
+            "filename": "02_root_cause_analysis.py",
+            "snippet": "def analyze_root_cause(diagnostics: str) -> str:\n    \"\"\"Perform root cause analysis on diagnostic data.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a senior SRE performing root cause analysis. \"\n            \"Given diagnostic data, produce:\\n\\n\"\n            \"1. **Root Cause**: the specific technical root cause\\n\"\n            \"2. **Evidence**: which diagnostic data points confirm this\\n\"\n            \"3. **Causal Chain**: symptom → intermediate causes → root cause\\n\"\n            \"4. **Contributing Factors**: what made this worse\\n\"\n            \"5. **Fix Options** (ranked by speed):\\n\"\n            \"   - Immediate mitigation (minutes)\\n\"",
+            "annotations": [
+              "Hàm chính: analyze_root_cause()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phân Tích Nguyên Nhân Gốc",
+          "content": {
+            "filePath": "ai-devops-learn/06-troubleshooting/examples/02_root_cause_analysis.py",
+            "command": "python 02_root_cause_analysis.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Thực hiện phân tích nguyên nhân gốc từ kết quả chẩn đoán",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Generates guides and analysis but the engineer still runs commands ...",
+              "Các bước khắc phục sự cố cần con người copy-paste và thực thi từng bước",
+              "Cần thực thi runbook tự động"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Tạo context-aware troubleshooting guides w...",
+              "Thực hiện AI-assisted root cause analysis from di...",
+              "Xây dựng chuỗi nhân quả từ triệu chứng đến nguyên nhân gốc"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Tạo context-aware troubleshooting guides with copy",
+              "Bước 2: Thực hiện AI-assisted root cause analysis from diagnostic",
+              "Bước 3: Xây dựng chuỗi nhân quả từ triệu chứng đến nguyên nhân gốc"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI troubleshooting guides give junior engineers a senior ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Root cause analysis narrows from symptoms to specific cau..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always include rollback plans and escalation criteria in ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Tự Động Hóa Runbook",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "runbook-automation",
+      "moduleTitle": "Tự Động Hóa Runbook",
+      "painPoint": "Team có 50+ runbooks trên Confluence. Trong sự cố, ai đó mở tài liệu và làm theo từng bước thủ công — chậm, dễ sai, và phụ thuộc vào sự sẵn có của con người. AI có thể phân tích và thực thi runbooks có hệ thống.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Tự Động Hóa Runbook",
+          "content": {
+            "subtitle": "AI cho DevOps — Module 07",
+            "tagline": "Chuyển đổi runbook thủ công thành các bước AI có thể thực thi"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Chuyển đổi runbook thủ công thành các bước AI có thể thực thi"
+              },
+              {
+                "number": "02",
+                "label": "Xây dựng quy trình khắc phục tự động với kiểm tra an toàn"
+              },
+              {
+                "number": "03",
+                "label": "Triển khai chế độ dry-run và cổng phê duyệt"
+              },
+              {
+                "number": "04",
+                "label": "Tạo các mẫu tự động hóa tự phục hồi"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Team có 50+ runbooks trên Confluence. Trong sự cố, ai đó mở tài liệu và làm theo từng bước thủ công — chậm, dễ sai, và phụ thuộc vào sự sẵn có của con người. AI có thể phân tích và thực thi runbooks có hệ thống.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Chuyển đổi runbook thủ công thành các bước AI có thể thực thi",
+              "Xây dựng quy trình khắc phục tự động với kiểm tra an toàn",
+              "Triển khai chế độ dry-run và cổng phê duyệt"
+            ],
+            "verdict": "Module 07 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Thủ Công vs. Tự Động",
+          "content": {
+            "bullets": [
+              "Chuyển đổi runbook thủ công thành các bước AI có thể thực thi",
+              "Xây dựng quy trình khắc phục tự động với kiểm tra an toàn",
+              "AI có thể phân tích runbook ngôn ngữ tự nhiên thành các bước thực thi được"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "code",
+          "title": "Bộ Thực Thi Runbook",
+          "content": {
+            "language": "python",
+            "filename": "01_runbook_executor.py",
+            "snippet": "def generate_runbook_commands(runbook: str, context: dict) -> str:\n    \"\"\"Translate a runbook into executable commands for this incident.\"\"\"\n    ctx_text = \"\\n\".join(f\"  {k}: {v}\" for k, v in context.items())\n\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a runbook automation assistant. Given a human-readable \"\n            \"runbook and current incident context, generate:\\n\\n\"\n            \"1. The EXACT commands to execute for each runbook step\\n\"\n            \"2. Adapt commands to the specific service, namespace, and runtime\\n\"\n            \"3. For each command, explain what to look for in the output\\n\"\n            \"4. Add decision points: 'If you see X, do Y; otherwise do Z'\\n\"",
+            "annotations": [
+              "Hàm chính: generate_runbook_commands()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Bộ Thực Thi Runbook",
+          "content": {
+            "filePath": "ai-devops-learn/07-runbook-automation/examples/01_runbook_executor.py",
+            "command": "python 01_runbook_executor.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân tích và thực thi các bước runbook bằng AI",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Khắc Phục Tự Động",
+          "content": {
+            "language": "python",
+            "filename": "02_automated_remediation.py",
+            "snippet": "def decide_remediation(scenario: dict, safety_rules: dict) -> str:\n    \"\"\"AI decides the best remediation action within safety constraints.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an automated remediation engine. Given an alert and safety rules, \"\n            \"decide the best action.\\n\\n\"\n            \"For each scenario, output:\\n\"\n            \"1. **Decision**: AUTO-REMEDIATE / REQUIRE-APPROVAL / ESCALATE\\n\"\n            \"2. **Action**: the specific action to take (from allowed list)\\n\"\n            \"3. **Command**: the exact command to execute\\n\"\n            \"4. **Safety Check**: which rules apply and are satisfied\\n\"\n            \"5. **Risk**: LOW / MEDIUM / HIGH\\n\"",
+            "annotations": [
+              "Hàm chính: decide_remediation()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Khắc Phục Tự Động",
+          "content": {
+            "filePath": "ai-devops-learn/07-runbook-automation/examples/02_automated_remediation.py",
+            "command": "python 02_automated_remediation.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng quy trình khắc phục tự động với kiểm tra an toàn",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Các script tự động hóa riêng lẻ không kết hợp thành hệ thống thống nhất",
+              "Không có pipeline end-to-end từ phát hiện đến khắc phục",
+              "Cần pipeline AI ops hoàn chỉnh"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Chuyển đổi runbook thủ công thành các bước AI có thể thực thi",
+              "Xây dựng quy trình khắc phục tự động với kiểm tra an toàn",
+              "Triển khai chế độ dry-run và cổng phê duyệt"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Chuyển đổi runbook thủ công thành các bước AI có thể thực thi",
+              "Bước 2: Xây dựng quy trình khắc phục tự động với kiểm tra an toàn",
+              "Bước 3: Triển khai chế độ dry-run và cổng phê duyệt"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Nhận Định Quan Trọng",
+          "content": {
+            "bullets": [
+              "AI có thể phân tích runbook ngôn ngữ tự nhiên thành các bước thực thi được",
+              "Luôn bao gồm chế độ dry-run và cổng phê duyệt để đảm bảo an toàn",
+              "Automated remediation should be incremental — start with low-risk a..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI có thể phân tích runbook ngôn ngữ tự nhiên thành các bước thực thi được"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Luôn bao gồm chế độ dry-run và cổng phê duyệt để đảm bảo an toàn"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Automated remediation should be incremental — start with ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Pipeline AI SRE",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "ai-sre-pipeline",
+      "moduleTitle": "Pipeline AI SRE",
+      "painPoint": "Bạn có AI phân loại cảnh báo (Module 05), tạo hướng dẫn khắc phục (Module 06), và thực thi runbooks (Module 07). Nhưng chúng là scripts riêng biệt — ai đó vẫn phải copy đầu ra từ công cụ này và paste vào công cụ khác. Trong sự cố trực tiếp, công việc kết nối đó tốn những phút quý giá. Bạn cần pipeline tự động chạy từ cảnh báo đến giải quyết.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Pipeline AI SRE",
+          "content": {
+            "subtitle": "AI cho DevOps — Module 08",
+            "tagline": "Nối chuỗi công cụ vận hành AI thành pipeline end-to-end"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Nối chuỗi công cụ vận hành AI thành pipeline end-to-end"
+              },
+              {
+                "number": "02",
+                "label": "Xây dựng a multi-stage pipeline: classify → diagnose → recom..."
+              },
+              {
+                "number": "03",
+                "label": "Tạo trợ lý SRE hội thoại với bộ nhớ phiên"
+              },
+              {
+                "number": "04",
+                "label": "Kết hợp tất cả kỹ năng khóa học thành quy trình vận hành thống nhất"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bạn có AI phân loại cảnh báo (Module 05), tạo hướng dẫn khắc phục (Module 06), và thực thi runbooks (Module 07). Nhưng chúng là scripts riêng biệt — ai đó vẫn phải copy đầu ra từ công cụ này và paste vào công cụ khác. Trong sự cố trực tiếp, công việc kết nối đó tốn những phút quý giá. Bạn cần pipeline tự động chạy từ cảnh báo đến giải quyết.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Nối chuỗi AI-powered ops tools into an end-to-end p...",
+              "Xây dựng a multi-stage pipeline: classify → diagno...",
+              "Tạo a conversational SRE assistant with sess..."
+            ],
+            "verdict": "Module 08 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline End-to-End",
+          "content": {
+            "bullets": [
+              "Nối chuỗi công cụ vận hành AI thành pipeline end-to-end",
+              "Xây dựng pipeline đa giai đoạn: phân loại → chẩn đoán → đề xuất",
+              "Chaining AI stages into a pipeline eliminates manual glue work betw..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Giai Đoạn Pipeline",
+          "content": {
+            "bullets": [
+              "Xây dựng pipeline đa giai đoạn: phân loại → chẩn đoán → đề xuất",
+              "Tạo trợ lý SRE hội thoại với bộ nhớ phiên",
+              "A conversational SRE assistant maintains context across an entire d..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Trợ Lý SRE Hội Thoại",
+          "content": {
+            "bullets": [
+              "Tạo trợ lý SRE hội thoại với bộ nhớ phiên",
+              "Kết hợp tất cả kỹ năng khóa học thành quy trình vận hành thống nhất",
+              "The full pipeline combines every skill from the course: logs, anoma..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Pipeline Vận Hành",
+          "content": {
+            "language": "python",
+            "filename": "01_ops_pipeline.py",
+            "snippet": "def stage_classify(incident: dict) -> str:\n    \"\"\"Stage 1: Classify the incident type and severity.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are stage 1 of an ops pipeline. Classify the incident:\\n\"\n            \"- Type: infrastructure / application / database / network\\n\"\n            \"- Severity: SEV-1 / SEV-2 / SEV-3\\n\"\n            \"- Blast radius: which services affected\\n\"\n            \"- Urgency: immediate / within-1h / next-business-day\\n\"\n            \"Output JSON only.\"\n        )},\n        {\"role\": \"user\", \"content\": json.dumps(incident, indent=2)},",
+            "annotations": [
+              "Hàm chính: stage_classify()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Pipeline Vận Hành",
+          "content": {
+            "filePath": "ai-devops-learn/08-ai-sre-pipeline/examples/01_ops_pipeline.py",
+            "command": "python 01_ops_pipeline.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Nối chuỗi phân loại → chẩn đoán → đề xuất thành pipeline end-to-end",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Trợ Lý AI SRE",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_sre_assistant.py",
+            "snippet": "def run_sre_session(turns):\n    \"\"\"Simulate a multi-turn SRE debugging session.\"\"\"\n    messages = [{\"role\": \"system\", \"content\": SRE_SYSTEM_PROMPT}]\n    results = []\n\n    for i, turn in enumerate(turns, 1):\n        messages.append({\"role\": \"user\", \"content\": turn[\"user\"]})\n\n        response = get_response(\n            mock_file=turn[\"mock_file\"],\n            api_call_fn=lambda msgs=list(messages): client.chat.completions.create(\n                model=model, messages=msgs, temperature=0.3, max_tokens=600,",
+            "annotations": [
+              "Hàm chính: run_sre_session()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Trợ Lý AI SRE",
+          "content": {
+            "filePath": "ai-devops-learn/08-ai-sre-pipeline/examples/02_ai_sre_assistant.py",
+            "command": "python 02_ai_sre_assistant.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng trợ lý SRE multi-turn duy trì context debugging",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Pipeline is a proof-of-concept — production systems need error hand...",
+              "The conversational assistant runs locally — real deployments need a...",
+              "Đề xuất của AI vẫn cần phán đoán con người cho hành động rủi ro cao"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Nối chuỗi AI-powered ops tools into an end-to-end p...",
+              "Xây dựng a multi-stage pipeline: classify → diagno...",
+              "Tạo a conversational SRE assistant with sess..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Nối chuỗi công cụ vận hành AI thành pipeline end-to-end",
+              "Bước 2: Xây dựng a multi-stage pipeline: classify → diagnose → rec",
+              "Bước 3: Tạo a conversational SRE assistant with session memo"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Chaining AI stages into a pipeline eliminates manual glue..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "A conversational SRE assistant maintains context across a..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The full pipeline combines every skill from the course: l..."
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "Bạn đã hoàn thành tất cả các module — đã đến lúc áp dụng những kỹ năng này."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

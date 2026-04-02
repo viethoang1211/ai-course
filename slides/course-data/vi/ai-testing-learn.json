@@ -1,0 +1,2216 @@
+{
+  "courseId": "ai-testing-learn",
+  "courseName": "AI cho Kiểm Thử",
+  "courseEmoji": "🧪",
+  "courseSubtitle": "Kiểm Thử Phần Mềm với Trí Tuệ Nhân Tạo",
+  "accentColor": "10B981",
+  "lang": "vi",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "ai-basics-for-testers",
+      "moduleTitle": "Kiến Thức AI Cơ Bản cho Tester",
+      "painPoint": "Mọi cuộc họp QA đều nhắc đến AI. Đồng nghiệp nói về \"dùng ChatGPT để kiểm thử,\" nhưng bạn không chắc cách vượt xa hơn việc copy-paste vào trình duyệt. Bạn muốn tích hợp AI vào quy trình thực tế — scripts, pipelines, tự động hóa — nhưng khoảng cách từ \"tôi đã thử ChatGPT\" đến \"AI nằm trong quy trình kiểm thử của tôi\" rất lớn.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Kiến Thức AI Cơ Bản cho Tester",
+          "content": {
+            "subtitle": "AI cho Kiểm Thử — Module 01",
+            "tagline": "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ Python"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ Python"
+              },
+              {
+                "number": "02",
+                "label": "Tìm hiểu cách AI hỗ trợ quy trình QA ngay lập tức"
+              },
+              {
+                "number": "03",
+                "label": "Thấy sự khác biệt giữa hỏi đồng nghiệp và hỏi AI"
+              },
+              {
+                "number": "04",
+                "label": "Thiết lập môi trường phát triển cho phần còn lạ..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Mọi cuộc họp QA đều nhắc đến AI. Đồng nghiệp nói về \"dùng ChatGPT để kiểm thử,\" nhưng bạn không chắc cách vượt xa hơn việc copy-paste vào trình duyệt. Bạn muốn tích hợp AI vào quy trình thực tế — scripts, pipelines, tự động hóa — nhưng khoảng cách từ \"tôi đã thử ChatGPT\" đến \"AI nằm trong quy trình kiểm thử của tôi\" rất lớn.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ ...",
+              "Tìm hiểu cách AI hỗ trợ quy trình QA ngay lập tức",
+              "Thấy sự khác biệt giữa hỏi đồng nghiệp và hỏi AI"
+            ],
+            "verdict": "Module 01 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Bạn Thực Sự Đang Làm Gì Khi \"Dùng AI\"",
+          "content": {
+            "bullets": [
+              "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ Python",
+              "Tìm hiểu cách AI hỗ trợ quy trình QA ngay lập tức",
+              "Lệnh gọi LLM API chỉ là HTTP request — không có gì kỳ diệu"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Mẫu Cơ Bản",
+          "content": {
+            "bullets": [
+              "Tìm hiểu cách AI hỗ trợ quy trình QA ngay lập tức",
+              "Thấy sự khác biệt giữa hỏi đồng nghiệp và hỏi AI",
+              "AI can assist with test case generation, bug analysis, and more fro..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Tại Sao Điều Này Quan Trọng cho QA",
+          "content": {
+            "bullets": [
+              "Thấy sự khác biệt giữa hỏi đồng nghiệp và hỏi AI",
+              "Thiết lập môi trường phát triển cho phần còn lại của khóa học",
+              "Package Python `openai` giúp tích hợp đơn giản"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Lệnh Gọi AI Đầu Tiên cho QA",
+          "content": {
+            "language": "python",
+            "filename": "01_first_ai_call.py",
+            "snippet": "def ask_ai_for_test_ideas(feature: str) -> str:\n    \"\"\"Ask the LLM to suggest test ideas for a feature.\"\"\"\n    messages = [\n        {\n            \"role\": \"system\",\n            \"content\": \"You are a senior QA engineer. Given a feature description, \"\n                       \"suggest 5 key test scenarios. Be concise and practical.\",\n        },\n        {\n            \"role\": \"user\",\n            \"content\": f\"Suggest test scenarios for this feature:\\n\\n{feature}\",\n        },",
+            "annotations": [
+              "Hàm chính: ask_ai_for_test_ideas()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Lệnh Gọi AI Đầu Tiên cho QA",
+          "content": {
+            "filePath": "ai-testing-learn/01-ai-basics-for-testers/examples/01_first_ai_call.py",
+            "command": "python 01_first_ai_call.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Thực hiện lệnh gọi LLM API đầu tiên trong ngữ cảnh QA",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "AI như Trợ Lý Kiểm Thử",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_as_testing_assistant.py",
+            "snippet": "def ask_qa_assistant(question: str, mock_file: str) -> str:\n    \"\"\"Send a question to the QA assistant and get a response.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": QA_SYSTEM_PROMPT},\n        {\"role\": \"user\", \"content\": question},\n    ]\n\n    response = get_response(\n        mock_file=mock_file,\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,",
+            "annotations": [
+              "Hàm chính: ask_qa_assistant()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — AI như Trợ Lý Kiểm Thử",
+          "content": {
+            "filePath": "ai-testing-learn/01-ai-basics-for-testers/examples/02_ai_as_testing_assistant.py",
+            "command": "python 02_ai_as_testing_assistant.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Sử dụng AI như trợ lý kiểm thử tương tác",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Một lệnh gọi LLM đơn lẻ không có bộ nhớ về các cuộc hội thoại trước",
+              "AI không biết codebase cụ thể hoặc lịch sử test của bạn",
+              "Phản hồi có thể không nhất quán — cùng prompt, câu trả lời khác nhau",
+              "AI có thể bịa ra kịch bản test không áp dụng cho hệ thống của bạn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ ...",
+              "Tìm hiểu cách AI hỗ trợ quy trình QA ngay lập tức",
+              "Thấy sự khác biệt giữa hỏi đồng nghiệp và hỏi AI"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Hiểu cách thực hiện lệnh gọi LLM API cơ bản từ Python",
+              "Bước 2: Tìm hiểu cách AI hỗ trợ quy trình QA ngay lập tức",
+              "Bước 3: Xem the difference between asking a human colleague vs."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Lệnh gọi LLM API chỉ là HTTP request — không có gì kỳ diệu"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can assist with test case generation, bug analysis, an..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The `openai` Python package makes integration straightfor..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Chế độ mock cho phép khám phá ví dụ mà không cần API key"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Ai Generated Test Cases",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "ai-generated-test-cases",
+      "moduleTitle": "AI Tạo Test Case Tự Động",
+      "painPoint": "Bạn vừa nhận spec tính năng 3 trang cho module thanh toán mới. Bạn cần test cases trước thứ Sáu. Làm thủ công, bạn sẽ mất hàng giờ đọc spec, brainstorm kịch bản, viết lại, và vẫn bỏ lỡ các edge cases chỉ xuất hiện khi production.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI Tạo Test Case Tự Động",
+          "content": {
+            "subtitle": "AI cho Kiểm Thử — Module 02",
+            "tagline": "Tạo các test case toàn diện từ mô tả tính năng bằng AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Tạo các test case toàn diện từ mô tả tính năng ..."
+              },
+              {
+                "number": "02",
+                "label": "Chuyển đổi tài liệu đặc tả thành bộ test có cấu..."
+              },
+              {
+                "number": "03",
+                "label": "Hiểu cách hướng dẫn AI để cải thiện độ phủ test"
+              },
+              {
+                "number": "04",
+                "label": "Tìm hiểu các mẫu prompt tạo ra test case nhất q..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bạn vừa nhận spec tính năng 3 trang cho module thanh toán mới. Bạn cần test cases trước thứ Sáu. Làm thủ công, bạn sẽ mất hàng giờ đọc spec, brainstorm kịch bản, viết lại, và vẫn bỏ lỡ các edge cases chỉ xuất hiện khi production.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Tạo các test case toàn diện từ mô tả tính năng ...",
+              "Chuyển đổi tài liệu đặc tả thành bộ test có cấu...",
+              "Hiểu cách hướng dẫn AI để cải thiện độ phủ test"
+            ],
+            "verdict": "Module 02 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "So Sánh Cách Thủ Công vs. AI Hỗ Trợ",
+          "content": {
+            "bullets": [
+              "Tạo các test case toàn diện từ mô tả tính năng bằng AI",
+              "Chuyển đổi tài liệu đặc tả thành bộ test có cấu trúc",
+              "AI có thể tạo bản nháp đầu tiên của test cases trong vài giây, không phải hàng giờ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Kỹ Thuật Chính để Tạo Test Tốt Hơn với AI",
+          "content": {
+            "bullets": [
+              "Chuyển đổi tài liệu đặc tả thành bộ test có cấu trúc",
+              "Hiểu cách hướng dẫn AI để cải thiện độ phủ test",
+              "Prompt có cấu trúc tạo đầu ra nhất quán, dùng được hơn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Từ Mô Tả Tính Năng đến Test Case",
+          "content": {
+            "bullets": [
+              "Hiểu cách hướng dẫn AI để cải thiện độ phủ test",
+              "Tìm hiểu các mẫu prompt tạo ra test case nhất quán, có thể hành động",
+              "Luôn kiểm tra tests do AI tạo — chúng là điểm khởi đầu, không phải kết quả cuối"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "Từ Tài Liệu Spec đến Test Suite",
+          "content": {
+            "bullets": [
+              "Tìm hiểu các mẫu prompt tạo ra test case nhất quán, có thể hành động",
+              "Including coverage categories (positive, negative, boundary) improv..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Tạo Test Case từ Mô Tả Tính Năng",
+          "content": {
+            "language": "python",
+            "filename": "01_generate_test_cases.py",
+            "snippet": "def generate_test_cases(feature: str) -> str:\n    \"\"\"Generate structured test cases from a feature description.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": TEST_GENERATION_PROMPT.format(feature=feature),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"02-ai-generated-test-cases/examples/mock_data/01_generate_test_cases_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Hàm chính: generate_test_cases()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Tạo Test Case từ Mô Tả Tính Năng",
+          "content": {
+            "filePath": "ai-testing-learn/02-ai-generated-test-cases/examples/01_generate_test_cases.py",
+            "command": "python 01_generate_test_cases.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo test cases từ mô tả tính năng",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Tạo Test Case từ Tài Liệu Spec",
+          "content": {
+            "language": "python",
+            "filename": "02_test_case_from_spec.py",
+            "snippet": "def generate_test_suite_from_spec(spec: str) -> str:\n    \"\"\"Generate a full test suite with requirement traceability.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": SPEC_TO_TEST_PROMPT.format(spec=spec),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"02-ai-generated-test-cases/examples/mock_data/02_test_case_from_spec_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Hàm chính: generate_test_suite_from_spec()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Tạo Test Case từ Tài Liệu Spec",
+          "content": {
+            "filePath": "ai-testing-learn/02-ai-generated-test-cases/examples/02_test_case_from_spec.py",
+            "command": "python 02_test_case_from_spec.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo bộ test hoàn chỉnh từ tài liệu spec",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI không biết kiến trúc thực tế hoặc ràng buộc của hệ thống",
+              "Test cases do AI tạo có thể chồng chéo hoặc mâu thuẫn nhau",
+              "Quy tắc kinh doanh chuyên ngành vẫn cần review của con người",
+              "Chưa có kết nối đến hệ thống quản lý test"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Tạo các test case toàn diện từ mô tả tính năng ...",
+              "Chuyển đổi tài liệu đặc tả thành bộ test có cấu...",
+              "Hiểu cách hướng dẫn AI để cải thiện độ phủ test"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Tạo comprehensive test cases from feature descript",
+              "Bước 2: Chuyển đổi specification documents into structured test ",
+              "Bước 3: Hiểu cách hướng dẫn AI để cải thiện độ phủ test"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can generate a first draft of test cases in seconds, n..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Prompt có cấu trúc tạo đầu ra nhất quán, dùng được hơn"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always review AI-generated tests — they're a starting poi..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Including coverage categories (positive, negative, bounda..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Exploratory Testing With Ai",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "exploratory-testing-with-ai",
+      "moduleTitle": "Kiểm Thử Khám Phá với AI",
+      "painPoint": "Tester khám phá giỏi nhất trong team vừa nghỉ phép. Các tester junior biết các happy path, nhưng không có bản năng tìm các góc kỳ lạ — double-submit khi mạng chậm, unicode trong ô tìm kiếm, nút back sau timeout. Kiểm thử khám phá luôn là nghệ thuật chứ không phải khoa học, và điều đó khiến nó dễ vỡ.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Kiểm Thử Khám Phá với AI",
+          "content": {
+            "subtitle": "AI cho Kiểm Thử — Module 03",
+            "tagline": "Sử dụng AI để gợi ý đường khám phá UI và phát hiện điểm mù"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để gợi ý đường khám phá UI và phát h..."
+              },
+              {
+                "number": "02",
+                "label": "Áp dụng AI as a \"test oracle\" to evaluate system behavior a..."
+              },
+              {
+                "number": "03",
+                "label": "Bổ trợ trực giác kiểm thử bằng chiến lược khám ..."
+              },
+              {
+                "number": "04",
+                "label": "Xác định edge cases and unusual flows that manual explora..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Tester khám phá giỏi nhất trong team vừa nghỉ phép. Các tester junior biết các happy path, nhưng không có bản năng tìm các góc kỳ lạ — double-submit khi mạng chậm, unicode trong ô tìm kiếm, nút back sau timeout. Kiểm thử khám phá luôn là nghệ thuật chứ không phải khoa học, và điều đó khiến nó dễ vỡ.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để gợi ý đường khám phá UI và phát h...",
+              "Áp dụng AI as a \"test oracle\" to evaluate system ...",
+              "Bổ trợ trực giác kiểm thử bằng chiến lược khám ..."
+            ],
+            "verdict": "Module 03 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Khoảng Cách Kinh Nghiệm",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để gợi ý đường khám phá UI và phát hiện điểm mù",
+              "Áp dụng AI as a \"test oracle\" to evaluate system behavior against spe...",
+              "AI can level up every tester by suggesting exploration paths that r..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Thu Hẹp Khoảng Cách Như Thế Nào",
+          "content": {
+            "bullets": [
+              "Áp dụng AI as a \"test oracle\" to evaluate system behavior against spe...",
+              "Bổ trợ trực giác kiểm thử bằng chiến lược khám phá do AI tạo ra",
+              "The \"AI explorer\" pattern turns app structure into prioritized test..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Hai Kỹ Thuật Chính",
+          "content": {
+            "bullets": [
+              "Bổ trợ trực giác kiểm thử bằng chiến lược khám phá do AI tạo ra",
+              "Xác định edge cases and unusual flows that manual exploration often...",
+              "The \"AI oracle\" pattern lets you verify complex outputs without har..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "AI như Người Hướng Dẫn Khám Phá",
+          "content": {
+            "bullets": [
+              "Xác định edge cases and unusual flows that manual exploration often...",
+              "These techniques augment — not replace — human judgment; always rev..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "AI như Test Oracle",
+          "content": {
+            "bullets": [
+              "AI như Test Oracle",
+              "Bao gồm các ví dụ thực hành",
+              "Xem demo code để biết chi tiết triển khai"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Khám Phá Luồng UI",
+          "content": {
+            "language": "python",
+            "filename": "01_explore_ui_flows.py",
+            "snippet": "def format_app_structure(app: dict) -> str:\n    \"\"\"Format the app structure into a readable string for the prompt.\"\"\"\n    lines = [f\"Application: {app['name']}\\n\"]\n    lines.append(\"Pages:\")\n    for page in app[\"pages\"]:\n        lines.append(f\"  - {page['name']} ({page['path']})\")\n        lines.append(f\"    Elements: {', '.join(page['elements'])}\")\n    lines.append(\"\\nNavigation Flows:\")\n    for flow in app[\"navigation\"]:\n        lines.append(f\"  - {flow}\")\n    return \"\\n\".join(lines)\n",
+            "annotations": [
+              "Hàm chính: format_app_structure()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Khám Phá Luồng UI",
+          "content": {
+            "filePath": "ai-testing-learn/03-exploratory-testing-with-ai/examples/01_explore_ui_flows.py",
+            "command": "python 01_explore_ui_flows.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Dùng AI gợi ý đường khám phá UI, edge cases và luồng bất thường",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "code",
+          "title": "AI Test Oracle",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_test_oracle.py",
+            "snippet": "def format_outputs(outputs: list) -> str:\n    \"\"\"Format system outputs for the prompt.\"\"\"\n    lines = []\n    for i, item in enumerate(outputs, 1):\n        lines.append(f\"{i}. {item['check']}\")\n        lines.append(f\"   Actual output: {item['output']}\")\n        lines.append(\"\")\n    return \"\\n\".join(lines)\n\n\ndef evaluate_with_oracle(spec: str, outputs: list) -> str:\n    \"\"\"Use AI as a test oracle to evaluate system outputs against spec.\"\"\"",
+            "annotations": [
+              "Hàm chính: format_outputs()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — AI Test Oracle",
+          "content": {
+            "filePath": "ai-testing-learn/03-exploratory-testing-with-ai/examples/02_ai_test_oracle.py",
+            "command": "python 02_ai_test_oracle.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Sử dụng AI như test oracle để đánh giá hành vi hệ thống so với spec",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI doesn't interact with the live application — it reasons about st...",
+              "Exploration suggestions may include irrelevant paths if the app con...",
+              "The test oracle can be fooled by plausible-sounding but incorrect o...",
+              "AI cannot replace domain expertise for business-critical validation..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để gợi ý đường khám phá UI và phát h...",
+              "Áp dụng AI as a \"test oracle\" to evaluate system ...",
+              "Bổ trợ trực giác kiểm thử bằng chiến lược khám ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI to suggest UI exploration paths and uncover blin",
+              "Bước 2: Áp dụng AI as a \"test oracle\" to evaluate system behavior",
+              "Bước 3: Augment tester intuition with AI-generated exploration "
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can level up every tester by suggesting exploration pa..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The \"AI explorer\" pattern turns app structure into priori..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The \"AI oracle\" pattern lets you verify complex outputs w..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "These techniques augment — not replace — human judgment; ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Test Data Generation",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "test-data-generation",
+      "moduleTitle": "Tạo Dữ Liệu Test với AI",
+      "painPoint": "Team cần 50 hồ sơ người dùng thực tế để test flow đăng ký mới. Ai đó mở bảng tính và bắt đầu gõ: \"Nguyễn Văn A, 123 Đường ABC, a@test.com\" — rồi copy 49 lần với thay đổi nhỏ. Địa chỉ không thực tế. Nửa số email cùng tên miền. Số điện thoại cùng định dạng. Không ai nghĩ đến tên có dấu, địa chỉ quốc tế, hay tuổi ở ranh giới \"phải từ 18+\".",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Tạo Dữ Liệu Test với AI",
+          "content": {
+            "subtitle": "AI cho Kiểm Thử — Module 04",
+            "tagline": "Sử dụng AI để tạo dữ liệu test thực tế, tuân thủ schema theo yêu cầu"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để tạo dữ liệu test thực tế, tuân th..."
+              },
+              {
+                "number": "02",
+                "label": "Tạo edge case data that targets boundary values and ..."
+              },
+              {
+                "number": "03",
+                "label": "Phân tích và kiểm tra dữ liệu AI tạo ra để dùng..."
+              },
+              {
+                "number": "04",
+                "label": "Loại bỏ bảo trì dữ liệu test thủ công bằng AI t..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Team cần 50 hồ sơ người dùng thực tế để test flow đăng ký mới. Ai đó mở bảng tính và bắt đầu gõ: \"Nguyễn Văn A, 123 Đường ABC, a@test.com\" — rồi copy 49 lần với thay đổi nhỏ. Địa chỉ không thực tế. Nửa số email cùng tên miền. Số điện thoại cùng định dạng. Không ai nghĩ đến tên có dấu, địa chỉ quốc tế, hay tuổi ở ranh giới \"phải từ 18+\".",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để tạo dữ liệu test thực tế, tuân th...",
+              "Tạo edge case data that targets boundary v...",
+              "Phân tích và kiểm tra dữ liệu AI tạo ra để dùng..."
+            ],
+            "verdict": "Module 04 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Vấn Đề Dữ Liệu Thủ Công",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để tạo dữ liệu test thực tế, tuân thủ schema theo yêu cầu",
+              "Tạo edge case data that targets boundary values and unusual in..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Thay Đổi Cuộc Chơi Như Thế Nào",
+          "content": {
+            "bullets": [
+              "Tạo edge case data that targets boundary values and unusual in...",
+              "Phân tích và kiểm tra dữ liệu AI tạo ra để dùng trong bộ test tự động"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Hai Hướng Tiếp Cận Dữ Liệu Test với AI",
+          "content": {
+            "bullets": [
+              "Phân tích và kiểm tra dữ liệu AI tạo ra để dùng trong bộ test tự động",
+              "Loại bỏ bảo trì dữ liệu test thủ công bằng AI tạo dữ liệu tái lập được"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "concept",
+          "title": "Tạo Dữ Liệu Dựa Trên Schema",
+          "content": {
+            "bullets": [
+              "Loại bỏ bảo trì dữ liệu test thủ công bằng AI tạo dữ liệu tái lập được",
+              "Bao gồm các ví dụ thực hành",
+              "Xem demo code để biết chi tiết triển khai"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "concept",
+          "title": "Tạo Edge Case",
+          "content": {
+            "bullets": [
+              "Tạo Edge Case",
+              "Bao gồm các ví dụ thực hành",
+              "Xem demo code để biết chi tiết triển khai"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Tạo Dữ Liệu Test",
+          "content": {
+            "language": "python",
+            "filename": "01_generate_test_data.py",
+            "snippet": "def format_schema(schema: dict, indent: int = 0) -> str:\n    \"\"\"Format a schema dict into a readable string for the prompt.\"\"\"\n    lines = []\n    for key, value in schema.items():\n        prefix = \"  \" * indent\n        if isinstance(value, dict):\n            lines.append(f\"{prefix}- {key}: (object)\")\n            lines.append(format_schema(value, indent + 1))\n        else:\n            lines.append(f\"{prefix}- {key}: {value}\")\n    return \"\\n\".join(lines)\n",
+            "annotations": [
+              "Hàm chính: format_schema()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Tạo Dữ Liệu Test",
+          "content": {
+            "filePath": "ai-testing-learn/04-test-data-generation/examples/01_generate_test_data.py",
+            "command": "python 01_generate_test_data.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo Dữ Liệu Test",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "code",
+          "title": "Tạo Dữ Liệu Edge Case",
+          "content": {
+            "language": "python",
+            "filename": "02_edge_case_data.py",
+            "snippet": "def format_constraints(constraints: list) -> str:\n    \"\"\"Format field constraints into a readable string for the prompt.\"\"\"\n    lines = []\n    for c in constraints:\n        lines.append(f\"Field: {c['field']}\")\n        for key, val in c.items():\n            if key != \"field\":\n                lines.append(f\"  {key}: {val}\")\n        lines.append(\"\")\n    return \"\\n\".join(lines)\n\n",
+            "annotations": [
+              "Hàm chính: format_constraints()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Tạo Dữ Liệu Edge Case",
+          "content": {
+            "filePath": "ai-testing-learn/04-test-data-generation/examples/02_edge_case_data.py",
+            "command": "python 02_edge_case_data.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tạo Dữ Liệu Edge Case",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI-generated data may occasionally violate subtle constraints not c...",
+              "Generated data is synthetic — it won't reveal issues tied to real p...",
+              "Edge case generation is suggestive, not exhaustive — don't treat it...",
+              "Large data sets may require multiple API calls, adding latency and ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để tạo dữ liệu test thực tế, tuân th...",
+              "Tạo edge case data that targets boundary v...",
+              "Phân tích và kiểm tra dữ liệu AI tạo ra để dùng..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI to generate realistic, schema-conforming test da",
+              "Bước 2: Tạo edge case data that targets boundary values an",
+              "Bước 3: Phân tích cú pháp and validate AI-generated data for use in automat"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Sử dụng AI để tạo dữ liệu test thực tế, tuân th..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Tạo edge case data that targets boundary values and ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Phân tích và kiểm tra dữ liệu AI tạo ra để dùng..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Loại bỏ bảo trì dữ liệu test thủ công bằng AI t..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Phân Tích Báo Cáo Lỗi",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "bug-report-analysis",
+      "moduleTitle": "Phân Tích Báo Cáo Lỗi",
+      "painPoint": "Bug tracker có 200 issue mở. Một nửa là bản sao với cách diễn đạt khác. Mức ưu tiên không nhất quán — \"critical\" có nghĩa khác nhau với từng người báo cáo. Bạn mất một giờ mỗi ngày chỉ để phân loại báo cáo mới trước khi kiểm thử thực sự.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Phân Tích Báo Cáo Lỗi",
+          "content": {
+            "subtitle": "AI cho Kiểm Thử — Module 05",
+            "tagline": "Sử dụng AI để phân loại và ưu tiên báo cáo lỗi tự động"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để phân loại và ưu tiên báo cáo lỗi tự động"
+              },
+              {
+                "number": "02",
+                "label": "Phát hiện báo cáo lỗi trùng lặp bằng độ tương đồng ngữ nghĩa"
+              },
+              {
+                "number": "03",
+                "label": "Hiểu cách AI bổ sung thông tin còn thiếu vào bá..."
+              },
+              {
+                "number": "04",
+                "label": "Tìm hiểu các mẫu tích hợp AI vào quy trình phân loại bug"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bug tracker có 200 issue mở. Một nửa là bản sao với cách diễn đạt khác. Mức ưu tiên không nhất quán — \"critical\" có nghĩa khác nhau với từng người báo cáo. Bạn mất một giờ mỗi ngày chỉ để phân loại báo cáo mới trước khi kiểm thử thực sự.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để phân loại và ưu tiên báo cáo lỗi ...",
+              "Phát hiện báo cáo lỗi trùng lặp bằng độ tương đ...",
+              "Hiểu cách AI bổ sung thông tin còn thiếu vào bá..."
+            ],
+            "verdict": "Module 05 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Phân Loại",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phân loại và ưu tiên báo cáo lỗi tự động",
+              "Phát hiện báo cáo lỗi trùng lặp bằng độ tương đồng ngữ nghĩa",
+              "AI có thể tự động hóa các phần máy móc của quy trình phân loại bug"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Có Thể Làm Gì với Báo Cáo Lỗi",
+          "content": {
+            "bullets": [
+              "Phát hiện báo cáo lỗi trùng lặp bằng độ tương đồng ngữ nghĩa",
+              "Hiểu cách AI bổ sung thông tin còn thiếu vào báo cáo lỗi",
+              "Phân loại hoạt động tốt nhất với danh mục được định nghĩa rõ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Phân Loại Báo Cáo Lỗi",
+          "content": {
+            "language": "python",
+            "filename": "01_classify_bugs.py",
+            "snippet": "def classify_bugs(bugs: list) -> str:\n    \"\"\"Classify bug reports using AI.\"\"\"\n    bugs_text = \"\\n\\n\".join(\n        f\"[{b['id']}] {b['title']}\\n{b['description']}\" for b in bugs\n    )\n    messages = [\n        {\"role\": \"user\", \"content\": CLASSIFY_PROMPT.format(bugs=bugs_text)},\n    ]\n\n    response = get_response(\n        mock_file=\"05-bug-report-analysis/examples/mock_data/01_classify_bugs_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Hàm chính: classify_bugs()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phân Loại Báo Cáo Lỗi",
+          "content": {
+            "filePath": "ai-testing-learn/05-bug-report-analysis/examples/01_classify_bugs.py",
+            "command": "python 01_classify_bugs.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân loại báo cáo lỗi theo mức nghiêm trọng và component",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Loại Bỏ Báo Cáo Lỗi Trùng Lặp",
+          "content": {
+            "language": "python",
+            "filename": "02_deduplicate_reports.py",
+            "snippet": "def find_duplicates(bugs: list) -> str:\n    \"\"\"Find duplicate bug reports using AI semantic analysis.\"\"\"\n    bugs_text = \"\\n\\n\".join(\n        f\"[{b['id']}] {b['title']}\\n{b['description']}\" for b in bugs\n    )\n    messages = [\n        {\"role\": \"user\", \"content\": DEDUP_PROMPT.format(bugs=bugs_text)},\n    ]\n\n    response = get_response(\n        mock_file=\"05-bug-report-analysis/examples/mock_data/02_deduplicate_reports_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Hàm chính: find_duplicates()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Loại Bỏ Báo Cáo Lỗi Trùng Lặp",
+          "content": {
+            "filePath": "ai-testing-learn/05-bug-report-analysis/examples/02_deduplicate_reports.py",
+            "command": "python 02_deduplicate_reports.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phát hiện báo cáo lỗi trùng lặp bằng AI",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI không có quyền truy cập codebase để xác minh tính hợp lệ của bug",
+              "Độ chính xác phân loại phụ thuộc vào định nghĩa component rõ ràng",
+              "Duplicate detection may miss bugs with very different descriptions ...",
+              "AI không thể tái tạo bugs — chỉ có thể phân tích văn bản báo cáo"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phân loại và ưu tiên báo cáo lỗi ...",
+              "Phát hiện báo cáo lỗi trùng lặp bằng độ tương đ...",
+              "Hiểu cách AI bổ sung thông tin còn thiếu vào bá..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI to classify and prioritize bug reports automatic",
+              "Bước 2: Phát hiện báo cáo lỗi trùng lặp bằng độ tương đồng ngữ nghĩa",
+              "Bước 3: Hiểu how AI can enrich bug reports with missing i"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI có thể tự động hóa các phần máy móc của quy trình phân loại bug"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Phân loại hoạt động tốt nhất với danh mục được định nghĩa rõ"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Phát hiện trùng lặp tiết kiệm đáng kể thời gian QA"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI triage should assist, not replace, human judgment on e..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Phân Tích Kết Quả Kiểm Thử",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "test-result-analysis",
+      "moduleTitle": "Phân Tích Kết Quả Kiểm Thử",
+      "painPoint": "CI pipeline chạy 500 tests mỗi đêm. Sáng nay, 23 test fail. Một số là bug thật, một số là flaky tests pass khi chạy lại, và một số có chung root cause. Phân loại thủ công 23 failures mất một giờ — và bạn làm điều này mỗi ngày.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Phân Tích Kết Quả Kiểm Thử",
+          "content": {
+            "subtitle": "AI cho Kiểm Thử — Module 06",
+            "tagline": "Sử dụng AI để phân tích kết quả chạy test và tìm các mẫu"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để phân tích kết quả chạy test và tìm các mẫu"
+              },
+              {
+                "number": "02",
+                "label": "Tự động phát hiện flaky test từ kết quả lịch sử"
+              },
+              {
+                "number": "03",
+                "label": "Tạo bản tóm tắt kết quả kiểm thử dễ đọc cho con người"
+              },
+              {
+                "number": "04",
+                "label": "Xác định các cụm lỗi và nguyên nhân gốc phổ biến"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "CI pipeline chạy 500 tests mỗi đêm. Sáng nay, 23 test fail. Một số là bug thật, một số là flaky tests pass khi chạy lại, và một số có chung root cause. Phân loại thủ công 23 failures mất một giờ — và bạn làm điều này mỗi ngày.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để phân tích kết quả chạy test và tì...",
+              "Tự động phát hiện flaky test từ kết quả lịch sử",
+              "Tạo bản tóm tắt kết quả kiểm thử dễ đọc cho con người"
+            ],
+            "verdict": "Module 06 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Phân Tích",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phân tích kết quả chạy test và tìm các mẫu",
+              "Tự động phát hiện flaky test từ kết quả lịch sử",
+              "AI có thể phân loại test failures nhanh hơn phân loại thủ công"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Có Thể Trích Xuất Gì từ Kết Quả Test",
+          "content": {
+            "bullets": [
+              "Tự động phát hiện flaky test từ kết quả lịch sử",
+              "Tạo bản tóm tắt kết quả kiểm thử dễ đọc cho con người",
+              "Phát hiện flaky test tiết kiệm hàng giờ điều tra nhầm"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Phân Tích Kết Quả Test",
+          "content": {
+            "language": "python",
+            "filename": "01_analyze_test_results.py",
+            "snippet": "def analyze_test_results(results: dict) -> str:\n    \"\"\"Analyze test results using AI to find patterns and root causes.\"\"\"\n    failures_text = \"\\n\".join(\n        f\"- {f['class']}.{f['test']}: {f['error']} (took {f['duration']}s)\"\n        for f in results[\"failures\"]\n    )\n\n    prompt = ANALYSIS_PROMPT.format(\n        suite=results[\"suite\"],\n        timestamp=results[\"timestamp\"],\n        passed=results[\"passed\"],\n        failed=results[\"failed\"],",
+            "annotations": [
+              "Hàm chính: analyze_test_results()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phân Tích Kết Quả Kiểm Thử",
+          "content": {
+            "filePath": "ai-testing-learn/06-test-result-analysis/examples/01_analyze_test_results.py",
+            "command": "python 01_analyze_test_results.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân tích test failures và tạo bản tóm tắt",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Phát Hiện Flaky Test",
+          "content": {
+            "language": "python",
+            "filename": "02_flaky_test_detection.py",
+            "snippet": "def calculate_flakiness(results: dict) -> list:\n    \"\"\"Calculate flakiness score for each test.\"\"\"\n    tests = []\n    for name, data in results.items():\n        runs = data[\"results\"]\n        total = len(runs)\n        failures = runs.count(\"fail\")\n        passes = runs.count(\"pass\")\n\n        # A test is flaky if it sometimes passes and sometimes fails\n        if failures == 0 or passes == 0:\n            flakiness = 0.0  # Consistently passing or consistently failing",
+            "annotations": [
+              "Hàm chính: calculate_flakiness()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phát Hiện Flaky Test",
+          "content": {
+            "filePath": "ai-testing-learn/06-test-result-analysis/examples/02_flaky_test_detection.py",
+            "command": "python 02_flaky_test_detection.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phát hiện flaky tests từ kết quả lịch sử",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI không thể truy cập mã test thực tế để xác minh assertions",
+              "Phân tích lịch sử yêu cầu lưu trữ kết quả trước đó",
+              "Vấn đề hạ tầng phức tạp có thể cần con người điều tra",
+              "AI có thể phân loại sai lỗi môi trường thành code bugs"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phân tích kết quả chạy test và tì...",
+              "Tự động phát hiện flaky test từ kết quả lịch sử",
+              "Tạo bản tóm tắt kết quả kiểm thử dễ đọc cho con người"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI to analyze test execution results and find patte",
+              "Bước 2: Automatically detect flaky tests from historical result",
+              "Bước 3: Tạo bản tóm tắt kết quả kiểm thử dễ đọc cho con người"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI có thể phân loại test failures nhanh hơn phân loại thủ công"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Flaky test detection saves hours of false-alarm investiga..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Clustering failures by root cause reveals the 1-2 bugs be..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Automated summaries keep the team informed without manual..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Phát Hiện Regression",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "regression-detection",
+      "moduleTitle": "Phát Hiện Regression",
+      "painPoint": "Deployment hôm qua khiến flow checkout bị lỗi. Release bao gồm 15 commits từ 4 lập trình viên. Commit nào gây regression? Tests nào lẽ ra phải phát hiện? Bisect thủ công qua các commits và review diffs mất hàng giờ.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Phát Hiện Regression",
+          "content": {
+            "subtitle": "AI cho Kiểm Thử — Module 07",
+            "tagline": "Sử dụng AI để phân tích thay đổi code và dự đoán tác động đến test"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Sử dụng AI để phân tích thay đổi code và dự đoán tác động đến test"
+              },
+              {
+                "number": "02",
+                "label": "Thực hiện phân tích nguyên nhân gốc cho các regression"
+              },
+              {
+                "number": "03",
+                "label": "Hiểu cách liên hệ code diff với các test thất bại"
+              },
+              {
+                "number": "04",
+                "label": "Tìm hiểu các mẫu phân tích tác động thay đổi"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Deployment hôm qua khiến flow checkout bị lỗi. Release bao gồm 15 commits từ 4 lập trình viên. Commit nào gây regression? Tests nào lẽ ra phải phát hiện? Bisect thủ công qua các commits và review diffs mất hàng giờ.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Sử dụng AI để phân tích thay đổi code và dự đoá...",
+              "Thực hiện phân tích nguyên nhân gốc cho các regression",
+              "Hiểu cách liên hệ code diff với các test thất bại"
+            ],
+            "verdict": "Module 07 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Pipeline Điều Tra",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phân tích thay đổi code và dự đoán tác động đến test",
+              "Thực hiện phân tích nguyên nhân gốc cho các regression",
+              "AI can analyze multiple commits simultaneously for regression candi..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "AI Bổ Sung Gì cho Phân Tích Regression",
+          "content": {
+            "bullets": [
+              "Thực hiện phân tích nguyên nhân gốc cho các regression",
+              "Hiểu cách liên hệ code diff với các test thất bại",
+              "Chấm điểm rủi ro thay đổi code giúp ưu tiên điều tra"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Phân Tích Tác Động Thay Đổi",
+          "content": {
+            "language": "python",
+            "filename": "01_change_impact_analysis.py",
+            "snippet": "def analyze_change_impact(changes: list) -> str:\n    \"\"\"Analyze code changes and predict test impact.\"\"\"\n    changes_text = \"\\n\\n\".join(\n        f\"Commit: {c['commit']} by {c['author']}\\n\"\n        f\"Message: {c['message']}\\n\"\n        f\"Files: {', '.join(c['files_changed'])}\\n\"\n        f\"Diff:\\n{c['diff']}\"\n        for c in changes\n    )\n\n    messages = [\n        {\"role\": \"user\", \"content\": IMPACT_PROMPT.format(changes=changes_text)},",
+            "annotations": [
+              "Hàm chính: analyze_change_impact()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phân Tích Tác Động Thay Đổi",
+          "content": {
+            "filePath": "ai-testing-learn/07-regression-detection/examples/01_change_impact_analysis.py",
+            "command": "python 01_change_impact_analysis.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân tích thay đổi code về tác động test tiềm năng",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Phân Tích Nguyên Nhân Gốc Regression",
+          "content": {
+            "language": "python",
+            "filename": "02_regression_root_cause.py",
+            "snippet": "def find_regression_cause(regression: dict) -> str:\n    \"\"\"Use AI to find the root cause of a regression.\"\"\"\n    failures_text = \"\\n\".join(\n        f\"- {f['test']}: {f['error']}\" for f in regression[\"failing_tests\"]\n    )\n    commits_text = \"\\n\".join(\n        f\"- [{c['hash']}] {c['date']} by {c['author']}: {c['message']}\\n\"\n        f\"  Files: {', '.join(c['files'])}\"\n        for c in regression[\"recent_commits\"]\n    )\n\n    messages = [",
+            "annotations": [
+              "Hàm chính: find_regression_cause()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phân Tích Nguyên Nhân Gốc Regression",
+          "content": {
+            "filePath": "ai-testing-learn/07-regression-detection/examples/02_regression_root_cause.py",
+            "command": "python 02_regression_root_cause.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Tìm nguyên nhân gốc của regression từ git history",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "AI không thể tự chạy tests để xác minh giả thuyết của nó",
+              "Regression phức tạp trải rộng nhiều commits khó chẩn đoán hơn",
+              "Regression build/hạ tầng có thể không hiển thị trong code diffs",
+              "AI có thể bỏ sót regression do thay đổi cấu hình"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Sử dụng AI để phân tích thay đổi code và dự đoá...",
+              "Thực hiện phân tích nguyên nhân gốc cho các regression",
+              "Hiểu cách liên hệ code diff với các test thất bại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Sử dụng AI to analyze code changes and predict their test i",
+              "Bước 2: Thực hiện phân tích nguyên nhân gốc cho các regression",
+              "Bước 3: Hiểu how to correlate code diffs with test failur"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can analyze multiple commits simultaneously for regres..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Chấm điểm rủi ro thay đổi code giúp ưu tiên điều tra"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Correlating diffs with test failures narrows down root ca..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always verify AI's hypothesis by actually running targete..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Ai Testing Pipeline",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "ai-testing-pipeline",
+      "moduleTitle": "Pipeline Kiểm Thử AI",
+      "painPoint": "Bạn đã học cách tạo test cases, phân tích kết quả, phát hiện flaky tests, và tìm regression — nhưng mỗi công cụ chạy riêng biệt. Bạn vẫn phải kết nối thủ công: \"Tạo test cases → chạy → phân tích failures → kiểm tra regressions.\" Điều gì nếu AI có thể điều phối toàn bộ flow?",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Pipeline Kiểm Thử AI",
+          "content": {
+            "subtitle": "AI cho Kiểm Thử — Module 08",
+            "tagline": "Kết hợp các công cụ kiểm thử AI riêng lẻ thành pipeline end-to-end"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Kết hợp các công cụ kiểm thử AI riêng lẻ thành ..."
+              },
+              {
+                "number": "02",
+                "label": "Xây dựng quy trình kiểm thử liên tục có AI hỗ trợ"
+              },
+              {
+                "number": "03",
+                "label": "Hiểu cách nối chuỗi các bước phân tích AI để đạt giá trị tối đa"
+              },
+              {
+                "number": "04",
+                "label": "Thiết kế pipeline tích hợp với quy trình CI/CD ..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bạn đã học cách tạo test cases, phân tích kết quả, phát hiện flaky tests, và tìm regression — nhưng mỗi công cụ chạy riêng biệt. Bạn vẫn phải kết nối thủ công: \"Tạo test cases → chạy → phân tích failures → kiểm tra regressions.\" Điều gì nếu AI có thể điều phối toàn bộ flow?",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Kết hợp các công cụ kiểm thử AI riêng lẻ thành ...",
+              "Xây dựng quy trình kiểm thử liên tục có AI hỗ trợ",
+              "Hiểu cách nối chuỗi các bước phân tích AI để đạ..."
+            ],
+            "verdict": "Module 08 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Từ Công Cụ Riêng Lẻ đến Pipeline Tích Hợp",
+          "content": {
+            "bullets": [
+              "Kết hợp các công cụ kiểm thử AI riêng lẻ thành pipeline end-to-end",
+              "Xây dựng quy trình kiểm thử liên tục có AI hỗ trợ",
+              "Các công cụ AI riêng lẻ trở nên mạnh mẽ khi kết hợp thành pipeline"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Giai Đoạn Pipeline",
+          "content": {
+            "bullets": [
+              "Xây dựng quy trình kiểm thử liên tục có AI hỗ trợ",
+              "Hiểu cách nối chuỗi các bước phân tích AI để đạt giá trị tối đa",
+              "Đầu ra của mỗi giai đoạn cung cấp đầu vào cho giai đoạn tiếp theo"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Pipeline Kiểm Thử AI End-to-End",
+          "content": {
+            "language": "python",
+            "filename": "01_testing_pipeline.py",
+            "snippet": "def stage_impact_analysis(commit: dict) -> str:\n    \"\"\"Analyze the code change and predict what's affected.\"\"\"\n    prompt = f\"\"\"Analyze this code change for testing impact. Be concise.\n\nCommit: {commit['message']}\nFiles: {', '.join(commit['files'])}\nDiff:\n{commit['diff']}\n\nReturn JSON with:\n- risk_level: low/medium/high\n- affected_features: list of features",
+            "annotations": [
+              "Hàm chính: stage_impact_analysis()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Pipeline Kiểm Thử AI End-to-End",
+          "content": {
+            "filePath": "ai-testing-learn/08-ai-testing-pipeline/examples/01_testing_pipeline.py",
+            "command": "python 01_testing_pipeline.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng pipeline kiểm thử AI end-to-end",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Kiểm Thử AI Liên Tục",
+          "content": {
+            "language": "python",
+            "filename": "02_continuous_ai_testing.py",
+            "snippet": "def generate_daily_report(events: list) -> str:\n    \"\"\"Generate an AI-powered daily test intelligence report.\"\"\"\n    events_text = \"\\n\".join(\n        f\"[{e['time']}] {e['type'].upper()} by {e['author']}: {e['commit']}\\n\"\n        f\"  Tests: {e['test_results']['passed']}/{e['test_results']['total']} passed, \"\n        f\"{e['test_results']['failed']} failed\"\n        for e in events\n    )\n\n    messages = [\n        {\"role\": \"user\", \"content\": DAILY_ANALYSIS_PROMPT.format(events=events_text)},\n    ]",
+            "annotations": [
+              "Hàm chính: generate_daily_report()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Kiểm Thử AI Liên Tục",
+          "content": {
+            "filePath": "ai-testing-learn/08-ai-testing-pipeline/examples/02_continuous_ai_testing.py",
+            "command": "python 02_continuous_ai_testing.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Mô phỏng tích hợp kiểm thử liên tục có AI hỗ trợ",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Pipeline chỉ tốt bằng mỗi bước AI riêng lẻ",
+              "Tích hợp CI/CD thực tế cần công cụ bổ sung (webhooks, APIs)",
+              "Phân tích bằng AI thêm độ trễ vào pipeline",
+              "False positives ở bất kỳ giai đoạn nào lan truyền qua pipeline"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Kết hợp các công cụ kiểm thử AI riêng lẻ thành ...",
+              "Xây dựng quy trình kiểm thử liên tục có AI hỗ trợ",
+              "Hiểu cách nối chuỗi các bước phân tích AI để đạ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Compose individual AI testing tools into an end-to-end ",
+              "Bước 2: Xây dựng quy trình kiểm thử liên tục có AI hỗ trợ",
+              "Bước 3: Hiểu how to chain AI analysis steps for maximum v"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Individual AI tools become powerful when composed into a ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Đầu ra của mỗi giai đoạn cung cấp đầu vào cho giai đoạn tiếp theo"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The pipeline transforms raw test data into actionable int..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Bắt đầu simple (2-3 stages) and add complexity as you valid..."
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "Bạn đã hoàn thành tất cả các module — đã đến lúc áp dụng những kỹ năng này."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

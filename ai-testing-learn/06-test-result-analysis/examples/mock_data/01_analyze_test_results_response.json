@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-analyze-test-results",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Test Failure Analysis\n\n### Failure Clusters\n\n**Cluster 1: Payment Gateway Timeout (3 failures — 60% of all failures)**\n- `PaymentTests.test_checkout_with_valid_card`\n- `PaymentTests.test_checkout_with_saved_card`\n- `PaymentTests.test_refund_processing`\n\n**Root Cause**: All three tests hit the payment gateway and timed out at exactly 30s. This is almost certainly an **infrastructure issue** — the payment gateway (or its test sandbox) was unreachable during this CI run.\n\n**Cluster 2: Assertion Failures (2 failures — 40%)**\n- `SearchTests.test_product_search_pagination` — off-by-one in page results\n- `UserTests.test_user_profile_update` — 500 error with DB connection pool exhausted\n\n**Root Cause**: These are **separate issues**. The search test has a likely code bug (pagination logic). The profile test hit a DB connection pool limit, which may be environmental.\n\n### Priority\n\n1. 🔴 **Payment Gateway** (investigate first) — 3 tests blocked, likely a single infrastructure fix\n2. 🟠 **DB Connection Pool** — may indicate a resource leak that will worsen under load\n3. 🟡 **Search Pagination** — functional bug, but low impact (off by 1 result)\n\n### Action Items\n\n1. Check payment gateway sandbox status/health endpoint\n2. Review DB connection pool settings and look for connection leaks\n3. Investigate pagination query — likely an `OFFSET`/`LIMIT` boundary issue\n4. Consider adding retry logic for payment tests (if gateway is known to be flaky)"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

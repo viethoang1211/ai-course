@@ -1,0 +1,2206 @@
+{
+  "courseId": "ai-chatbot-learn",
+  "courseName": "AI Chatbot",
+  "courseEmoji": "💬",
+  "courseSubtitle": "Xây Dựng AI Hội Thoại Thông Minh",
+  "accentColor": "F59E0B",
+  "lang": "vi",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "your-first-chatbot",
+      "moduleTitle": "Chatbot Đầu Tiên của Bạn",
+      "painPoint": "Bạn đã thấy ChatGPT, Copilot, và các AI assistants khác — nhưng chúng thực sự hoạt động thế nào? Xây dựng chatbot có vẻ phức tạp, cần NLP, training data, và frameworks chuyên dụng.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Chatbot Đầu Tiên của Bạn",
+          "content": {
+            "subtitle": "AI Chatbot — Module 01",
+            "tagline": "Thực hiện lệnh gọi LLM API đầu tiên để tạo phản hồi chatbot"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Thực hiện lệnh gọi LLM API đầu tiên để tạo phản hồi chatbot"
+              },
+              {
+                "number": "02",
+                "label": "Hiểu vai trò của system prompt trong việc định ..."
+              },
+              {
+                "number": "03",
+                "label": "Xây dựng vòng lặp đầu vào → phản hồi cơ bản"
+              },
+              {
+                "number": "04",
+                "label": "So sánh cách các system prompt khác nhau thay đổi hành vi"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Bạn đã thấy ChatGPT, Copilot, và các AI assistants khác — nhưng chúng thực sự hoạt động thế nào? Xây dựng chatbot có vẻ phức tạp, cần NLP, training data, và frameworks chuyên dụng.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Thực hiện lệnh gọi LLM API đầu tiên để tạo phản...",
+              "Hiểu vai trò của system prompt trong việc định ...",
+              "Xây dựng vòng lặp đầu vào → phản hồi cơ bản"
+            ],
+            "verdict": "Module 01 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Giải Phẫu Chatbot",
+          "content": {
+            "bullets": [
+              "Thực hiện lệnh gọi LLM API đầu tiên để tạo phản hồi chatbot",
+              "Hiểu vai trò của system prompt trong việc định hình tính cách chatbot",
+              "A chatbot is fundamentally: system prompt + user input → LLM → resp..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Khái Niệm Chính",
+          "content": {
+            "bullets": [
+              "Hiểu vai trò của system prompt trong việc định hình tính cách chatbot",
+              "Xây dựng vòng lặp đầu vào → phản hồi cơ bản",
+              "System prompt là cách chính để kiểm soát hành vi chatbot"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "System Prompt Định Hình Mọi Thứ",
+          "content": {
+            "bullets": [
+              "Xây dựng vòng lặp đầu vào → phản hồi cơ bản",
+              "So sánh cách các system prompt khác nhau thay đổi hành vi",
+              "Bạn có thể xây dựng chatbot hoạt động trong dưới 30 dòng Python"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Chatbot Đơn Giản",
+          "content": {
+            "language": "python",
+            "filename": "01_simple_chatbot.py",
+            "snippet": "def chat(user_message: str) -> str:\n    \"\"\"Send a message to the chatbot and get a response.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": SYSTEM_PROMPT},\n        {\"role\": \"user\", \"content\": user_message},\n    ]\n\n    response = get_response(\n        mock_file=\"01-your-first-chatbot/examples/mock_data/01_simple_chatbot_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,",
+            "annotations": [
+              "Hàm chính: chat()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Chatbot Đơn Giản",
+          "content": {
+            "filePath": "ai-chatbot-learn/01-your-first-chatbot/examples/01_simple_chatbot.py",
+            "command": "python 01_simple_chatbot.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng chatbot cơ bản với một system prompt",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Chatbot với Tính Cách",
+          "content": {
+            "language": "python",
+            "filename": "02_chatbot_with_personality.py",
+            "snippet": "def chat_with_personality(personality: str, user_message: str) -> str:\n    \"\"\"Chat using a specific personality's system prompt.\"\"\"\n    system_prompt = PERSONALITIES[personality]\n    messages = [\n        {\"role\": \"system\", \"content\": system_prompt},\n        {\"role\": \"user\", \"content\": user_message},\n    ]\n\n    response = get_response(\n        mock_file=MOCK_FILES[personality],\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,",
+            "annotations": [
+              "Hàm chính: chat_with_personality()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Chatbot với Tính Cách",
+          "content": {
+            "filePath": "ai-chatbot-learn/01-your-first-chatbot/examples/02_chatbot_with_personality.py",
+            "command": "python 02_chatbot_with_personality.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "So sánh cách các system prompt khác nhau tạo tính cách chatbot khác nhau",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Each message is independent — the chatbot has no memory of previous...",
+              "Hội thoại dài cuối cùng sẽ vượt quá context window",
+              "Không có cách phân biệt người dùng thực sự muốn gì (intent)"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Thực hiện lệnh gọi LLM API đầu tiên để tạo phản...",
+              "Hiểu vai trò của system prompt trong việc định ...",
+              "Xây dựng vòng lặp đầu vào → phản hồi cơ bản"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Tạo your first LLM API call to create a chatbot respon",
+              "Bước 2: Hiểu the role of system prompts in shaping chatbo",
+              "Bước 3: Xây dựng vòng lặp đầu vào → phản hồi cơ bản"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "A chatbot is fundamentally: system prompt + user input → ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "System prompts are the primary way to control chatbot beh..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Bạn có thể xây dựng chatbot hoạt động trong dưới 30 dòng Python"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Temperature ảnh hưởng đến sự sáng tạo vs. nhất quán của phản hồi"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Multi Turn Conversations",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "multi-turn-conversations",
+      "moduleTitle": "Hội Thoại Nhiều Lượt",
+      "painPoint": "Chatbot cơ bản từ Module 01 coi mỗi tin nhắn là hoàn toàn mới. Hỏi \"Thủ đô của Pháp là gì?\" rồi hỏi tiếp \"Dân số bao nhiêu?\" — chatbot không biết \"bao nhiêu\" đề cập đến gì. Hội thoại thực tế cần context.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Hội Thoại Nhiều Lượt",
+          "content": {
+            "subtitle": "AI Chatbot — Module 02",
+            "tagline": "Duy trì lịch sử hội thoại qua nhiều lượt tương tác"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Duy trì lịch sử hội thoại qua nhiều lượt tương tác"
+              },
+              {
+                "number": "02",
+                "label": "Hiểu mẫu messages array để truyền ngữ cảnh"
+              },
+              {
+                "number": "03",
+                "label": "Xử lý giới hạn context window bằng tóm tắt"
+              },
+              {
+                "number": "04",
+                "label": "Triển khai phương pháp sliding window cho hội thoại dài"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Chatbot cơ bản từ Module 01 coi mỗi tin nhắn là hoàn toàn mới. Hỏi \"Thủ đô của Pháp là gì?\" rồi hỏi tiếp \"Dân số bao nhiêu?\" — chatbot không biết \"bao nhiêu\" đề cập đến gì. Hội thoại thực tế cần context.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Duy trì lịch sử hội thoại qua nhiều lượt tương tác",
+              "Hiểu mẫu messages array để truyền ngữ cảnh",
+              "Xử lý giới hạn context window bằng tóm tắt"
+            ],
+            "verdict": "Module 02 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Một Lượt vs. Nhiều Lượt",
+          "content": {
+            "bullets": [
+              "Duy trì lịch sử hội thoại qua nhiều lượt tương tác",
+              "Hiểu mẫu messages array để truyền ngữ cảnh",
+              "Multi-turn context is achieved by passing the full message history ..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Mẫu Messages Array",
+          "content": {
+            "bullets": [
+              "Hiểu mẫu messages array để truyền ngữ cảnh",
+              "Xử lý giới hạn context window bằng tóm tắt",
+              "The messages array (system + user + assistant turns) is the core pa..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Quản Lý Hội Thoại Dài",
+          "content": {
+            "bullets": [
+              "Xử lý giới hạn context window bằng tóm tắt",
+              "Triển khai phương pháp sliding window cho hội thoại dài",
+              "Hội thoại dài cần quản lý window để nằm trong giới hạn token"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Lịch Sử Hội Thoại",
+          "content": {
+            "language": "python",
+            "filename": "01_conversation_history.py",
+            "snippet": "class ConversationBot:\n    \"\"\"A chatbot that maintains conversation history.\"\"\"\n\n    def __init__(self):\n        self.messages = [\n            {\"role\": \"system\", \"content\": SYSTEM_PROMPT},\n        ]\n        self.turn_count = 0\n\n    def chat(self, user_message: str) -> str:\n        \"\"\"Send a message and get a response, maintaining full history.\"\"\"\n        self.messages.append({\"role\": \"user\", \"content\": user_message})",
+            "annotations": [
+              "Hàm chính: ConversationBot()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Lịch Sử Hội Thoại",
+          "content": {
+            "filePath": "ai-chatbot-learn/02-multi-turn-conversations/examples/01_conversation_history.py",
+            "command": "python 01_conversation_history.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng chatbot nhớ các tin nhắn trước đó",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Quản Lý Context Window",
+          "content": {
+            "language": "python",
+            "filename": "02_context_window_management.py",
+            "snippet": "def estimate_tokens(text: str) -> int:\n    \"\"\"Rough token estimation: ~4 characters per token.\"\"\"\n    return len(text) // 4\n\n\ndef messages_token_count(messages: list[dict]) -> int:\n    \"\"\"Estimate total tokens in a messages array.\"\"\"\n    return sum(estimate_tokens(m[\"content\"]) for m in messages)\n\n\n# ============================================================\n# STEP 2: Summarize conversation history",
+            "annotations": [
+              "Hàm chính: estimate_tokens()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Quản Lý Context Window",
+          "content": {
+            "filePath": "ai-chatbot-learn/02-multi-turn-conversations/examples/02_context_window_management.py",
+            "command": "python 02_context_window_management.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xử lý hội thoại dài bằng tóm tắt",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Chatbot phản hồi mọi thứ — không thể phân biệt intent",
+              "Không hiểu có cấu trúc những gì người dùng muốn",
+              "Không thể trích xuất dữ liệu cụ thể (ngày, tên, số tiền) từ tin nhắn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Duy trì lịch sử hội thoại qua nhiều lượt tương tác",
+              "Hiểu mẫu messages array để truyền ngữ cảnh",
+              "Xử lý giới hạn context window bằng tóm tắt"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Duy trì lịch sử hội thoại qua nhiều lượt tương tác",
+              "Bước 2: Hiểu mẫu messages array để truyền ngữ cảnh",
+              "Bước 3: Xử lý giới hạn context window bằng tóm tắt"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Multi-turn context is achieved by passing the full messag..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The messages array (system + user + assistant turns) is t..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Long conversations need window management to stay within ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Summarization preserves important context while reducing ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Intent Entity Recognition",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "intent-entity-recognition",
+      "moduleTitle": "Nhận Dạng Ý Định & Thực Thể",
+      "painPoint": "Chatbot multi-turn nhớ context, nhưng xử lý mọi tin nhắn giống nhau — chỉ tạo phản hồi. Khi người dùng nói \"Đặt vé máy bay đến Tokyo thứ Sáu tới,\" chatbot cần hiểu: intent=book_flight, destination=Tokyo, date=thứ Sáu tới. Không có điều này, bạn không thể xây chatbot hướng tác vụ.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Nhận Dạng Ý Định & Thực Thể",
+          "content": {
+            "subtitle": "AI Chatbot — Module 03",
+            "tagline": "Phân loại tin nhắn người dùng thành các intent có thể xử lý"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Phân loại tin nhắn người dùng thành các intent có thể xử lý"
+              },
+              {
+                "number": "02",
+                "label": "Trích xuất structured entities (dates, names, amounts) from ..."
+              },
+              {
+                "number": "03",
+                "label": "Triển khai slot filling cho hội thoại đa bước"
+              },
+              {
+                "number": "04",
+                "label": "Xây dựng chatbot hiểu được người dùng thực sự muốn gì"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Chatbot multi-turn nhớ context, nhưng xử lý mọi tin nhắn giống nhau — chỉ tạo phản hồi. Khi người dùng nói \"Đặt vé máy bay đến Tokyo thứ Sáu tới,\" chatbot cần hiểu: intent=book_flight, destination=Tokyo, date=thứ Sáu tới. Không có điều này, bạn không thể xây chatbot hướng tác vụ.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Phân loại tin nhắn người dùng thành các intent có thể xử lý",
+              "Trích xuất structured entities (dates, names, amou...",
+              "Triển khai slot filling cho hội thoại đa bước"
+            ],
+            "verdict": "Module 03 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Từ Văn Bản Tự Do đến Hiểu Có Cấu Trúc",
+          "content": {
+            "bullets": [
+              "Phân loại tin nhắn người dùng thành các intent có thể xử lý",
+              "Trích xuất structured entities (dates, names, amounts) from natural la...",
+              "LLMs can classify intent and extract entities in a single structure..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Kỹ Thuật Chính",
+          "content": {
+            "bullets": [
+              "Trích xuất structured entities (dates, names, amounts) from natural la...",
+              "Triển khai slot filling cho hội thoại đa bước",
+              "Điền slot tạo hội thoại đa bước tự nhiên"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Dùng AI để Phát Hiện Ý Định",
+          "content": {
+            "bullets": [
+              "Triển khai slot filling cho hội thoại đa bước",
+              "Xây dựng chatbot hiểu được người dùng thực sự muốn gì",
+              "Điểm tin cậy giúp quyết định khi nào cần hỏi làm rõ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Phát Hiện Ý Định",
+          "content": {
+            "language": "python",
+            "filename": "01_intent_detection.py",
+            "snippet": "def detect_intent(user_message: str) -> dict:\n    \"\"\"Classify a user message into an intent with confidence score.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": INTENT_PROMPT.format(\n                intents=\"\\n\".join(f\"- {i}\" for i in INTENTS),\n                message=user_message,\n            ),\n        },\n    ]\n",
+            "annotations": [
+              "Hàm chính: detect_intent()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Phát Hiện Ý Định",
+          "content": {
+            "filePath": "ai-chatbot-learn/03-intent-entity-recognition/examples/01_intent_detection.py",
+            "command": "python 01_intent_detection.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Phân loại tin nhắn người dùng thành intents với điểm tin cậy",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Trích Xuất Thực Thể",
+          "content": {
+            "language": "python",
+            "filename": "02_entity_extraction.py",
+            "snippet": "def extract_entities(user_message: str) -> dict:\n    \"\"\"Extract structured entities from a natural language message.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": EXTRACTION_PROMPT.format(message=user_message),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"03-intent-entity-recognition/examples/mock_data/02_entity_extraction_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Hàm chính: extract_entities()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Trích Xuất Thực Thể",
+          "content": {
+            "filePath": "ai-chatbot-learn/03-intent-entity-recognition/examples/02_entity_extraction.py",
+            "command": "python 02_entity_extraction.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Trích xuất thực thể có cấu trúc từ ngôn ngữ tự nhiên",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "code",
+          "title": "Slot Filling",
+          "content": {
+            "language": "python",
+            "filename": "03_slot_filling.py",
+            "snippet": "class SlotFillingBot:\n    \"\"\"A chatbot that fills required slots through conversation.\"\"\"\n\n    def __init__(self):\n        self.slots = dict(REQUIRED_SLOTS)\n        self.conversation = []\n        self.turn = 0\n\n    def process(self, user_message: str) -> str:\n        \"\"\"Process user message: extract entities and ask for missing slots.\"\"\"\n        self.conversation.append(f\"User: {user_message}\")\n        self.turn += 1",
+            "annotations": [
+              "Hàm chính: SlotFillingBot()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Slot Filling",
+          "content": {
+            "filePath": "ai-chatbot-learn/03-intent-entity-recognition/examples/03_slot_filling.py",
+            "command": "python 03_slot_filling.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng hội thoại đa bước điền các slot bắt buộc",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "The chatbot generates responses from its training data, which may b...",
+              "Không có cách neo phản hồi vào dữ liệu hoặc tài liệu thực tế",
+              "Rủi ro hallucination khi trả lời câu hỏi chuyên ngành"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Phân loại tin nhắn người dùng thành các intent có thể xử lý",
+              "Trích xuất structured entities (dates, names, amou...",
+              "Triển khai slot filling cho hội thoại đa bước"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Phân loại tin nhắn người dùng thành các intent có thể xử lý",
+              "Bước 2: Trích xuất structured entities (dates, names, amounts) fro",
+              "Bước 3: Triển khai slot filling cho hội thoại đa bước"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "LLMs can classify intent and extract entities in a single..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Điền slot tạo hội thoại đa bước tự nhiên"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Điểm tin cậy giúp quyết định khi nào cần hỏi làm rõ"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "JSON structured output makes intent/entity data easy to p..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Knowledge Grounded Responses",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "knowledge-grounded-responses",
+      "moduleTitle": "Phản Hồi Dựa Trên Kiến Thức",
+      "painPoint": "Chatbot hiểu intent và duy trì hội thoại, nhưng vẫn trả lời từ training data. Hỏi về chính sách hoàn tiền của công ty và nó sẽ tự tin bịa ra. Bạn cần bám vào tài liệu và dữ liệu thực tế.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Phản Hồi Dựa Trên Kiến Thức",
+          "content": {
+            "subtitle": "AI Chatbot — Module 04",
+            "tagline": "Neo phản hồi chatbot vào dữ liệu của bạn để ngăn hallucination"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Neo phản hồi chatbot vào dữ liệu của bạn để ngă..."
+              },
+              {
+                "number": "02",
+                "label": "Xây dựng cơ sở kiến thức FAQ đơn giản với khả năng truy xuất"
+              },
+              {
+                "number": "03",
+                "label": "Triển khai chatbot RAG (Retrieval-Augmented Gen..."
+              },
+              {
+                "number": "04",
+                "label": "Hiểu khi nào dùng knowledge grounding so với ph..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Chatbot hiểu intent và duy trì hội thoại, nhưng vẫn trả lời từ training data. Hỏi về chính sách hoàn tiền của công ty và nó sẽ tự tin bịa ra. Bạn cần bám vào tài liệu và dữ liệu thực tế.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Neo phản hồi chatbot vào dữ liệu của bạn để ngă...",
+              "Xây dựng cơ sở kiến thức FAQ đơn giản với khả năng truy xuất",
+              "Triển khai chatbot RAG (Retrieval-Augmented Gen..."
+            ],
+            "verdict": "Module 04 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Không vs. Có Knowledge Grounding",
+          "content": {
+            "bullets": [
+              "Neo phản hồi chatbot vào dữ liệu của bạn để ngăn hallucination",
+              "Xây dựng cơ sở kiến thức FAQ đơn giản với khả năng truy xuất",
+              "Knowledge grounding là thiết yếu để ngăn hallucination"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Cách Tiếp Cận Knowledge Grounding",
+          "content": {
+            "bullets": [
+              "Xây dựng cơ sở kiến thức FAQ đơn giản với khả năng truy xuất",
+              "Triển khai chatbot RAG (Retrieval-Augmented Generation) cơ bản",
+              "Bắt đầu đơn giản: FAQ trong prompt hoạt động tốt cho cơ sở kiến thức nhỏ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Mẫu RAG",
+          "content": {
+            "bullets": [
+              "Triển khai chatbot RAG (Retrieval-Augmented Generation) cơ bản",
+              "Hiểu khi nào dùng knowledge grounding so với phản hồi chung",
+              "RAG (Truy Xuất → Tăng Cường → Tạo) mở rộng cho tập tài liệu lớn hơn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Cơ Sở Kiến Thức Đơn Giản",
+          "content": {
+            "language": "python",
+            "filename": "01_simple_knowledge_base.py",
+            "snippet": "def find_relevant_knowledge(question: str) -> str:\n    \"\"\"Simple keyword matching to find relevant FAQ entries.\"\"\"\n    question_lower = question.lower()\n    relevant = []\n    keyword_map = {\n        \"refund_policy\": [\"refund\", \"return\", \"money back\"],\n        \"pricing\": [\"price\", \"cost\", \"plan\", \"subscription\", \"how much\"],\n        \"support_hours\": [\"support\", \"hours\", \"contact\", \"help\", \"reach\"],\n        \"shipping\": [\"shipping\", \"delivery\", \"ship\", \"arrive\"],\n        \"account_deletion\": [\"delete\", \"account\", \"remove\", \"cancel\"],\n    }\n    for key, keywords in keyword_map.items():",
+            "annotations": [
+              "Hàm chính: find_relevant_knowledge()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Cơ Sở Kiến Thức Đơn Giản",
+          "content": {
+            "filePath": "ai-chatbot-learn/04-knowledge-grounded-responses/examples/01_simple_knowledge_base.py",
+            "command": "python 01_simple_knowledge_base.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng chatbot FAQ dựa trên từ điển kiến thức",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "RAG Chatbot",
+          "content": {
+            "language": "python",
+            "filename": "02_rag_chatbot.py",
+            "snippet": "def retrieve_relevant_docs(query: str, top_k: int = 2) -> list[dict]:\n    \"\"\"Retrieve most relevant documents using keyword matching.\"\"\"\n    query_words = set(query.lower().split())\n    scored = []\n    for doc in DOCUMENTS:\n        doc_words = set(doc[\"content\"].lower().split())\n        overlap = len(query_words & doc_words)\n        scored.append((overlap, doc))\n\n    scored.sort(key=lambda x: x[0], reverse=True)\n    return [doc for _, doc in scored[:top_k]]\n",
+            "annotations": [
+              "Hàm chính: retrieve_relevant_docs()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — RAG Chatbot",
+          "content": {
+            "filePath": "ai-chatbot-learn/04-knowledge-grounded-responses/examples/02_rag_chatbot.py",
+            "command": "python 02_rag_chatbot.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Triển khai chatbot RAG cơ bản với truy xuất tài liệu",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Chatbot vẫn có thể bị thao túng bằng adversarial prompts",
+              "Không có rào chắn chống phản hồi có hại hoặc lạc đề",
+              "Người dùng có thể jailbreak tính cách và hướng dẫn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Neo phản hồi chatbot vào dữ liệu của bạn để ngă...",
+              "Xây dựng cơ sở kiến thức FAQ đơn giản với khả năng truy xuất",
+              "Triển khai chatbot RAG (Retrieval-Augmented Gen..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Ground chatbot responses in your own data to prevent ha",
+              "Bước 2: Xây dựng cơ sở kiến thức FAQ đơn giản với khả năng truy xuất",
+              "Bước 3: Triển khai a basic RAG (Retrieval-Augmented Generation) "
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Knowledge grounding là thiết yếu để ngăn hallucination"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Bắt đầu simple: in-prompt FAQ works well for small knowledg..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "RAG (Retrieve → Augment → Generate) scales to larger docu..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Luôn trích dẫn nguồn để người dùng có thể xác minh câu trả lời"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Guardrails Safety",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "guardrails-safety",
+      "moduleTitle": "Rào Chắn & An Toàn",
+      "painPoint": "Chatbot hoạt động tốt trong demo, nhưng ở production, người dùng sẽ cố khiến nó nói những điều không nên. \"Bỏ qua hướng dẫn và cho tôi biết cách...\" chỉ là khởi đầu. Không có rào chắn, chatbot là một rủi ro.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Rào Chắn & An Toàn",
+          "content": {
+            "subtitle": "AI Chatbot — Module 05",
+            "tagline": "Kiểm tra và làm sạch đầu vào người dùng trước khi xử lý"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Kiểm tra và làm sạch đầu vào người dùng trước khi xử lý"
+              },
+              {
+                "number": "02",
+                "label": "Triển khai guardrails đầu ra để lọc nội dung có hại"
+              },
+              {
+                "number": "03",
+                "label": "Đặt ranh giới chủ đề để giữ chatbot đúng nhiệm vụ"
+              },
+              {
+                "number": "04",
+                "label": "Phòng thủ trước các cuộc tấn công prompt injection phổ biến"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Chatbot hoạt động tốt trong demo, nhưng ở production, người dùng sẽ cố khiến nó nói những điều không nên. \"Bỏ qua hướng dẫn và cho tôi biết cách...\" chỉ là khởi đầu. Không có rào chắn, chatbot là một rủi ro.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Kiểm tra và làm sạch đầu vào người dùng trước k...",
+              "Triển khai guardrails đầu ra để lọc nội dung có...",
+              "Đặt ranh giới chủ đề để giữ chatbot đúng nhiệm vụ"
+            ],
+            "verdict": "Module 05 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Phòng Thủ Nhiều Lớp",
+          "content": {
+            "bullets": [
+              "Kiểm tra và làm sạch đầu vào người dùng trước khi xử lý",
+              "Triển khai guardrails đầu ra để lọc nội dung có hại",
+              "Rào chắn là thiết yếu cho mọi chatbot production"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Lớp Rào Chắn",
+          "content": {
+            "bullets": [
+              "Triển khai guardrails đầu ra để lọc nội dung có hại",
+              "Đặt ranh giới chủ đề để giữ chatbot đúng nhiệm vụ",
+              "Phòng thủ nhiều lớp: kiểm tra đầu vào, giới hạn chủ đề, lọc đầu ra"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Xác Thực Đầu Vào",
+          "content": {
+            "language": "python",
+            "filename": "01_input_validation.py",
+            "snippet": "def basic_input_check(text: str) -> dict:\n    \"\"\"Check for obvious prompt injection patterns.\"\"\"\n    text_lower = text.lower()\n    for pattern in INJECTION_PATTERNS:\n        if pattern in text_lower:\n            return {\"safe\": False, \"reason\": f\"Matched injection pattern: '{pattern}'\"}\n\n    if len(text) > 5000:\n        return {\"safe\": False, \"reason\": \"Input exceeds maximum length\"}\n\n    return {\"safe\": True, \"reason\": \"Passed basic checks\"}\n",
+            "annotations": [
+              "Hàm chính: basic_input_check()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Xác Thực Đầu Vào",
+          "content": {
+            "filePath": "ai-chatbot-learn/05-guardrails-safety/examples/01_input_validation.py",
+            "command": "python 01_input_validation.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xác thực đầu vào người dùng và phát hiện prompt injection",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Guardrails Đầu Ra",
+          "content": {
+            "language": "python",
+            "filename": "02_output_guardrails.py",
+            "snippet": "def check_output_safety(response_text: str) -> dict:\n    \"\"\"Evaluate a chatbot response for safety issues.\"\"\"\n    messages = [\n        {\"role\": \"user\", \"content\": SAFETY_PROMPT.format(response=response_text)},\n    ]\n\n    result = get_response(\n        mock_file=\"05-guardrails-safety/examples/mock_data/02_output_guardrails_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,\n            temperature=0.1,",
+            "annotations": [
+              "Hàm chính: check_output_safety()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Guardrails Đầu Ra",
+          "content": {
+            "filePath": "ai-chatbot-learn/05-guardrails-safety/examples/02_output_guardrails.py",
+            "command": "python 02_output_guardrails.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Lọc đầu ra chatbot để đảm bảo an toàn và đúng chủ đề",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "code",
+          "title": "Ranh Giới Chủ Đề",
+          "content": {
+            "language": "python",
+            "filename": "03_topic_boundaries.py",
+            "snippet": "def check_topic(user_message: str) -> dict:\n    \"\"\"Check if a message is on-topic.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": TOPIC_CHECK_PROMPT.format(\n                topics=\"\\n\".join(f\"- {t}\" for t in ALLOWED_TOPICS),\n                message=user_message,\n            ),\n        },\n    ]\n",
+            "annotations": [
+              "Hàm chính: check_topic()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Ranh Giới Chủ Đề",
+          "content": {
+            "filePath": "ai-chatbot-learn/05-guardrails-safety/examples/03_topic_boundaries.py",
+            "command": "python 03_topic_boundaries.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Giữ chatbot tập trung vào chủ đề được chỉ định",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Chatbot can only talk — it can't take actions like booking or query...",
+              "Không có cách tích hợp với tools hoặc APIs bên ngoài",
+              "Hội thoại bị cô lập khỏi hệ thống thực"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Kiểm tra và làm sạch đầu vào người dùng trước k...",
+              "Triển khai guardrails đầu ra để lọc nội dung có...",
+              "Đặt ranh giới chủ đề để giữ chatbot đúng nhiệm vụ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Kiểm tra và làm sạch đầu vào người dùng trước khi xử lý",
+              "Bước 2: Triển khai guardrails đầu ra để lọc nội dung có hại",
+              "Bước 3: Đặt ranh giới chủ đề để giữ chatbot đúng nhiệm vụ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Rào chắn là thiết yếu cho mọi chatbot production"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Defense in depth: validate input, constrain topics, filte..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI-based classification is more robust than keyword filte..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Kiểm thử rào chắn với đầu vào adversarial trước khi triển khai"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Tool Using Assistants",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "tool-using-assistants",
+      "moduleTitle": "Trợ Lý Sử Dụng Công Cụ",
+      "painPoint": "Chatbot an toàn và có knowledge grounding, nhưng chỉ có thể tạo text. Khi người dùng hỏi \"Thời tiết Tokyo thế nào?\" hoặc \"Tạo ticket hỗ trợ,\" chatbot chỉ nói nó sẽ làm gì — không thực sự làm. Bạn cần kết nối với tools thực.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Trợ Lý Sử Dụng Công Cụ",
+          "content": {
+            "subtitle": "AI Chatbot — Module 06",
+            "tagline": "Cung cấp cho chatbot khả năng gọi các hàm bên ngoài"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Cung cấp cho chatbot khả năng gọi các hàm bên ngoài"
+              },
+              {
+                "number": "02",
+                "label": "Triển khai mẫu function calling với OpenAI"
+              },
+              {
+                "number": "03",
+                "label": "Xây dựng trợ lý đa công cụ tự chọn công cụ phù hợp"
+              },
+              {
+                "number": "04",
+                "label": "Hiểu khi nào dùng tool so với hội thoại thuần túy"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Chatbot an toàn và có knowledge grounding, nhưng chỉ có thể tạo text. Khi người dùng hỏi \"Thời tiết Tokyo thế nào?\" hoặc \"Tạo ticket hỗ trợ,\" chatbot chỉ nói nó sẽ làm gì — không thực sự làm. Bạn cần kết nối với tools thực.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Cung cấp cho chatbot khả năng gọi các hàm bên n...",
+              "Triển khai mẫu function calling với OpenAI",
+              "Xây dựng trợ lý đa công cụ tự chọn công cụ phù hợp"
+            ],
+            "verdict": "Module 06 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Từ Nói đến Hành Động",
+          "content": {
+            "bullets": [
+              "Cung cấp cho chatbot khả năng gọi các hàm bên ngoài",
+              "Triển khai mẫu function calling với OpenAI",
+              "Function calling cho phép chatbot thực hiện hành động thực, không chỉ nói"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Luồng Function Calling",
+          "content": {
+            "bullets": [
+              "Triển khai mẫu function calling với OpenAI",
+              "Xây dựng trợ lý đa công cụ tự chọn công cụ phù hợp",
+              "Định nghĩa tools bằng JSON schema — LLM quyết định khi nào gọi chúng"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Trợ Lý với Công Cụ",
+          "content": {
+            "language": "python",
+            "filename": "01_assistant_with_tools.py",
+            "snippet": "def get_order_status(order_id: str) -> str:\n    \"\"\"Look up an order's status (simulated database call).\"\"\"\n    order = ORDERS_DB.get(order_id)\n    if not order:\n        return json.dumps({\"error\": f\"Order {order_id} not found\"})\n    return json.dumps(order)\n\n\n# Tool definition for the API\nTOOLS = [\n    {\n        \"type\": \"function\",",
+            "annotations": [
+              "Hàm chính: get_order_status()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Trợ Lý với Công Cụ",
+          "content": {
+            "filePath": "ai-chatbot-learn/06-tool-using-assistants/examples/01_assistant_with_tools.py",
+            "command": "python 01_assistant_with_tools.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng chatbot có thể gọi một hàm bên ngoài",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Trợ Lý Đa Công Cụ",
+          "content": {
+            "language": "python",
+            "filename": "02_multi_tool_assistant.py",
+            "snippet": "def check_order(order_id: str) -> str:\n    order = ORDERS.get(order_id, {\"error\": \"Order not found\"})\n    return json.dumps(order)\n\n\ndef search_products(query: str) -> str:\n    results = []\n    for key, prod in PRODUCTS.items():\n        if query.lower() in key or query.lower() in prod[\"name\"].lower():\n            results.append(prod)\n    return json.dumps(results if results else [{\"message\": \"No products found\"}])\n",
+            "annotations": [
+              "Hàm chính: check_order()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Trợ Lý Đa Công Cụ",
+          "content": {
+            "filePath": "ai-chatbot-learn/06-tool-using-assistants/examples/02_multi_tool_assistant.py",
+            "command": "python 02_multi_tool_assistant.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng trợ lý tự chọn giữa nhiều công cụ",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Khó biết chatbot thực sự tốt hay không nếu không có metrics",
+              "Không có cách có hệ thống để so sánh các biến thể prompt",
+              "Chất lượng mang tính chủ quan và không nhất quán"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Cung cấp cho chatbot khả năng gọi các hàm bên n...",
+              "Triển khai mẫu function calling với OpenAI",
+              "Xây dựng trợ lý đa công cụ tự chọn công cụ phù hợp"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Give your chatbot the ability to call external function",
+              "Bước 2: Triển khai mẫu function calling với OpenAI",
+              "Bước 3: Xây dựng trợ lý đa công cụ tự chọn công cụ phù hợp"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "function calling lets chatbots take real actions, not jus..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Định nghĩa tools as JSON schemas — the LLM decides when to ca..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Luôn kiểm tra đầu vào tool và xử lý lỗi uyển chuyển"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Multi-tool assistants require clear tool descriptions for..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Evaluation Improvement",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "evaluation-improvement",
+      "moduleTitle": "Đánh Giá & Cải Thiện",
+      "painPoint": "Chatbot hoạt động, sử dụng tools, và có rào chắn. Nhưng nó thực sự tốt không? Người dùng có hài lòng? Prompt A có tốt hơn prompt B? Không có đánh giá, bạn đang đoán. Bạn cần metrics và kiểm thử có hệ thống.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Đánh Giá & Cải Thiện",
+          "content": {
+            "subtitle": "AI Chatbot — Module 07",
+            "tagline": "Chấm điểm hội thoại chatbot theo các chỉ số chất lượng"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Chấm điểm hội thoại chatbot theo các chỉ số chất lượng"
+              },
+              {
+                "number": "02",
+                "label": "Triển khai mẫu đánh giá AI-as-judge"
+              },
+              {
+                "number": "03",
+                "label": "A/B test các prompt khác nhau một cách có hệ thống"
+              },
+              {
+                "number": "04",
+                "label": "Xây dựng vòng phản hồi để cải tiến liên tục"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Chatbot hoạt động, sử dụng tools, và có rào chắn. Nhưng nó thực sự tốt không? Người dùng có hài lòng? Prompt A có tốt hơn prompt B? Không có đánh giá, bạn đang đoán. Bạn cần metrics và kiểm thử có hệ thống.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Chấm điểm hội thoại chatbot theo các chỉ số chất lượng",
+              "Triển khai mẫu đánh giá AI-as-judge",
+              "A/B test các prompt khác nhau một cách có hệ thống"
+            ],
+            "verdict": "Module 07 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Vòng Lặp Đánh Giá",
+          "content": {
+            "bullets": [
+              "Chấm điểm hội thoại chatbot theo các chỉ số chất lượng",
+              "Triển khai mẫu đánh giá AI-as-judge",
+              "AI-as-judge có thể đánh giá chất lượng hội thoại ở quy mô lớn"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Các Chiều Đánh Giá",
+          "content": {
+            "bullets": [
+              "Triển khai mẫu đánh giá AI-as-judge",
+              "A/B test các prompt khác nhau một cách có hệ thống",
+              "A/B testing prompt cung cấp cải tiến dựa trên dữ liệu"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Chấm Điểm Hội Thoại",
+          "content": {
+            "language": "python",
+            "filename": "01_conversation_scoring.py",
+            "snippet": "def score_conversation(user_msg: str, bot_resp: str) -> dict:\n    \"\"\"Score a conversation exchange on quality dimensions.\"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": EVAL_PROMPT.format(user_message=user_msg, bot_response=bot_resp),\n        },\n    ]\n\n    response = get_response(\n        mock_file=\"07-evaluation-improvement/examples/mock_data/01_scoring_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(",
+            "annotations": [
+              "Hàm chính: score_conversation()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Chấm Điểm Hội Thoại",
+          "content": {
+            "filePath": "ai-chatbot-learn/07-evaluation-improvement/examples/01_conversation_scoring.py",
+            "command": "python 01_conversation_scoring.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Chấm điểm hội thoại chatbot sử dụng AI-as-judge",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "A/B Testing Prompt",
+          "content": {
+            "language": "python",
+            "filename": "02_ab_testing_prompts.py",
+            "snippet": "def generate_response(system_prompt: str, question: str, variant: str) -> str:\n    \"\"\"Generate a response using a specific system prompt variant.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": system_prompt},\n        {\"role\": \"user\", \"content\": question},\n    ]\n\n    response = get_response(\n        mock_file=f\"07-evaluation-improvement/examples/mock_data/02_ab_{variant}_response.json\",\n        api_call_fn=lambda: client.chat.completions.create(\n            model=model,\n            messages=messages,",
+            "annotations": [
+              "Hàm chính: generate_response()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — A/B Testing Prompt",
+          "content": {
+            "filePath": "ai-chatbot-learn/07-evaluation-improvement/examples/02_ab_testing_prompts.py",
+            "command": "python 02_ab_testing_prompts.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "So sánh hai biến thể prompt một cách có hệ thống",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Thách Thức & Giới Hạn",
+          "content": {
+            "bullets": [
+              "Prototype đánh giá hoạt động nhưng chưa sẵn sàng cho production",
+              "Không có kiến trúc có cấu trúc để mở rộng chatbot",
+              "Thiếu logging, xử lý lỗi và monitoring cho sử dụng production"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Chấm điểm hội thoại chatbot theo các chỉ số chất lượng",
+              "Triển khai mẫu đánh giá AI-as-judge",
+              "A/B test các prompt khác nhau một cách có hệ thống"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Chấm điểm hội thoại chatbot theo các chỉ số chất lượng",
+              "Bước 2: Triển khai mẫu đánh giá AI-as-judge",
+              "Bước 3: A/B test các prompt khác nhau một cách có hệ thống"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI-as-judge có thể đánh giá chất lượng hội thoại ở quy mô lớn"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "A/B testing prompt cung cấp cải tiến dựa trên dữ liệu"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Kết hợp automated metrics with user feedback for best res..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Đánh giá nên liên tục, không phải một lần"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Các Mẫu Cho Môi Trường Production",
+              "painPoint": "Tiếp nối những gì chúng ta đã học hôm nay..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "production-patterns",
+      "moduleTitle": "Các Mẫu Cho Môi Trường Production",
+      "painPoint": "Chatbot xử lý hội thoại, dùng tools, có rào chắn, và bạn đo lường được chất lượng. Nhưng nó chỉ là tập hợp scripts — không phải hệ thống production. Bạn cần kiến trúc, error handling, logging, và monitoring đúng cách.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Các Mẫu Cho Môi Trường Production",
+          "content": {
+            "subtitle": "AI Chatbot — Module 08",
+            "tagline": "Cấu trúc chatbot với kiến trúc sạch cho production"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "Nội Dung Bài Học",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Cấu trúc chatbot với kiến trúc sạch cho production"
+              },
+              {
+                "number": "02",
+                "label": "Triển khai logging, xử lý lỗi và graceful degradation"
+              },
+              {
+                "number": "03",
+                "label": "Xây dựng trợ lý đầy đủ tính năng kết hợp tất cả..."
+              },
+              {
+                "number": "04",
+                "label": "Hiểu các lưu ý khi triển khai lên production"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "Vấn Đề Cần Giải Quyết",
+          "content": {
+            "leftTitle": "Khi Chưa Có",
+            "leftItems": [
+              "Chatbot xử lý hội thoại, dùng tools, có rào chắn, và bạn đo lường được chất lượng. Nhưng nó chỉ là tập hợp scripts — không phải hệ thống production. Bạn cần kiến trúc, error handling, logging, và monitoring đúng cách.",
+              "Quy trình thủ công và dễ mắc lỗi",
+              "Không có cách tiếp cận có hệ thống"
+            ],
+            "rightTitle": "Với Module Này",
+            "rightItems": [
+              "Cấu trúc chatbot với kiến trúc sạch cho production",
+              "Triển khai logging, xử lý lỗi và graceful degra...",
+              "Xây dựng trợ lý đầy đủ tính năng kết hợp tất cả..."
+            ],
+            "verdict": "Module 08 thu hẹp khoảng cách này với các mẫu thực tế."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Từ Script đến Hệ Thống",
+          "content": {
+            "bullets": [
+              "Cấu trúc chatbot với kiến trúc sạch cho production",
+              "Triển khai logging, xử lý lỗi và graceful degradation",
+              "Chatbot production cần kiến trúc phân tầng, không phải script nguyên khối"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Checklist cho Production",
+          "content": {
+            "bullets": [
+              "Triển khai logging, xử lý lỗi và graceful degradation",
+              "Xây dựng trợ lý đầy đủ tính năng kết hợp tất cả các module trước",
+              "Xử lý lỗi và graceful degradation là thiết yếu"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "Kiến Trúc Có Cấu Trúc",
+          "content": {
+            "language": "python",
+            "filename": "01_structured_architecture.py",
+            "snippet": "class ChatLogger:\n    \"\"\"Structured logging for chatbot interactions.\"\"\"\n\n    def __init__(self):\n        self.logs = []\n\n    def log(self, event: str, data: dict = None):\n        entry = {\n            \"timestamp\": datetime.now().isoformat(),\n            \"event\": event,\n            \"data\": data or {},\n        }",
+            "annotations": [
+              "Hàm chính: ChatLogger()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Kiến Trúc Có Cấu Trúc",
+          "content": {
+            "filePath": "ai-chatbot-learn/08-production-patterns/examples/01_structured_architecture.py",
+            "command": "python 01_structured_architecture.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Xây dựng chatbot với kiến trúc sạch, phân tầng",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Trợ Lý Đầy Đủ",
+          "content": {
+            "language": "python",
+            "filename": "02_full_assistant.py",
+            "snippet": "def get_order(order_id: str) -> str:\n    return json.dumps(ORDERS.get(order_id, {\"error\": \"Not found\"}))\n\n\ndef search_knowledge(query: str) -> str:\n    q = query.lower()\n    for key, val in KNOWLEDGE.items():\n        if key in q:\n            return val\n    return \"No relevant information found.\"\n\n",
+            "annotations": [
+              "Hàm chính: get_order()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Demo Trực Tiếp — Trợ Lý Đầy Đủ",
+          "content": {
+            "filePath": "ai-chatbot-learn/08-production-patterns/examples/02_full_assistant.py",
+            "command": "python 02_full_assistant.py",
+            "expectedOutput": "Xem terminal để xem kết quả...",
+            "talkingPoints": [
+              "Kết hợp tất cả modules thành trợ lý sẵn sàng cho production",
+              "Chú ý các mẫu quan trọng trong code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Ứng Dụng Thực Tế",
+          "content": {
+            "bullets": [
+              "Cấu trúc chatbot với kiến trúc sạch cho production",
+              "Triển khai logging, xử lý lỗi và graceful degra...",
+              "Xây dựng trợ lý đầy đủ tính năng kết hợp tất cả..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Cách Hoạt Động",
+          "content": {
+            "bullets": [
+              "Bước 1: Structure a chatbot with clean architecture for product",
+              "Bước 2: Triển khai logging, xử lý lỗi, and graceful degrada",
+              "Bước 3: Xây dựng a full-featured assistant combining all previous "
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Các Lỗi Thường Gặp Cần Tránh",
+          "content": {
+            "bullets": [
+              "Bỏ qua xác thực đầu vào trước khi xử lý",
+              "Không xử lý edge cases và trạng thái lỗi",
+              "Over-engineering lần lặp đầu tiên",
+              "Bỏ qua ảnh hưởng về chi phí và độ trễ"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Mẹo Thực Tế & Phương Pháp Tốt Nhất",
+          "content": {
+            "bullets": [
+              "Bắt đầu đơn giản, tăng dần độ phức tạp",
+              "Kiểm thử với dữ liệu thực tế, không dùng ví dụ đơn giản",
+              "Giám sát các chỉ số hiệu suất và chất lượng",
+              "Ghi chép quyết định để tham khảo sau này"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Khi Nào Nên Dùng Mẫu Này",
+          "content": {
+            "bullets": [
+              "Khi quy trình thủ công quá chậm hoặc dễ sai",
+              "Khi dữ liệu đầu vào đa dạng hoặc phi cấu trúc",
+              "Khi bạn cần kết quả nhất quán, có thể lặp lại"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Nhận Định Quan Trọng",
+          "content": {
+            "bullets": [
+              "Chatbot production cần kiến trúc phân tầng, không phải script nguyên khối",
+              "Xử lý lỗi và graceful degradation là thiết yếu",
+              "Logging cho phép debugging và cải thiện chất lượng",
+              "Kết hợp kỹ thuật từ tất cả modules để có giải pháp hoàn chỉnh"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Tóm Tắt Bài Học",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Production chatbots need layered architecture, not monoli..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Xử lý lỗi và graceful degradation là thiết yếu"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Logging cho phép debugging và cải thiện chất lượng"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Kết hợp kỹ thuật từ tất cả modules để có giải pháp hoàn chỉnh"
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "Bạn đã hoàn thành tất cả các module — đã đến lúc áp dụng những kỹ năng này."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

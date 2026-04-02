@@ -1,0 +1,19 @@
+{
+  "id": "mock-01-pipeline-tests",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "### Generated Test Cases\n\n**TC-01**: Valid discount code applied successfully\n- Steps: Apply valid code \"SAVE20\" to cart with $100 total\n- Expected: Returns valid=True, discount_percent=20\n\n**TC-02**: Invalid code format (empty or too long)\n- Steps: Submit empty string and 21-character code\n- Expected: Returns valid=False with \"Invalid code format\" error\n\n**TC-03**: Non-existent discount code\n- Steps: Apply code \"NOTREAL\" that doesn't exist in database\n- Expected: Returns valid=False with \"Code not found\" error\n\n**TC-04**: Minimum purchase not met\n- Steps: Apply code with $50 minimum to cart with $30 total\n- Expected: Returns valid=False with \"Minimum purchase $50\" error\n\n**TC-05**: Expired discount code\n- Steps: Apply code that expired yesterday\n- Expected: Returns valid=False with \"Code expired\" error"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

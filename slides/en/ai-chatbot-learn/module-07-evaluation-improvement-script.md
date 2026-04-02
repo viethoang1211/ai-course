@@ -1,0 +1,85 @@
+---
+course: ai-chatbot-learn
+module: 07
+title: "Evaluation & Improvement"
+duration: 50 min
+slides: 16
+---
+
+# Module 07: Evaluation & Improvement — Teaching Script
+
+## Pre-Session Setup
+- [ ] Terminal open with `cd ai-chatbot-learn/07-evaluation-improvement/examples`
+- [ ] Virtual environment activated
+- [ ] Verify: `python 01_conversation_scoring.py` runs successfully
+- [ ] Verify: `python 02_ab_testing_prompts.py` runs successfully
+
+---
+
+## Slide 1: Evaluation & Improvement (1 min)
+**Show**: Title slide with module name and subtitle
+**Say**: "Welcome to this module — Evaluation & Improvement. Score chatbot conversations on quality metrics"
+
+## Slide 2: What We'll Cover (1 min)
+**Show**: Module overview with 4 agenda items
+**Say**: "Here's what we'll cover today: Score chatbot conversations on quality metrics, Implement AI-as-judge evaluation patterns, A/B test different prompts systematically, Build a feedback loop for continuous improvement."
+
+## Slide 3: The Problem We're Solving (3 min)
+**Show**: Two-column comparison: Without This vs With This Module
+**Say**: "On the left we have the problem — Without This. On the right, the solution — With This Module."
+
+## Slide 4: The Evaluation Loop (3 min)
+**Show**: Concept slide: "The Evaluation Loop" — icon on right
+**Say**: "Score chatbot conversations on quality metrics — and 2 more key points.
+
+## Slide 5: Evaluation Dimensions (3 min)
+**Show**: Concept slide: "Evaluation Dimensions" — icon on right
+**Say**: "Implement AI-as-judge evaluation patterns — and 2 more key points.
+
+## Slide 6: Conversation Scoring (4 min)
+**Show**: Code slide showing 01_conversation_scoring.py
+**Say**: "Let me walk you through this code. Key function: score_conversation()"
+
+## Slide 7: Live Demo — Conversation Scoring (5 min)
+**Show**: Demo slide with terminal showing `python 01_conversation_scoring.py`
+**Say**: "Let me switch to the terminal and show you this in action."
+**Do**: Switch to terminal, run `python 01_conversation_scoring.py`
+**Expected Output**: See terminal for output...
+
+## Slide 8: A/B Testing Prompts (4 min)
+**Show**: Code slide showing 02_ab_testing_prompts.py
+**Say**: "Let me walk you through this code. Key function: generate_response()"
+
+## Slide 9: Live Demo — A/B Testing Prompts (5 min)
+**Show**: Demo slide with terminal showing `python 02_ab_testing_prompts.py`
+**Say**: "Let me switch to the terminal and show you this in action."
+**Do**: Switch to terminal, run `python 02_ab_testing_prompts.py`
+**Expected Output**: See terminal for output...
+
+## Slide 10: Challenges & Limitations (3 min)
+**Show**: Concept slide: "Challenges & Limitations" — icon on right
+**Say**: "Evaluation prototype works but isn't production-ready — and 2 more key points.
+
+## Slide 11: Real-World Applications (3 min)
+**Show**: Concept slide: "Real-World Applications" — icon on right
+**Say**: "Score chatbot conversations on quality metrics — and 2 more key points.
+
+## Slide 12: How It Works (3 min)
+**Show**: Concept slide: "How It Works" — icon on right
+**Say**: "Step 1: Score chatbot conversations on quality metrics — and 2 more key points.
+
+## Slide 13: Common Mistakes to Avoid (3 min)
+**Show**: Concept slide: "Common Mistakes to Avoid" — icon on right
+**Say**: "Skipping input validation before processing — and 3 more key points.
+
+## Slide 14: Practical Tips & Best Practices (3 min)
+**Show**: Concept slide: "Practical Tips & Best Practices" — icon on right
+**Say**: "Start simple, iterate toward complexity — and 3 more key points.
+
+## Slide 15: When to Use This Pattern (3 min)
+**Show**: Concept slide: "When to Use This Pattern" — icon on right
+**Say**: "When manual processes are too slow or error-prone — and 2 more key points.
+
+## Slide 16: Key Takeaways (2 min)
+**Show**: Key takeaways (4 items) and next module teaser
+**Say**: "Let's recap the key takeaways: AI-as-judge can evaluate conversation quality at scale; A/B testing prompts provides data-driven improvement; Combine automated metrics with user feedback for best res...; Evaluation should be continuous, not one-time."

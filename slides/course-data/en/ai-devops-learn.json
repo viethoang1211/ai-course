@@ -1,0 +1,2186 @@
+{
+  "courseId": "ai-devops-learn",
+  "courseName": "AI DevOps Learn",
+  "courseEmoji": "🔧",
+  "courseSubtitle": "AI-Powered DevOps & SRE",
+  "accentColor": "14B8A6",
+  "lang": "en",
+  "modules": [
+    {
+      "moduleNumber": "01",
+      "moduleSlug": "ai-basics-for-devops",
+      "moduleTitle": "AI Basics for DevOps",
+      "painPoint": "You manage infrastructure, respond to incidents, and maintain monitoring — all manually intensive. AI can help analyze logs, triage alerts, and suggest remediations. But where do you start?",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI Basics for DevOps",
+          "content": {
+            "subtitle": "AI DevOps Learn — Module 01",
+            "tagline": "Make your first LLM API call for operations tasks"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Make your first LLM API call for operations tasks"
+              },
+              {
+                "number": "02",
+                "label": "Understand how AI can augment DevOps workflows"
+              },
+              {
+                "number": "03",
+                "label": "Build a simple AI-powered ops assistant"
+              },
+              {
+                "number": "04",
+                "label": "Learn prompt patterns for infrastructure and monitoring"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You manage infrastructure, respond to incidents, and maintain monitoring — all manually intensive. AI can help analyze logs, triage alerts, and suggest remediations. But where do you start?",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Make your first LLM API call for operations tasks",
+              "Understand how AI can augment DevOps workflows",
+              "Build a simple AI-powered ops assistant"
+            ],
+            "verdict": "Module 01 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Where AI Fits in DevOps",
+          "content": {
+            "bullets": [
+              "Make your first LLM API call for operations tasks",
+              "Understand how AI can augment DevOps workflows",
+              "AI augments DevOps — it doesn't replace operational expertise"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Key Use Cases",
+          "content": {
+            "bullets": [
+              "Understand how AI can augment DevOps workflows",
+              "Build a simple AI-powered ops assistant",
+              "Start with read-only tasks (analysis, summarization) before automation"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "First AI Call for DevOps",
+          "content": {
+            "language": "python",
+            "filename": "01_first_ai_call.py",
+            "snippet": "def analyze_health_check(health_output: str) -> str:\n    \"\"\"Send the health check to AI for analysis.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a senior DevOps engineer. Analyse the server health check \"\n            \"output and list any concerns, ordered by severity. Be concise.\"\n        )},\n        {\"role\": \"user\", \"content\": f\"Analyse this server health check:\\n{health_output}\"},\n    ]\n\n    response = get_response(\n        mock_file=\"01-ai-basics-for-devops/examples/mock_data/01_first_ai_call_response.json\",",
+            "annotations": [
+              "Key function: analyze_health_check()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — First AI Call for DevOps",
+          "content": {
+            "filePath": "ai-devops-learn/01-ai-basics-for-devops/examples/01_first_ai_call.py",
+            "command": "python 01_first_ai_call.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Make your first AI call for DevOps tasks",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Ops Assistant",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_ops_assistant.py",
+            "snippet": "def ask_ops_assistant(question: str, mock_file: str) -> str:\n    \"\"\"Send a DevOps question to the AI assistant.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a senior SRE with 10 years of experience. Answer DevOps \"\n            \"questions with concise, actionable guidance. Include commands where helpful.\"\n        )},\n        {\"role\": \"user\", \"content\": question},\n    ]\n\n    response = get_response(\n        mock_file=mock_file,",
+            "annotations": [
+              "Key function: ask_ops_assistant()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Ops Assistant",
+          "content": {
+            "filePath": "ai-devops-learn/01-ai-basics-for-devops/examples/02_ai_ops_assistant.py",
+            "command": "python 02_ai_ops_assistant.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a simple ops assistant for common questions",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "AI can describe logs but can't parse them at scale",
+              "Single-query analysis doesn't catch patterns across thousands of lines",
+              "Need specialized log analysis techniques"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Make your first LLM API call for operations tasks",
+              "Understand how AI can augment DevOps workflows",
+              "Build a simple AI-powered ops assistant"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Make your first LLM API call for operations tasks",
+              "Step 2: Understand how AI can augment DevOps workflows",
+              "Step 3: Build a simple AI-powered ops assistant"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI augments DevOps — it doesn't replace operational exper..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Start with read-only tasks (analysis, summarization) befo..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The basic pattern: operational data + task prompt → AI → ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 02: Log Analysis",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "02",
+      "moduleSlug": "log-analysis",
+      "moduleTitle": "Log Analysis",
+      "painPoint": "Your application generated 50,000 log lines overnight. Somewhere in there is the answer to why the batch job failed. Grep catches known patterns, but AI can understand context and find issues you didn't know to search for.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Log Analysis",
+          "content": {
+            "subtitle": "AI DevOps Learn — Module 02",
+            "tagline": "Parse and analyze application logs using AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Parse and analyze application logs using AI"
+              },
+              {
+                "number": "02",
+                "label": "Detect error patterns across log entries"
+              },
+              {
+                "number": "03",
+                "label": "Extract actionable insights from log data"
+              },
+              {
+                "number": "04",
+                "label": "Build a log analysis pipeline"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your application generated 50,000 log lines overnight. Somewhere in there is the answer to why the batch job failed. Grep catches known patterns, but AI can understand context and find issues you didn't know to search for.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Parse and analyze application logs using AI",
+              "Detect error patterns across log entries",
+              "Extract actionable insights from log data"
+            ],
+            "verdict": "Module 02 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "From Raw Logs to Insights",
+          "content": {
+            "bullets": [
+              "Parse and analyze application logs using AI",
+              "Detect error patterns across log entries",
+              "AI can summarize thousands of log lines into key findings"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Analysis Approaches",
+          "content": {
+            "bullets": [
+              "Detect error patterns across log entries",
+              "Extract actionable insights from log data",
+              "Pattern detection reveals recurring issues humans might miss"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "code",
+          "title": "AI Log Parser",
+          "content": {
+            "language": "python",
+            "filename": "01_log_parser.py",
+            "snippet": "def parse_logs(log_text: str) -> str:\n    \"\"\"Send raw logs to AI for structured analysis.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a log analysis expert. Given raw application logs, produce a \"\n            \"structured summary:\\n\"\n            \"1. CRITICAL ISSUES (errors that need immediate attention)\\n\"\n            \"2. WARNINGS (potential problems)\\n\"\n            \"3. TIMELINE (key events in order)\\n\"\n            \"4. RECOMMENDATIONS (what to investigate next)\\n\"\n            \"Be concise. Use bullet points.\"\n        )},",
+            "annotations": [
+              "Key function: parse_logs()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "demo",
+          "title": "Live Demo — AI Log Parser",
+          "content": {
+            "filePath": "ai-devops-learn/02-log-analysis/examples/01_log_parser.py",
+            "command": "python 01_log_parser.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Parse and summarize application logs",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "code",
+          "title": "Log Pattern Detection",
+          "content": {
+            "language": "python",
+            "filename": "02_log_pattern_detection.py",
+            "snippet": "def detect_patterns(log_text: str) -> str:\n    \"\"\"Use AI to find recurring patterns and correlations in logs.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a log analysis expert specialised in pattern detection. \"\n            \"Given application logs, identify:\\n\"\n            \"1. RECURRING PATTERNS (events that repeat on a schedule or trigger)\\n\"\n            \"2. CORRELATIONS (events that happen together)\\n\"\n            \"3. ANOMALIES (unusual events)\\n\"\n            \"4. ROOT CAUSE HYPOTHESIS (what might explain the patterns)\\n\"\n            \"Be specific — cite timestamps and log entries as evidence.\"\n        )},",
+            "annotations": [
+              "Key function: detect_patterns()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "demo",
+          "title": "Live Demo — Log Pattern Detection",
+          "content": {
+            "filePath": "ai-devops-learn/02-log-analysis/examples/02_log_pattern_detection.py",
+            "command": "python 02_log_pattern_detection.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Detect recurring error patterns in logs",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Log analysis finds known problems but misses subtle anomalies",
+              "Can't detect when metrics drift outside normal ranges",
+              "Need statistical anomaly detection"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Parse and analyze application logs using AI",
+              "Detect error patterns across log entries",
+              "Extract actionable insights from log data"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Parse and analyze application logs using AI",
+              "Step 2: Detect error patterns across log entries",
+              "Step 3: Extract actionable insights from log data"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can summarize thousands of log lines into key findings"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Pattern detection reveals recurring issues humans might miss"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always verify AI log analysis against the actual log data"
+              }
+            ],
+            "nextModule": {
+              "title": "Module 03: Anomaly Detection",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "03",
+      "moduleSlug": "anomaly-detection",
+      "moduleTitle": "Anomaly Detection",
+      "painPoint": "You set alert thresholds manually: CPU > 80%, latency > 500ms. But normal varies by time of day, day of week, and season. Too many false positives means alert fatigue; too few means missed issues.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Anomaly Detection",
+          "content": {
+            "subtitle": "AI DevOps Learn — Module 03",
+            "tagline": "Detect anomalies in metrics and log data using AI"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Detect anomalies in metrics and log data using AI"
+              },
+              {
+                "number": "02",
+                "label": "Distinguish normal variation from genuine issues"
+              },
+              {
+                "number": "03",
+                "label": "Build threshold-free anomaly detection"
+              },
+              {
+                "number": "04",
+                "label": "Combine statistical and AI-based approaches"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You set alert thresholds manually: CPU > 80%, latency > 500ms. But normal varies by time of day, day of week, and season. Too many false positives means alert fatigue; too few means missed issues.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Detect anomalies in metrics and log data using AI",
+              "Distinguish normal variation from genuine issues",
+              "Build threshold-free anomaly detection"
+            ],
+            "verdict": "Module 03 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Static Thresholds vs. AI Detection",
+          "content": {
+            "bullets": [
+              "Detect anomalies in metrics and log data using AI",
+              "Distinguish normal variation from genuine issues",
+              "AI anomaly detection adapts to patterns without manual thresholds"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "code",
+          "title": "Metric Anomaly Detection",
+          "content": {
+            "language": "python",
+            "filename": "01_metric_anomaly.py",
+            "snippet": "def detect_anomalies(metrics: str) -> str:\n    \"\"\"Use AI to identify anomalous data points without hard-coded thresholds.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a metrics analysis expert. Given time-series data, identify:\\n\"\n            \"1. ANOMALIES: Data points that deviate significantly from the baseline\\n\"\n            \"2. BASELINE: What 'normal' looks like for each metric\\n\"\n            \"3. SEVERITY: Rate each anomaly (critical/warning/info)\\n\"\n            \"4. CORRELATION: Which anomalies are related?\\n\"\n            \"5. LIKELY CAUSE: What could explain the anomalies?\\n\"\n            \"Do NOT use fixed thresholds — reason about what's normal for THIS data.\"\n        )},",
+            "annotations": [
+              "Key function: detect_anomalies()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "demo",
+          "title": "Live Demo — Metric Anomaly Detection",
+          "content": {
+            "filePath": "ai-devops-learn/03-anomaly-detection/examples/01_metric_anomaly.py",
+            "command": "python 01_metric_anomaly.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Detect anomalies in time-series metrics",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Log-Based Anomaly Detection",
+          "content": {
+            "language": "python",
+            "filename": "02_log_anomaly.py",
+            "snippet": "def compute_frequency_profile(entries):\n    \"\"\"Compute per-minute log-level frequencies.\"\"\"\n    buckets = {}\n    for e in entries:\n        minute = e[\"ts\"][:5]  # \"HH:MM\"\n        level = e[\"level\"]\n        buckets.setdefault(minute, {})\n        buckets[minute][level] = buckets[minute].get(level, 0) + 1\n    return buckets\n\n\n# ============================================================",
+            "annotations": [
+              "Key function: compute_frequency_profile()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Log-Based Anomaly Detection",
+          "content": {
+            "filePath": "ai-devops-learn/03-anomaly-detection/examples/02_log_anomaly.py",
+            "command": "python 02_log_anomaly.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Find unusual patterns in log data",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Detecting anomalies is only half the battle",
+              "During an actual incident, you need fast summaries, not analysis",
+              "Need incident-specific summarization"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Detect anomalies in metrics and log data using AI",
+              "Distinguish normal variation from genuine issues",
+              "Build threshold-free anomaly detection"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Detect anomalies in metrics and log data using AI",
+              "Step 2: Distinguish normal variation from genuine issues",
+              "Step 3: Build threshold-free anomaly detection"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Key Insights",
+          "content": {
+            "bullets": [
+              "AI anomaly detection adapts to patterns without manual thresholds",
+              "Context matters: the same metric value can be normal or anomalous",
+              "Combine statistical baselines with AI reasoning for best results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI anomaly detection adapts to patterns without manual th..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Context matters: the same metric value can be normal or a..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Combine statistical baselines with AI reasoning for best ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 04: Incident Response",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "04",
+      "moduleSlug": "incident-response",
+      "moduleTitle": "Incident Response",
+      "painPoint": "Your anomaly detection flagged a spike in error rates at 09:52 UTC. Now you're in the middle of a live incident — alerts are firing, logs are scrolling, Slack is buzzing. After you fix it, your manager asks: \"Can you write up the incident summary for the post-mortem?\" You spend 30 minutes reconstructing what happened, in what order, from three different tools. AI can do this in seconds.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Incident Response",
+          "content": {
+            "subtitle": "AI DevOps Learn — Module 04",
+            "tagline": "Auto-generate structured incident summaries from raw data"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Auto-generate structured incident summaries from raw data"
+              },
+              {
+                "number": "02",
+                "label": "Build timelines from heterogeneous sources (alerts, logs,..."
+              },
+              {
+                "number": "03",
+                "label": "Calculate key incident metrics (TTD, TTM)"
+              },
+              {
+                "number": "04",
+                "label": "Produce blameless, factual post-incident documentation"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your anomaly detection flagged a spike in error rates at 09:52 UTC. Now you're in the middle of a live incident — alerts are firing, logs are scrolling, Slack is buzzing. After you fix it, your manager asks: \"Can you write up the incident summary for the post-mortem?\" You spend 30 minutes reconstructing what happened, in what order, from three different tools. AI can do this in seconds.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Auto-generate structured incident summaries fro...",
+              "Build timelines from heterogeneous sources (ale...",
+              "Calculate key incident metrics (TTD, TTM)"
+            ],
+            "verdict": "Module 04 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "From Raw Data to Structured Summaries",
+          "content": {
+            "bullets": [
+              "Auto-generate structured incident summaries from raw data",
+              "Build timelines from heterogeneous sources (alerts, logs, chat)",
+              "AI can produce incident summaries in seconds from scattered raw data"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "What AI Produces",
+          "content": {
+            "bullets": [
+              "Build timelines from heterogeneous sources (alerts, logs, chat)",
+              "Calculate key incident metrics (TTD, TTM)",
+              "Timeline correlation across sources reveals trigger, detection, and..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Timeline Correlation",
+          "content": {
+            "bullets": [
+              "Calculate key incident metrics (TTD, TTM)",
+              "Produce blameless, factual post-incident documentation",
+              "Always review AI-generated summaries for accuracy before sharing"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Incident Summarizer",
+          "content": {
+            "language": "python",
+            "filename": "01_incident_summarizer.py",
+            "snippet": "def summarize_incident(data: str) -> str:\n    \"\"\"Generate a structured incident summary from raw data.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an SRE incident manager. Given raw incident data \"\n            \"(alerts, logs, chat messages), produce a structured summary:\\n\\n\"\n            \"## Incident Summary\\n\"\n            \"- **Title**: one-line title\\n\"\n            \"- **Severity**: SEV-1/2/3/4\\n\"\n            \"- **Duration**: start → end\\n\"\n            \"- **Impact**: user-facing impact\\n\"\n            \"- **Root Cause**: technical root cause\\n\"",
+            "annotations": [
+              "Key function: summarize_incident()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Incident Summarizer",
+          "content": {
+            "filePath": "ai-devops-learn/04-incident-response/examples/01_incident_summarizer.py",
+            "command": "python 01_incident_summarizer.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate structured incident summaries from alerts, logs, and chat",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Incident Timeline Generator",
+          "content": {
+            "language": "python",
+            "filename": "02_timeline_generator.py",
+            "snippet": "def build_timeline(deploys, alerts, chat):\n    \"\"\"Merge sources and ask AI for a unified, annotated timeline.\"\"\"\n    sources = {\n        \"deploys\": deploys,\n        \"alerts\": alerts,\n        \"chat\": chat,\n    }\n    raw = json.dumps(sources, indent=2)\n\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an SRE timeline analyst. Given events from multiple sources \"",
+            "annotations": [
+              "Key function: build_timeline()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — Incident Timeline Generator",
+          "content": {
+            "filePath": "ai-devops-learn/04-incident-response/examples/02_timeline_generator.py",
+            "command": "python 02_timeline_generator.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build unified timelines from multiple sources with TTD/TTM metrics",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Summarizes one incident at a time but can't handle a flood of alerts",
+              "Doesn't classify or prioritize — treats all alerts equally",
+              "Need alert triage and correlation to manage alert volume"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Auto-generate structured incident summaries fro...",
+              "Build timelines from heterogeneous sources (ale...",
+              "Calculate key incident metrics (TTD, TTM)"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Auto-generate structured incident summaries from raw da",
+              "Step 2: Build timelines from heterogeneous sources (alerts, log",
+              "Step 3: Calculate key incident metrics (TTD, TTM)"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can produce incident summaries in seconds from scatter..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Timeline correlation across sources reveals trigger, dete..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always review AI-generated summaries for accuracy before ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 05: Alert Management",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "05",
+      "moduleSlug": "alert-management",
+      "moduleTitle": "Alert Management",
+      "painPoint": "One pod OOMs in `user-service` and suddenly you have 10 alerts: the pod crash, downstream timeouts, frontend 503s, circuit breakers opening, SLO burn rate critical. Your PagerDuty is on fire. Which alert is the root cause? Which are just symptoms? On-call spends 10 minutes per alert just figuring out what matters. AI can classify and correlate in seconds.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Alert Management",
+          "content": {
+            "subtitle": "AI DevOps Learn — Module 05",
+            "tagline": "Classify alerts by priority, category, and ownership"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Classify alerts by priority, category, and ownership"
+              },
+              {
+                "number": "02",
+                "label": "Correlate related alerts into unified incidents"
+              },
+              {
+                "number": "03",
+                "label": "Reduce alert noise by grouping symptom alerts under root ..."
+              },
+              {
+                "number": "04",
+                "label": "Build an AI-powered alert triage pipeline"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "One pod OOMs in `user-service` and suddenly you have 10 alerts: the pod crash, downstream timeouts, frontend 503s, circuit breakers opening, SLO burn rate critical. Your PagerDuty is on fire. Which alert is the root cause? Which are just symptoms? On-call spends 10 minutes per alert just figuring out what matters. AI can classify and correlate in seconds.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Classify alerts by priority, category, and owne...",
+              "Correlate related alerts into unified incidents",
+              "Reduce alert noise by grouping symptom alerts u..."
+            ],
+            "verdict": "Module 05 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Alert Classification",
+          "content": {
+            "bullets": [
+              "Classify alerts by priority, category, and ownership",
+              "Correlate related alerts into unified incidents",
+              "AI classification turns a wall of alerts into a prioritized queue"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Classification Dimensions",
+          "content": {
+            "bullets": [
+              "Correlate related alerts into unified incidents",
+              "Reduce alert noise by grouping symptom alerts under root causes",
+              "Alert correlation reduces dozens of alerts to a handful of incidents"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Alert Correlation",
+          "content": {
+            "bullets": [
+              "Reduce alert noise by grouping symptom alerts under root causes",
+              "Build an AI-powered alert triage pipeline",
+              "Combine classification and correlation for effective on-call triage"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Alert Classifier",
+          "content": {
+            "language": "python",
+            "filename": "01_alert_classifier.py",
+            "snippet": "def classify_alerts(alerts: list) -> str:\n    \"\"\"Use AI to classify and prioritize a batch of alerts.\"\"\"\n    alerts_text = json.dumps(alerts, indent=2)\n\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an alert triage system for an SRE team. For each alert:\\n\"\n            \"1. **Priority**: P1 (act now) / P2 (act within 1h) / P3 (act today) / P4 (informational)\\n\"\n            \"2. **Category**: infrastructure / application / security / capacity / reliability\\n\"\n            \"3. **Owner**: platform-team / app-team / security-team / dba-team\\n\"\n            \"4. **Action**: one-line recommended action\\n\"\n            \"5. **Noise?**: flag if this is likely a false positive or non-actionable\\n\\n\"",
+            "annotations": [
+              "Key function: classify_alerts()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Alert Classifier",
+          "content": {
+            "filePath": "ai-devops-learn/05-alert-management/examples/01_alert_classifier.py",
+            "command": "python 01_alert_classifier.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Classify alerts by priority, category, and ownership",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Alert Correlation — Implementation",
+          "content": {
+            "language": "python",
+            "filename": "02_alert_correlation.py",
+            "snippet": "def correlate_alerts(alerts: list) -> str:\n    \"\"\"Use AI to group alerts into correlated incidents.\"\"\"\n    alerts_text = json.dumps(alerts, indent=2)\n\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an alert correlation engine. Given a burst of alerts, \"\n            \"group them into INCIDENTS:\\n\\n\"\n            \"For each incident group:\\n\"\n            \"1. **Incident Title**: descriptive name\\n\"\n            \"2. **Root Alert**: the alert most likely to be the root cause\\n\"\n            \"3. **Symptom Alerts**: alerts that are downstream effects\\n\"",
+            "annotations": [
+              "Key function: correlate_alerts()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — Alert Correlation",
+          "content": {
+            "filePath": "ai-devops-learn/05-alert-management/examples/02_alert_correlation.py",
+            "command": "python 02_alert_correlation.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Group related alerts into incidents to reduce noise",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Classifies and correlates alerts but doesn't explain *why* the prob...",
+              "Tells you what's broken, not how to fix it",
+              "Need troubleshooting guidance and root cause analysis"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Classify alerts by priority, category, and owne...",
+              "Correlate related alerts into unified incidents",
+              "Reduce alert noise by grouping symptom alerts u..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Classify alerts by priority, category, and ownership",
+              "Step 2: Correlate related alerts into unified incidents",
+              "Step 3: Reduce alert noise by grouping symptom alerts under roo"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI classification turns a wall of alerts into a prioritiz..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Alert correlation reduces dozens of alerts to a handful o..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Combine classification and correlation for effective on-c..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 06: Troubleshooting",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "06",
+      "moduleSlug": "troubleshooting",
+      "moduleTitle": "Troubleshooting",
+      "painPoint": "Your alert management told you the `catalog-service` has pods in CrashLoopBackOff — classified as P1, assigned to app-team. Now what? The junior on-call engineer stares at the terminal. They know the symptom but not the next command to run. A senior SRE would know to check logs, describe the pod, inspect events, and correlate with recent deploys. AI can act as that senior SRE — generating a step-by-step troubleshooting guide instantly.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Troubleshooting",
+          "content": {
+            "subtitle": "AI DevOps Learn — Module 06",
+            "tagline": "Generate context-aware troubleshooting guides with copy-pasteable commands"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Generate context-aware troubleshooting guides with copy-p..."
+              },
+              {
+                "number": "02",
+                "label": "Perform AI-assisted root cause analysis from diagnostic data"
+              },
+              {
+                "number": "03",
+                "label": "Build causal chains from symptoms to root causes"
+              },
+              {
+                "number": "04",
+                "label": "Produce ranked fix options (immediate, short-term, long-t..."
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your alert management told you the `catalog-service` has pods in CrashLoopBackOff — classified as P1, assigned to app-team. Now what? The junior on-call engineer stares at the terminal. They know the symptom but not the next command to run. A senior SRE would know to check logs, describe the pod, inspect events, and correlate with recent deploys. AI can act as that senior SRE — generating a step-by-step troubleshooting guide instantly.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Generate context-aware troubleshooting guides w...",
+              "Perform AI-assisted root cause analysis from di...",
+              "Build causal chains from symptoms to root causes"
+            ],
+            "verdict": "Module 06 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Troubleshooting Guide Generation",
+          "content": {
+            "bullets": [
+              "Generate context-aware troubleshooting guides with copy-pasteable c...",
+              "Perform AI-assisted root cause analysis from diagnostic data",
+              "AI troubleshooting guides give junior engineers a senior SRE's play..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Root Cause Analysis",
+          "content": {
+            "bullets": [
+              "Perform AI-assisted root cause analysis from diagnostic data",
+              "Build causal chains from symptoms to root causes",
+              "Root cause analysis narrows from symptoms to specific causes with e..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "From Diagnosis to Fix",
+          "content": {
+            "bullets": [
+              "Build causal chains from symptoms to root causes",
+              "Produce ranked fix options (immediate, short-term, long-term)",
+              "Always include rollback plans and escalation criteria in troublesho..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Troubleshooting Guide Generator",
+          "content": {
+            "language": "python",
+            "filename": "01_troubleshoot_guide.py",
+            "snippet": "def generate_troubleshoot_guide(context: dict) -> str:\n    \"\"\"Generate a context-aware troubleshooting guide.\"\"\"\n    ctx_text = (\n        f\"Symptom: {context['symptom']}\\n\"\n        f\"Cluster: {context['environment']['cluster']}\\n\"\n        f\"Namespace: {context['environment']['namespace']}\\n\"\n        f\"Runtime: {context['environment']['runtime']}\\n\"\n        f\"Recent changes: {context['environment']['recent_changes']}\\n\"\n        f\"Observations:\\n\"\n        + \"\\n\".join(f\"  - {o}\" for o in context[\"initial_observations\"])\n    )\n",
+            "annotations": [
+              "Key function: generate_troubleshoot_guide()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Troubleshooting Guide Generator",
+          "content": {
+            "filePath": "ai-devops-learn/06-troubleshooting/examples/01_troubleshoot_guide.py",
+            "command": "python 01_troubleshoot_guide.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Generate step-by-step troubleshooting guides with commands",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "Root Cause Analysis — Implementation",
+          "content": {
+            "language": "python",
+            "filename": "02_root_cause_analysis.py",
+            "snippet": "def analyze_root_cause(diagnostics: str) -> str:\n    \"\"\"Perform root cause analysis on diagnostic data.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a senior SRE performing root cause analysis. \"\n            \"Given diagnostic data, produce:\\n\\n\"\n            \"1. **Root Cause**: the specific technical root cause\\n\"\n            \"2. **Evidence**: which diagnostic data points confirm this\\n\"\n            \"3. **Causal Chain**: symptom → intermediate causes → root cause\\n\"\n            \"4. **Contributing Factors**: what made this worse\\n\"\n            \"5. **Fix Options** (ranked by speed):\\n\"\n            \"   - Immediate mitigation (minutes)\\n\"",
+            "annotations": [
+              "Key function: analyze_root_cause()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — Root Cause Analysis",
+          "content": {
+            "filePath": "ai-devops-learn/06-troubleshooting/examples/02_root_cause_analysis.py",
+            "command": "python 02_root_cause_analysis.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Perform root cause analysis from diagnostic output",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Generates guides and analysis but the engineer still runs commands ...",
+              "Troubleshooting steps need a human to copy-paste and execute each one",
+              "Need automated runbook execution"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Generate context-aware troubleshooting guides w...",
+              "Perform AI-assisted root cause analysis from di...",
+              "Build causal chains from symptoms to root causes"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Generate context-aware troubleshooting guides with copy",
+              "Step 2: Perform AI-assisted root cause analysis from diagnostic",
+              "Step 3: Build causal chains from symptoms to root causes"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI troubleshooting guides give junior engineers a senior ..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Root cause analysis narrows from symptoms to specific cau..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always include rollback plans and escalation criteria in ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 07: Runbook Automation",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "07",
+      "moduleSlug": "runbook-automation",
+      "moduleTitle": "Runbook Automation",
+      "painPoint": "Your team has 50+ runbooks in Confluence. During an incident, someone opens the doc and follows steps manually — slow, error-prone, and dependent on human availability. AI can parse and execute runbooks systematically.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "Runbook Automation",
+          "content": {
+            "subtitle": "AI DevOps Learn — Module 07",
+            "tagline": "Convert manual runbooks into AI-executable steps"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Convert manual runbooks into AI-executable steps"
+              },
+              {
+                "number": "02",
+                "label": "Build automated remediation with safety checks"
+              },
+              {
+                "number": "03",
+                "label": "Implement dry-run and approval gates"
+              },
+              {
+                "number": "04",
+                "label": "Create self-healing automation patterns"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "Your team has 50+ runbooks in Confluence. During an incident, someone opens the doc and follows steps manually — slow, error-prone, and dependent on human availability. AI can parse and execute runbooks systematically.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Convert manual runbooks into AI-executable steps",
+              "Build automated remediation with safety checks",
+              "Implement dry-run and approval gates"
+            ],
+            "verdict": "Module 07 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "Manual vs. Automated",
+          "content": {
+            "bullets": [
+              "Convert manual runbooks into AI-executable steps",
+              "Build automated remediation with safety checks",
+              "AI can parse natural language runbooks into executable steps"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "code",
+          "title": "Runbook Executor",
+          "content": {
+            "language": "python",
+            "filename": "01_runbook_executor.py",
+            "snippet": "def generate_runbook_commands(runbook: str, context: dict) -> str:\n    \"\"\"Translate a runbook into executable commands for this incident.\"\"\"\n    ctx_text = \"\\n\".join(f\"  {k}: {v}\" for k, v in context.items())\n\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are a runbook automation assistant. Given a human-readable \"\n            \"runbook and current incident context, generate:\\n\\n\"\n            \"1. The EXACT commands to execute for each runbook step\\n\"\n            \"2. Adapt commands to the specific service, namespace, and runtime\\n\"\n            \"3. For each command, explain what to look for in the output\\n\"\n            \"4. Add decision points: 'If you see X, do Y; otherwise do Z'\\n\"",
+            "annotations": [
+              "Key function: generate_runbook_commands()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "demo",
+          "title": "Live Demo — Runbook Executor",
+          "content": {
+            "filePath": "ai-devops-learn/07-runbook-automation/examples/01_runbook_executor.py",
+            "command": "python 01_runbook_executor.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Parse and execute runbook steps with AI",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Automated Remediation",
+          "content": {
+            "language": "python",
+            "filename": "02_automated_remediation.py",
+            "snippet": "def decide_remediation(scenario: dict, safety_rules: dict) -> str:\n    \"\"\"AI decides the best remediation action within safety constraints.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are an automated remediation engine. Given an alert and safety rules, \"\n            \"decide the best action.\\n\\n\"\n            \"For each scenario, output:\\n\"\n            \"1. **Decision**: AUTO-REMEDIATE / REQUIRE-APPROVAL / ESCALATE\\n\"\n            \"2. **Action**: the specific action to take (from allowed list)\\n\"\n            \"3. **Command**: the exact command to execute\\n\"\n            \"4. **Safety Check**: which rules apply and are satisfied\\n\"\n            \"5. **Risk**: LOW / MEDIUM / HIGH\\n\"",
+            "annotations": [
+              "Key function: decide_remediation()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Automated Remediation",
+          "content": {
+            "filePath": "ai-devops-learn/07-runbook-automation/examples/02_automated_remediation.py",
+            "command": "python 02_automated_remediation.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build automated remediation with safety checks",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Individual automation scripts don't compose into a unified system",
+              "No end-to-end pipeline from detection to remediation",
+              "Need a full AI ops pipeline"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Convert manual runbooks into AI-executable steps",
+              "Build automated remediation with safety checks",
+              "Implement dry-run and approval gates"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Convert manual runbooks into AI-executable steps",
+              "Step 2: Build automated remediation with safety checks",
+              "Step 3: Implement dry-run and approval gates"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "When to Use This Pattern",
+          "content": {
+            "bullets": [
+              "When manual processes are too slow or error-prone",
+              "When input data is varied or unstructured",
+              "When you need consistent, repeatable results"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaQuestionCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Key Insights",
+          "content": {
+            "bullets": [
+              "AI can parse natural language runbooks into executable steps",
+              "Always include dry-run mode and approval gates for safety",
+              "Automated remediation should be incremental — start with low-risk a..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaStar"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "AI can parse natural language runbooks into executable steps"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Always include dry-run mode and approval gates for safety"
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "Automated remediation should be incremental — start with ..."
+              }
+            ],
+            "nextModule": {
+              "title": "Module 08: Ai Sre Pipeline",
+              "painPoint": "Building on what we learned today..."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "moduleNumber": "08",
+      "moduleSlug": "ai-sre-pipeline",
+      "moduleTitle": "AI SRE Pipeline",
+      "painPoint": "You have AI that classifies alerts (Module 05), generates troubleshooting guides (Module 06), and executes runbooks (Module 07). But they're separate scripts — someone still has to copy output from one tool and paste it into the next. During a live incident, that glue work costs precious minutes. You need a pipeline that flows from alert to resolution automatically.",
+      "duration": "50 min",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "type": "title",
+          "title": "AI SRE Pipeline",
+          "content": {
+            "subtitle": "AI DevOps Learn — Module 08",
+            "tagline": "Chain AI-powered ops tools into an end-to-end pipeline"
+          }
+        },
+        {
+          "slideNumber": 2,
+          "type": "agenda",
+          "title": "What We'll Cover",
+          "content": {
+            "items": [
+              {
+                "number": "01",
+                "label": "Chain AI-powered ops tools into an end-to-end pipeline"
+              },
+              {
+                "number": "02",
+                "label": "Build a multi-stage pipeline: classify → diagnose → recom..."
+              },
+              {
+                "number": "03",
+                "label": "Create a conversational SRE assistant with session memory"
+              },
+              {
+                "number": "04",
+                "label": "Combine all course skills into a unified operations workflow"
+              }
+            ]
+          }
+        },
+        {
+          "slideNumber": 3,
+          "type": "comparison",
+          "title": "The Problem We're Solving",
+          "content": {
+            "leftTitle": "Without This",
+            "leftItems": [
+              "You have AI that classifies alerts (Module 05), generates troubleshooting guides (Module 06), and executes runbooks (Module 07). But they're separate scripts — someone still has to copy output from one tool and paste it into the next. During a live incident, that glue work costs precious minutes. You need a pipeline that flows from alert to resolution automatically.",
+              "Manual and error-prone process",
+              "No systematic approach"
+            ],
+            "rightTitle": "With This Module",
+            "rightItems": [
+              "Chain AI-powered ops tools into an end-to-end p...",
+              "Build a multi-stage pipeline: classify → diagno...",
+              "Create a conversational SRE assistant with sess..."
+            ],
+            "verdict": "Module 08 bridges this gap with practical patterns."
+          }
+        },
+        {
+          "slideNumber": 4,
+          "type": "concept",
+          "title": "End-to-End Pipeline",
+          "content": {
+            "bullets": [
+              "Chain AI-powered ops tools into an end-to-end pipeline",
+              "Build a multi-stage pipeline: classify → diagnose → recommend",
+              "Chaining AI stages into a pipeline eliminates manual glue work betw..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 5,
+          "type": "concept",
+          "title": "Pipeline Stages",
+          "content": {
+            "bullets": [
+              "Build a multi-stage pipeline: classify → diagnose → recommend",
+              "Create a conversational SRE assistant with session memory",
+              "A conversational SRE assistant maintains context across an entire d..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 6,
+          "type": "concept",
+          "title": "Conversational SRE Assistant",
+          "content": {
+            "bullets": [
+              "Create a conversational SRE assistant with session memory",
+              "Combine all course skills into a unified operations workflow",
+              "The full pipeline combines every skill from the course: logs, anoma..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaLightbulb"
+            }
+          }
+        },
+        {
+          "slideNumber": 7,
+          "type": "code",
+          "title": "Ops Pipeline",
+          "content": {
+            "language": "python",
+            "filename": "01_ops_pipeline.py",
+            "snippet": "def stage_classify(incident: dict) -> str:\n    \"\"\"Stage 1: Classify the incident type and severity.\"\"\"\n    messages = [\n        {\"role\": \"system\", \"content\": (\n            \"You are stage 1 of an ops pipeline. Classify the incident:\\n\"\n            \"- Type: infrastructure / application / database / network\\n\"\n            \"- Severity: SEV-1 / SEV-2 / SEV-3\\n\"\n            \"- Blast radius: which services affected\\n\"\n            \"- Urgency: immediate / within-1h / next-business-day\\n\"\n            \"Output JSON only.\"\n        )},\n        {\"role\": \"user\", \"content\": json.dumps(incident, indent=2)},",
+            "annotations": [
+              "Key function: stage_classify()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 8,
+          "type": "demo",
+          "title": "Live Demo — Ops Pipeline",
+          "content": {
+            "filePath": "ai-devops-learn/08-ai-sre-pipeline/examples/01_ops_pipeline.py",
+            "command": "python 01_ops_pipeline.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Chain classify → diagnose → recommend into an end-to-end pipeline",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 9,
+          "type": "code",
+          "title": "AI SRE Assistant",
+          "content": {
+            "language": "python",
+            "filename": "02_ai_sre_assistant.py",
+            "snippet": "def run_sre_session(turns):\n    \"\"\"Simulate a multi-turn SRE debugging session.\"\"\"\n    messages = [{\"role\": \"system\", \"content\": SRE_SYSTEM_PROMPT}]\n    results = []\n\n    for i, turn in enumerate(turns, 1):\n        messages.append({\"role\": \"user\", \"content\": turn[\"user\"]})\n\n        response = get_response(\n            mock_file=turn[\"mock_file\"],\n            api_call_fn=lambda msgs=list(messages): client.chat.completions.create(\n                model=model, messages=msgs, temperature=0.3, max_tokens=600,",
+            "annotations": [
+              "Key function: run_sre_session()"
+            ]
+          }
+        },
+        {
+          "slideNumber": 10,
+          "type": "demo",
+          "title": "Live Demo — AI SRE Assistant",
+          "content": {
+            "filePath": "ai-devops-learn/08-ai-sre-pipeline/examples/02_ai_sre_assistant.py",
+            "command": "python 02_ai_sre_assistant.py",
+            "expectedOutput": "See terminal for output...",
+            "talkingPoints": [
+              "Build a multi-turn SRE assistant that maintains debugging context",
+              "Notice key patterns in the code"
+            ]
+          }
+        },
+        {
+          "slideNumber": 11,
+          "type": "concept",
+          "title": "Challenges & Limitations",
+          "content": {
+            "bullets": [
+              "Pipeline is a proof-of-concept — production systems need error hand...",
+              "The conversational assistant runs locally — real deployments need a...",
+              "AI recommendations still require human judgment for high-risk actions"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaExclamationTriangle"
+            }
+          }
+        },
+        {
+          "slideNumber": 12,
+          "type": "concept",
+          "title": "Real-World Applications",
+          "content": {
+            "bullets": [
+              "Chain AI-powered ops tools into an end-to-end p...",
+              "Build a multi-stage pipeline: classify → diagno...",
+              "Create a conversational SRE assistant with sess..."
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaIndustry"
+            }
+          }
+        },
+        {
+          "slideNumber": 13,
+          "type": "concept",
+          "title": "How It Works",
+          "content": {
+            "bullets": [
+              "Step 1: Chain AI-powered ops tools into an end-to-end pipeline",
+              "Step 2: Build a multi-stage pipeline: classify → diagnose → rec",
+              "Step 3: Create a conversational SRE assistant with session memo"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCogs"
+            }
+          }
+        },
+        {
+          "slideNumber": 14,
+          "type": "concept",
+          "title": "Common Mistakes to Avoid",
+          "content": {
+            "bullets": [
+              "Skipping input validation before processing",
+              "Not handling edge cases and error states",
+              "Over-engineering the first iteration",
+              "Ignoring cost and latency implications"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaTimesCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 15,
+          "type": "concept",
+          "title": "Practical Tips & Best Practices",
+          "content": {
+            "bullets": [
+              "Start simple, iterate toward complexity",
+              "Test with realistic data, not toy examples",
+              "Monitor performance and quality metrics",
+              "Document decisions for future reference"
+            ],
+            "visual": {
+              "type": "icon",
+              "ref": "FaCheckCircle"
+            }
+          }
+        },
+        {
+          "slideNumber": 16,
+          "type": "summary",
+          "title": "Key Takeaways",
+          "content": {
+            "takeaways": [
+              {
+                "icon": "FaCheckCircle",
+                "text": "Chaining AI stages into a pipeline eliminates manual glue..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "A conversational SRE assistant maintains context across a..."
+              },
+              {
+                "icon": "FaCheckCircle",
+                "text": "The full pipeline combines every skill from the course: l..."
+              }
+            ],
+            "nextModule": {
+              "title": "Course Complete!",
+              "painPoint": "You've covered all modules — time to apply these skills."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

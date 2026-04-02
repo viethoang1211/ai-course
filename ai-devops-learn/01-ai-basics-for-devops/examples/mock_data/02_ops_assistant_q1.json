@@ -1,0 +1,19 @@
+{
+    "id": "mock-devops-01-02-q1",
+    "object": "chat.completion",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "## CrashLoopBackOff — Common Causes & Debugging\n\n**Top causes:**\n1. **Application error on startup** — missing env vars, bad config, failed DB connection.\n2. **OOMKilled** — container exceeds memory limit.\n3. **Liveness probe misconfigured** — probe fires before app is ready.\n4. **Missing dependencies** — image missing a library or binary.\n\n**Debugging steps:**\n```bash\n# 1. Check pod events\nkubectl describe pod <pod-name> -n <namespace>\n\n# 2. Read container logs (including previous crashed instance)\nkubectl logs <pod-name> -n <namespace> --previous\n\n# 3. Check exit code\nkubectl get pod <pod-name> -o jsonpath='{.status.containerStatuses[0].lastState.terminated.exitCode}'\n\n# 4. Exec into a running sidecar or debug container\nkubectl debug -it <pod-name> --image=busybox -- sh\n```\n\n**Quick wins:** Set `restartPolicy` to `Never` temporarily to keep the container in a failed state for inspection. Verify resource limits with `kubectl top pod`."
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+    }
+}

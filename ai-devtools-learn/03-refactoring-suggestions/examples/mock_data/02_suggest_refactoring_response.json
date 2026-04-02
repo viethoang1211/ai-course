@@ -1,0 +1,19 @@
+{
+  "id": "mock-02-suggest-refactoring",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Refactored Code\n\n```python\n# Notification configuration — easy to add new types\nNOTIFICATION_TEMPLATES = {\n    \"signup\": {\n        \"subject\": \"Welcome!\",\n        \"body\": \"Hi {name}, welcome to our platform.\",\n        \"sms\": \"Welcome {name}!\",\n        \"send_sms\": True,\n    },\n    \"purchase\": {\n        \"subject\": \"Order Confirmed\",\n        \"body\": \"Hi {name}, your order has been confirmed.\",\n        \"sms\": \"Order confirmed, {name}!\",\n        \"send_sms\": True,\n    },\n    \"password_reset\": {\n        \"subject\": \"Password Reset\",\n        \"body\": \"Hi {name}, click here to reset your password.\",\n        \"sms\": None,\n        \"send_sms\": False,\n    },\n}\n\ndef send_notification(user, event_type):\n    template = NOTIFICATION_TEMPLATES.get(event_type)\n    if not template:\n        raise ValueError(f\"Unknown event type: {event_type}\")\n\n    name = user[\"name\"]\n    send_email(user[\"email\"], template[\"subject\"], template[\"body\"].format(name=name))\n\n    if template[\"send_sms\"] and user.get(\"phone\"):\n        send_sms(user[\"phone\"], template[\"sms\"].format(name=name))\n\n    log_event(\"notification_sent\", {\"user\": user[\"id\"], \"type\": event_type})\n```\n\n## Patterns Applied\n\n1. **Replace Conditional with Data** — Replaced the if/elif chain with a dictionary lookup. Adding a new notification type is now one dict entry, not a new elif block.\n\n2. **Extract Configuration** — Notification templates are separated from logic, making them easy to modify (even load from a config file later).\n\n3. **DRY (Don't Repeat Yourself)** — The send_email, send_sms, and log_event calls appear exactly once instead of being repeated per event type.\n\n## Benefits\n\n- **Extensibility**: Add new event types without modifying function logic\n- **Readability**: Function body is 8 lines instead of 20+\n- **Testability**: Template data can be tested separately from send logic\n- **Maintainability**: Change email format in one place, not three"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}
